@@ -210,6 +210,39 @@ aside:not(.calculating) #loading{display:none}
 .rankHead .token{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px}
 #moreRanks summary{font-size:.82rem;color:var(--muted);padding:6px 5px;width:fit-content}
 @media(max-width:460px){.brand{font-size:18px;gap:4px}.rankRow{min-height:37px}}
+#keyNext{min-height:38px;margin:0 0 5px;flex-shrink:0}
+#modal:has(.recent,#games){width:min(94vw,750px);max-height:86svh;scrollbar-width:thin}
+#modal h3{font-size:.92rem;margin:20px 0 9px}
+.recent{display:flex;flex-wrap:wrap;gap:8px;max-height:130px;overflow:auto}
+.recent button,.gameFilters select{border:1px solid var(--rule);border-radius:6px;padding:6px 10px}
+.recent small{font-weight:400;margin-left:4px}
+.gameFilters,.matchMeta,.matchPlayer{display:flex;gap:8px;align-items:center}
+.gameFilters{flex-wrap:wrap;margin:8px 0 12px;font-size:.88rem}
+.gameFilters small,.matchPlayer b{margin-left:auto}
+.matchCard{display:grid;grid-template-columns:108px minmax(0,1fr) 92px;gap:18px;padding:15px 0;border-top:1px solid var(--rule);align-items:center}
+.matchBody{min-width:0}
+.mini{width:100%;aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);background:repeating-conic-gradient(#739584 0 25%,#e6e4cd 0 50%) 0 0/25% 25%;border-radius:3px;overflow:hidden}
+.mini i{min-height:0;min-width:0}.mini svg{display:block;width:100%;height:100%}
+.matchMeta,.matchNotes{font-size:.8rem;color:var(--muted)}
+.matchMeta{justify-content:space-between;margin-bottom:7px;flex-wrap:wrap;gap:2px 6px}
+.matchNotes{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;margin-top:7px}
+.matchPlayer{font-weight:650;min-height:24px}.matchPlayer .token{height:11px;width:11px}
+.matchAction{display:grid;justify-items:center;gap:6px;position:relative}
+.matchAction .go{padding:0 12px;width:100%;border-radius:5px;font-size:.9rem}
+.matchAction .forget{position:absolute;right:-6px;top:-6px;color:var(--muted);font-size:18px;padding:0 5px;min-height:28px}
+.won{color:#197239}.lost{color:#ad312c}
+[data-theme=dark] .won{color:#8ad991}[data-theme=dark] .lost{color:#ff867e}
+.moreGames,#older{color:var(--green);margin:10px 0}
+#savedGames{margin-bottom:12px}
+@media(max-width:600px){
+#modal:has(.recent,#games){padding:14px}
+.matchCard{grid-template-columns:70px minmax(0,1fr);gap:5px 12px;padding:12px 0}
+.matchAction{grid-column:2;display:flex;gap:12px;font-size:.88rem}
+.matchAction .go{width:auto;min-height:32px}
+.matchAction .forget{right:0;top:0}
+.matchMeta,.matchNotes{font-size:.74rem}.matchPlayer{font-size:.88rem}
+.gameFilters select{padding:6px 4px}.gameFilters{gap:6px}
+}
 </style>
 <header><a class="brand" href="./" title="Return to the sample game"><svg viewBox="0 0 36 40" aria-hidden="true"><path d="M2 35h32v4H2zM4 33v-5l10-9-6 3-6-4L13 5V0l7 4C30 6 34 16 32 33H20c3-12 2-17-1-20 1 8-1 14-6 20z"/><circle cx="13" cy="11" r="1.8" fill="#f7f5ed"/></svg><span>chess analysis<span class="period">.</span></span></a><div class="grow"></div>
 <form id="search"><select id="platform" aria-label="Chess platform"><option>Chess.com</option><option>Lichess</option></select><input id="user" required maxlength="50" placeholder="Username" aria-label="Username" autocapitalize="none" spellcheck="false"><button>Find games</button></form><button id="paste">Import PGN</button>
@@ -235,6 +268,7 @@ aside:not(.calculating) #loading{display:none}
 <div id="variation" hidden></div>
 <div class="row" id="lineNav" hidden><button id="undo">↶ Undo</button><button id="back">Return to game</button></div></div>
 <div id="list" hidden></div>
+<button hidden class="go" id="keyNext" title="Jump to the next key moment">Next key moment →</button>
 <button hidden id="notes" aria-controls="opening" aria-expanded="false"><span class="grow" id="openingName"></span><span>⌄</span></button>
 <div class="track"><div id="progress"></div></div>
 <div class="tools"><b id="engine" class="grow">Stockfish 19 Lite</b><select id="depth" aria-label="Engine depth"><option value="10">Quick · 10</option><option selected value="13">Standard · 13</option><option value="16">Deep · 16</option></select><button id="run">Analyze game</button></div><small id="status" role="status"></small>
@@ -748,7 +782,7 @@ if(explanationKey===key)return
 explanationKey=key
 let box=by('idea')
 by('coach').setAttribute('data-feel',g?.rank>=7?'notice':g?.rank<=1?'great':'normal')
-box.textContent=m?lesson(m,seq.at(-2),g,before,after):'Step forward to see why each move matters, or play a move on the board to try your own idea.'
+box.textContent=m?lesson(m,seq.at(-2),g,before,after):'Use Next key moment for the highlights, or press ← and → to review one move at a time.'
 by('focus').scrollTop=0
 }
 function endPreview(){
@@ -868,6 +902,11 @@ meter(preview?preview.score:branch?response?.after||liveScore:scores[at])
 by('focus').hidden=by('list').hidden=by('notes').hidden=summary
 by('stats').hidden=by('start').hidden=!summary
 by('start').disabled=!moves.length
+let nextBtn=by('keyNext')
+nextBtn.hidden=summary||!!preview||!!branch||busy
+let done=at===moves.length
+nextBtn.textContent=done?'Back to summary':'Next key moment →'
+nextBtn.title=done?'Return to the game summary':'Jump to the next key moment'
 by('mt').classList.toggle('on',!summary);by('st').classList.toggle('on',summary)
 let N=moves.length
 by('reviewSide').classList.toggle('calculating',busy&&summary)
@@ -893,9 +932,22 @@ by('notes').onclick=()=>notes(by('opening').hidden)
 by('closeNotes').onclick=()=>notes(false)
 by('mt').onclick=()=>{summary=follow=false;render(true)}
 by('st').onclick=()=>{awaiting=-1;summary=true;clearTrial();notes(false);render();by('stats').scrollTop=0}
+function nextMoment(){
+let first=grades.findIndex(g=>g.rank===5),last=grades.map(g=>g.rank).lastIndexOf(5)
+for(let i=at;i<grades.length;i++){
+let rank=grades[i].rank
+if(i===first||i===last||((!viewSide||moves[i].color===viewSide)&&[0,1,2,8,9,10].includes(rank)))return i+1
+}
+return moves.length
+}
+by('keyNext').onclick=()=>{
+if(at>=moves.length){by('st').click();return}
+let target=nextMoment()
+jump(target,target===at+1)
+}
 by('start').onclick=()=>{
 if(!moves.length)return
-at=0;reviewAt(1)
+at=0;reviewAt(0)
 
 }
 by('flip').onclick=()=>{flip=!flip;render();if(summary)advanceSummary()}
@@ -1015,7 +1067,7 @@ if(game?.white.result==='win')result='1-0'
 if(game?.black.result==='win')result='0-1'
 timedOut=['1-0','0-1'].includes(result)&&([game?.white.result,game?.black.result,game?.status].some(x=>['timeout','outoftime'].includes(x))||/on time\b|time forfeit|out of time|timed? ?out|flag (?:fell|fall)/i.test(h.Termination||''))
 let sides=game?[game.white,game.black].map(({username,rating,result})=>({username,rating,result})):null
-currentReview=sample?null:{pgn,players,black,origin:source,elos,game:game?{white:sides[0],black:sides[1],clocks:game.clocks,time_control:game.time_control,status:game.status}:null}
+currentReview=sample?null:{pgn,players,black,origin:source,elos,game:game?{white:sides[0],black:sides[1],clocks:game.clocks,time_control:game.time_control,status:game.status,time_class:game.time_class,end_time:game.end_time,opening:game.opening}:null}
 viewSide=game?(black?'b':'w'):null
 clocks=readTiming(pgn,h.TimeControl||game?.time_control,a,game?.clocks)
 explanationKey=''
@@ -1148,8 +1200,8 @@ return Array.isArray(items)?items:[]
 function saveReview(){
 if(!currentReview)return true
 try{
-let entry={...currentReview,names,result,scores,depth:gameDepth,engine:by('engine').textContent,date:Date.now()}
-let items=[entry,...readReviews().filter(r=>r.pgn!==entry.pgn||r.origin!==entry.origin)].slice(0,50)
+let entry={...currentReview,names,result,scores,fen:positions.at(-1),plies:moves.length,opening:openingFor(moves)||currentReview.game?.opening,depth:gameDepth,engine:by('engine').textContent,date:Date.now()}
+let items=[entry,...readReviews().filter(r=>r.pgn!==entry.pgn||r.origin!==entry.origin||r.game?.white.username!==entry.game?.white.username||r.game?.black.username!==entry.game?.black.username)].slice(0,50)
 while(items.length){
 try{localStorage.setItem(savedKey,JSON.stringify(items));return true}
 catch(err){if(err.name!=='QuotaExceededError')throw err;items.pop()}
@@ -1157,43 +1209,148 @@ catch(err){if(err.name!=='QuotaExceededError')throw err;items.pop()}
 }catch{}
 return false
 }
+const playerKey='chess-analysis:players:1'
+function recentPlayers(){
+try{return JSON.parse(localStorage.getItem(playerKey)||'[]')}catch{return []}
+}
+function rememberPlayer(site,u){
+let items=recentPlayers().filter(p=>p.site!==site||p.u.toLowerCase()!==u.toLowerCase())
+try{localStorage.setItem(playerKey,JSON.stringify([{site,u},...items].slice(0,16)))}catch{}
+}
+function openingFor(line){
+let san=line.slice(0,32).map(m=>m.san)
+while(san.length){
+let match=openings.get(san.join(' '))
+if(match)return match.replace(/^[A-E]\d\d /,'')
+san.pop()
+}
+return ''
+}
+function pgnField(pgn,key){
+return pgn.match(new RegExp('\\['+key+'\\s+"([^"]*)"\\]','i'))?.[1]||''
+}
+function gameInfo(item){
+let g=item.game||{},pgn=item.pgn,tc=g.time_control||pgnField(pgn,'TimeControl'),type=g.time_class||''
+let clock='',parts=tc.match(/^(\d+)(?:\+(\d+))?$/)
+if(parts){
+let base=+parts[1],inc=+parts[2]||0,t=base+40*inc
+clock=(base%60?timeLabel(base):base/60+' min')+(inc?' + '+inc+'s':'')
+if(!type)type=t<180?'bullet':t<600?'blitz':t<1800?'rapid':'classical'
+}
+let date=pgnField(pgn,'UTCDate')||pgnField(pgn,'Date'),time=pgnField(pgn,'UTCTime')||'00:00:00'
+let stamp=g.end_time*1000||Date.parse(date.replaceAll('.','-')+'T'+time+'Z')||item.date
+let reason=[g.status,g.white?.result,g.black?.result,pgnField(pgn,'Termination')].join(' ')
+let end=/checkmated?|\bmate\b/i.test(reason)||/#\s*(1-0|0-1)?\s*$/.test(pgn)?'Checkmate':/timeout|outoftime|on time|time forfeit|out of time/i.test(reason)?'Time':/resign/i.test(reason)?'Resignation':/stalemate/i.test(reason)?'Stalemate':/abandon/i.test(reason)?'Abandoned':''
+return {item,stamp,type:type?type[0].toUpperCase()+type.slice(1):'Other',clock,end}
+}
+function miniature(fen,black){
+let cells=(fen||'').split(' ')[0].replaceAll('/','').replace(/\d/g,n=>'.'.repeat(+n)).split('')
+if(cells.length!==64||cells.some(c=>!/[kqrbnp.]/i.test(c)))return ''
+if(black)cells.reverse()
+return cells.map(c=>'<i>'+(c==='.'?'':piece(c))+'</i>').join('')
+}
+function gameCard(info,forget){
+let {item:r,stamp,type,clock,end}=info,g=r.game,side=r.black?1:0
+let result=r.result,won=result===(side?'0-1':'1-0'),draw=result==='1/2-1/2',decisive=['1-0','0-1'].includes(result)
+let verdict=draw?'Draw':!decisive?'—':!g?(won?'White wins':'Black wins'):won?'Win':'Loss'
+let row=document.createElement('article')
+row.className='matchCard'
+let players=[side,1-side].map(i=>{
+let user=(i?g?.black:g?.white)?.username||pgnField(r.pgn,i?'Black':'White')
+return '<div class="matchPlayer"><i class="token '+(i?'dark':'')+'"></i><span class="name">'+profileLink(r.origin,user,r.names[i])+'</span><b>'+(draw?'½':decisive?(i===side?+won:+!won):'–')+'</b></div>'
+}).join('')
+let date=stamp?new Date(stamp).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}):''
+row.innerHTML='<div class="mini" aria-hidden="true"></div><div class="matchBody"><div class="matchMeta"><span>'+esc([r.origin||'PGN',type==='Other'?'':type,clock].filter(Boolean).join(' · '))+'</span><time>'+esc(date)+'</time></div>'+players+'<small class="matchNotes"></small></div><div class="matchAction"><b class="'+(decisive&&g?(won?'won':'lost'):'')+'">'+verdict+'</b><button class="go">'+(r.scores?'Review':'Analyze')+'</button></div>'
+function previewCard(){
+let fen=r.fen||g?.fen,n=r.plies,opening=r.opening||g?.opening||pgnField(r.pgn,'Opening')
+if(!fen||!n){
+try{let c=new Chess();c.loadPgn(r.pgn);fen=c.fen();let line=c.history();n=line.length;opening=opening||openingFor(line.map(san=>({san})))}catch{}
+}
+row.querySelector('.mini').innerHTML=miniature(fen,r.black)
+let note=row.querySelector('.matchNotes')
+note.textContent=[n?Math.ceil(n/2)+' moves':'',end,opening].filter(Boolean).join(' · ')
+note.title=note.textContent
+}
+row._preview=previewCard
+row.querySelector('.go').onclick=()=>{
+try{load(r.pgn,r.players,r.black,false,r.origin,r.elos,g,r.scores?r:null)}
+catch{by('error').textContent='Could not open this game. Try a different game.'}
+}
+if(forget){
+let remove=document.createElement('button')
+remove.className='forget';remove.textContent='×';remove.title='Remove review'
+remove.setAttribute('aria-label','Remove review of '+r.names.join(' vs '))
+remove.onclick=()=>forget(r);row.querySelector('.matchAction').append(remove)
+}
+return row
+}
+let cardObserver
+function catalog(box,items,forget){
+cardObserver?.disconnect()
+let entries=items.map(gameInfo),limit=12
+let oldSort=box.querySelector('.sortGames')?.value,oldType=box.querySelector('.gameType')?.value
+box.innerHTML='<div class="gameFilters"><select class="sortGames" aria-label="Sort games"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="type">Game type</option></select><select class="gameType" aria-label="Filter by game type"><option value="">All types</option></select><small class="total"></small></div><div class="results"></div><button class="moreGames">Show more games</button>'
+let sort=box.querySelector('.sortGames'),filter=box.querySelector('.gameType'),list=box.querySelector('.results'),more=box.querySelector('.moreGames')
+for(let type of [...new Set(entries.map(e=>e.type))].sort())filter.add(new Option(type,type))
+if(oldSort)sort.value=oldSort
+if(oldType&&entries.some(e=>e.type===oldType))filter.value=oldType
+if(typeof IntersectionObserver!=='undefined')cardObserver=new IntersectionObserver((rows,observer)=>{
+for(let entry of rows)if(entry.isIntersecting){observer.unobserve(entry.target);entry.target._preview()}
+},{rootMargin:'120px'})
+function paint(){
+cardObserver?.disconnect()
+let matches=entries.filter(e=>!filter.value||e.type===filter.value)
+matches.sort((a,b)=>(sort.value==='type'?a.type.localeCompare(b.type):0)||(sort.value==='old'?a.stamp-b.stamp:b.stamp-a.stamp))
+box.querySelector('.total').textContent=matches.length+(matches.length===1?' game':' games')
+list.replaceChildren()
+for(let entry of matches.slice(0,limit)){
+let row=gameCard(entry,forget);list.append(row)
+if(cardObserver)cardObserver.observe(row);else row._preview()
+}
+more.hidden=limit>=matches.length
+}
+sort.onchange=filter.onchange=()=>{limit=12;paint()}
+more.onclick=()=>{limit+=12;paint()}
+paint()
+}
 function showReviews(){
-let box=by('content')
-box.innerHTML='<p><small>Up to 50 reviews saved in this browser. Open one to see its analysis instantly.</small></p>'
-try{
-let items=readReviews()
-if(!items.length){box.insertAdjacentHTML('beforeend','<p>No saved reviews yet. Analyze a game to save it here.</p>');return}
-for(let item of items){
-let row=document.createElement('div');row.className='savedRow'
-row.innerHTML='<button class="game"><span class="grow"></span><small></small></button><button class="forget" title="Remove from history" aria-label="Remove from history">×</button>'
-let btn=row.querySelector('.game'),title=btn.querySelector('span')
-title.textContent=item.names.join(' vs ')
-let detail=document.createElement('small')
-detail.textContent=(item.origin||'PGN')+' · Depth '+item.depth+' · '+new Date(item.date).toLocaleDateString()
-title.append(document.createElement('br'),detail)
-btn.querySelector(':scope > small').textContent=item.result
-btn.onclick=()=>{try{load(item.pgn,item.players,item.black,false,item.origin,item.elos,item.game,item)}catch{by('error').textContent='Could not reopen this game.'}}
-row.querySelector('.forget').onclick=()=>{
-try{localStorage.setItem(savedKey,JSON.stringify(readReviews().filter(r=>r.date!==item.date)));showReviews()}
+let box=by('content'),items=[]
+try{items.push(...readReviews())}catch{by('error').textContent='Saved reviews are unavailable in this browser.'}
+box.innerHTML='<h3>Recent players</h3><div class="recent"></div><h3>Saved games</h3><div id="savedGames"></div><small>Up to 50 reviews in this browser. Results are shown for the first player listed.</small>'
+let people=recentPlayers()
+for(let r of items){
+let u=(r.black?r.game?.black:r.game?.white)?.username
+if(u&&!people.some(p=>p.site===r.origin&&p.u.toLowerCase()===u.toLowerCase()))people.push({site:r.origin,u})
+}
+let recent=box.querySelector('.recent')
+for(let {site,u} of people.slice(0,16)){
+let btn=document.createElement('button')
+btn.innerHTML=esc(u)+' <small>'+esc(site)+'</small>'
+btn.onclick=()=>{by('platform').value=site;by('user').value=u;by('search').requestSubmit()}
+recent.append(btn)
+}
+if(!people.length)recent.textContent='Search for a player to see them here.'
+if(!items.length){by('savedGames').textContent='Your completed reviews will appear here.';return}
+catalog(by('savedGames'),items,r=>{
+try{localStorage.setItem(savedKey,JSON.stringify(readReviews().filter(item=>item.date!==r.date)));showReviews()}
 catch{by('error').textContent='Could not update history.'}
-}
-box.append(row)
-}
-}catch{by('error').textContent='History unavailable. Allow storage for this site to save reviews.'}
+})
 }
 by('historyBtn').onclick=()=>{modal('Review history','');showReviews()}
 let lookup=0
-function modal(title,html){lookup++;by('heading').textContent=title;by('error').textContent='';by('content').innerHTML=html;by('modal').showModal()}
+function modal(title,html){lookup++;by('heading').textContent=title;by('error').textContent='';by('content').innerHTML=html;if(!by('modal').open)by('modal').showModal();by('modal').scrollTop=0}
 by('paste').onclick=()=>{modal('Import a game','<textarea id="pgn" rows="10" placeholder="Paste one completed game in PGN format"></textarea><button class="go" id="import">Analyze PGN</button>');by('import').onclick=()=>{try{load(by('pgn').value)}catch(e){by('error').textContent='Check your PGN and connection. Use one standard game from the starting position.'}}}
 async function api(path){let r=await fetch('https://api.chess.com/pub/player/'+path,{signal:AbortSignal.timeout(30000)});if(!r.ok)throw Error(r.status===404?'Username not found.':r.status===429?'Please wait a minute before searching again.':'Chess.com is unavailable.');return r.json()}
 function showGames(games,u,box){
-for(let g of games){let black=(g.black.id||g.black.username).toLowerCase()===u,me=black?g.black:g.white,opp=black?g.white:g.black,btn=document.createElement('button')
-let row=document.createElement('div')
-row.className='game archiveRow';row.innerHTML='<span class="token '+(black?'dark':'')+'"></span><span class="grow">vs '+profileLink(by('platform').value,opp.username,displayPlayer(opp))+'<br><small>'+esc(g.time_class)+(g.time_control&&/^\d+(\+\d+)?$/.test(g.time_control)?' · '+(g.time_control.split('+')[0]%60?timeLabel(Number(g.time_control.split('+')[0])):g.time_control.split('+')[0]/60+' min')+(g.time_control.includes('+')?' + '+esc(g.time_control.split('+')[1])+'s':''):'')+' · '+new Date(g.end_time*1000).toLocaleString()+'</small></span>';btn.textContent=(me.result==='win'?'Won':opp.result==='win'?'Lost':'Draw')+' ›'
-btn.setAttribute('aria-label','Analyze game against '+opp.username)
-row.append(btn)
-btn.onclick=()=>{try{load(g.pgn,[g.white,g.black].map(displayPlayer),black,false,by('platform').value,[g.white.rating,g.black.rating],g)}catch{by('error').textContent='Unable to read this game. Try another game or reload.';by('error').scrollIntoView()}}
-box.append(row)}
+let origin=by('platform').value,saved=[]
+try{saved=readReviews()}catch{}
+let rows=games.map(g=>{
+let black=(g.black.id||g.black.username).toLowerCase()===u,players=[g.white,g.black].map(displayPlayer)
+let result=g.white.result==='win'?'1-0':g.black.result==='win'?'0-1':'1/2-1/2'
+let match=saved.find(r=>r.origin===origin&&r.pgn===g.pgn&&r.game?.white.username===g.white.username&&r.game?.black.username===g.black.username)
+return {...match,game:g,origin,pgn:g.pgn,black,players,names:players,elos:[g.white.rating,g.black.rating],result}
+})
+if(rows.length)catalog(box,rows)
 }
 function displayPlayer(p){return p.username+(p.rating?' ('+p.rating+')':'')}
 function lichessGame(g){
@@ -1204,15 +1361,15 @@ return {username:p.user?.name||p.user?.id||(p.aiLevel?'Stockfish level '+p.aiLev
 }
 let result=g.winner==='white'?'1-0':g.winner==='black'?'0-1':'1/2-1/2'
 let san=g.moves.trim().split(/\s+/).map((m,i)=>i%2?m:(i/2+1)+'. '+m).join(' ')
-return {status:g.status,white:side('white'),black:side('black'),pgn:'[Result "'+result+'"]\n\n'+san+' '+result,end_time:(g.lastMoveAt||g.createdAt)/1000,time_class:g.speed,clocks:g.clocks,time_control:g.clock?g.clock.initial+'+'+g.clock.increment:null}
+return {status:g.status,opening:g.opening?.name,white:side('white'),black:side('black'),pgn:'[Result "'+result+'"]\n\n'+san+' '+result,end_time:(g.lastMoveAt||g.createdAt)/1000,time_class:g.speed,clocks:g.clocks,time_control:g.clock?g.clock.initial+'+'+g.clock.increment:null}
 }
 async function lichessArchive(u,id){
-by('content').innerHTML='<p><small>Newest first · Completed standard games</small></p><div id="games"></div><button id="older">Load older games</button>'
-let box=by('games'),more=by('older'),until=null,seen=new Set()
+by('content').innerHTML='<p><small>Completed standard games · Sort loaded games</small></p><div id="games"></div><button id="older">Load older games</button>'
+let box=by('games'),more=by('older'),until=null,seen=new Set(),loaded=[]
 async function nextPage(){
 more.disabled=true;more.textContent='Loading games…';by('error').textContent=''
 try{
-let params=new URLSearchParams({max:30,sort:'dateDesc',moves:true,ongoing:false,finished:true,clocks:true,evals:false,opening:false,perfType:'ultraBullet,bullet,blitz,rapid,classical,correspondence'})
+let params=new URLSearchParams({max:30,sort:'dateDesc',moves:true,ongoing:false,finished:true,clocks:true,evals:false,opening:true,perfType:'ultraBullet,bullet,blitz,rapid,classical,correspondence'})
 if(until)params.set('until',until)
 let r=await fetch('https://lichess.org/api/games/user/'+encodeURIComponent(u)+'?'+params,{headers:{Accept:'application/x-ndjson'},signal:AbortSignal.timeout(30000)})
 if(!r.ok)throw Error(r.status===404?'Lichess username not found.':r.status===429?'Please wait one minute before searching Lichess again.':'Lichess could not return games.')
@@ -1221,7 +1378,9 @@ let batch=raw.split(/\r?\n/).filter(t=>t.trim()).map(t=>JSON.parse(t))
 let games=[]
 for(let g of batch){if(seen.has(g.id))continue
 let game=lichessGame(g);seen.add(g.id);if(game)games.push(game)}
-if(games.length)showGames(games,u,box)
+rememberPlayer('Lichess',u)
+loaded.push(...games)
+if(loaded.length)showGames(loaded,u,box)
 until=batch.at(-1)?.createdAt-1
 more.hidden=batch.length<30||!until
 if(!box.childElementCount)by('error').textContent='No completed standard games found.'
@@ -1239,9 +1398,10 @@ function fail(e){if(id!==lookup)return;by('content').innerHTML='';by('error').te
 try{if(!/^[a-z0-9_-]+$/.test(u))throw Error('Enter a username only.')
 if(platform==='Lichess')return lichessArchive(u,id)
 let data=await api(u+'/games/archives');if(id!==lookup)return
+rememberPlayer('Chess.com',u)
 let dates=data.archives.map(v=>v.slice(-7)).filter(v=>/^\d{4}\/\d{2}$/.test(v)).sort().reverse()
 if(!dates.length)throw Error('No archived games found.')
-by('content').innerHTML='<p><select id="month" aria-label="Game month">'+dates.map(v=>'<option>'+v+'</option>').join('')+'</select> <small>Newest first · Standard chess</small></p><div id="games"></div>'
+by('content').innerHTML='<p><select id="month" aria-label="Game month">'+dates.map(v=>'<option>'+v+'</option>').join('')+'</select> <small>Standard chess</small></p><div id="games"></div>'
 let month=by('month'),box=by('games')
 month.onchange=async()=>{month.disabled=true;box.textContent='Loading games…';by('error').textContent=''
 try{let d=await api(u+'/games/'+month.value);if(id!==lookup)return
