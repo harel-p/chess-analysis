@@ -243,6 +243,18 @@ aside:not(.calculating) #loading{display:none}
 .matchMeta,.matchNotes{font-size:.74rem}.matchPlayer{font-size:.88rem}
 .gameFilters select{padding:6px 4px}.gameFilters{gap:6px}
 }
+#transport{display:grid;grid-template-columns:repeat(3,1fr);flex:none;gap:5px;margin:2px 0 6px}
+#transport button,.reply{border:1px solid var(--rule);border-radius:7px;justify-content:center;font:600 .84rem system-ui;min-height:36px;padding:4px;color:var(--ink)}
+#transport button:hover,.reply:hover{background:var(--hover,#19584012)}
+#transport button:disabled{opacity:.4}
+#transport #autoplay{color:var(--green);background:color-mix(in srgb,var(--green) 8%,transparent)}
+body .player .verdict.split{color:var(--muted);white-space:normal;text-align:right}
+#board .sq.drawn{background:#9da4a9;color:#30393c}
+#board .sq.drawn .seal{background:#414a52;color:white;font:700 3.2cqw/1 system-ui}
+#reading .reply{display:inline-flex;padding:5px 12px;margin:4px 5px 6px 0}
+#reading .lineName{font:600 .8rem/1.45 system-ui;color:var(--muted);overflow-wrap:anywhere}
+#reading article{border-top:1px solid var(--rule);margin-top:14px;padding-top:12px}
+#reading article p{margin:0 0 .85em}
 </style>
 <header><a class="brand" href="./" title="Return to the sample game"><svg viewBox="0 0 36 40" aria-hidden="true"><path d="M2 35h32v4H2zM4 33v-5l10-9-6 3-6-4L13 5V0l7 4C30 6 34 16 32 33H20c3-12 2-17-1-20 1 8-1 14-6 20z"/><circle cx="13" cy="11" r="1.8" fill="#f7f5ed"/></svg><span>chess analysis<span class="period">.</span></span></a><div class="grow"></div>
 <form id="search"><select id="platform" aria-label="Chess platform"><option>Chess.com</option><option>Lichess</option></select><input id="user" required maxlength="50" placeholder="Username" aria-label="Username" autocapitalize="none" spellcheck="false"><button>Find games</button></form><button id="paste">Import PGN</button>
@@ -269,11 +281,16 @@ aside:not(.calculating) #loading{display:none}
 <div class="row" id="lineNav" hidden><button id="undo">↶ Undo</button><button id="back">Return to game</button></div></div>
 <div id="list" hidden></div>
 <button hidden class="go" id="keyNext" title="Jump to the next key moment">Next key moment →</button>
+<div id="transport" role="group" aria-label="Game playback" hidden>
+<button id="previousPly" aria-label="Previous move">‹ Previous</button>
+<button id="autoplay">▶ Play</button>
+<button id="nextPly" aria-label="Next move">Next ›</button>
+</div>
 <button hidden id="notes" aria-controls="opening" aria-expanded="false"><span class="grow" id="openingName"></span><span>⌄</span></button>
 <div class="track"><div id="progress"></div></div>
 <div class="tools"><b id="engine" class="grow">Stockfish 19 Lite</b><select id="depth" aria-label="Engine depth"><option value="10">Quick · 10</option><option selected value="13">Standard · 13</option><option value="16">Deep · 16</option></select><button id="run">Analyze game</button></div><small id="status" role="status"></small>
 </aside></div>
-<footer><div class="credit"><span>made by <a href="https://github.com/harel-p">visualzombie</a></span><a href="https://github.com/harel-p/chess-analysis">view source ↗</a></div><details><summary>Analysis method &amp; sources</summary><p>Chess Analysis estimates accuracy and move labels independently of Chess.com and Lichess. Scores are from White’s perspective. Each centipawn score is mapped to a win estimate using 1 / (1 + exp(−score / 270)). Accuracy averages 100 × exp(−5 × probability lost) per player. Engine choices lose zero. A loss of 20, 10 or 5 percentage points marks a blunder, mistake or inaccuracy. A missed win or forced mate can be marked Miss. Brilliant flags a top move offering a valuable piece for less material with a favorable evaluation. Great flags a strong best move with a substantially worse second choice. Book covers a small built-in opening list. These are estimates and can change with depth. Select a move category to jump to its next occurrence. Estimated game rating is a rough comparison for this game only. It uses the two players’ average starting rating plus 12 points per percentage point of accuracy advantage over the opponent, capped at ±400. It is rounded to the nearest 10 and requires both ratings and at least five moves per player. It is not an official rating or a prediction of future strength.</p>
+<footer><div class="credit"><span>made by <a href="https://github.com/harel-p">visualzombie</a></span><a href="https://github.com/harel-p/chess-analysis">view source ↗</a></div><details><summary>Analysis method &amp; sources</summary><p>Chess Analysis uses independent estimates. Stockfish scores appear from White’s perspective. For each move, we estimate expected points from the player’s perspective with a logistic curve adjusted for their rating (1500 if unknown). Losing 2, 5, 10 or 20 percentage points crosses into Good, Inaccuracy, Mistake or Blunder. Engine choices lose zero. A missed win or forced mate can earn Miss. Brilliant recognizes a strong sacrifice and Great a best move with a much weaker alternative. Book uses a short list of opening lines. Accuracy combines arithmetic (75%) and geometric (25%) averages of 100 × exp(−4.5 × points lost), giving less weight to book moves and settled positions and excluding forced moves. The estimated game rating compares accuracy to a heuristic baseline of 61 + 0.012 × starting rating, capped at 95%. Short games get smaller adjustments. Estimates are rounded to 50 points and can vary with depth.</p>
 <p><a href="https://commons.wikimedia.org/wiki/File:President_Barack_Obama_(cropped)_4.jpg" target="_blank" rel="noopener">Barack Obama portrait</a> by Pete Souza. The site generates the chess commentary.</p>
 <p>Piece sounds adapted from <a href="https://pixabay.com/sound-effects/film-special-effects-chess-pieces-60890/" target="_blank" rel="noopener">Chess Pieces by simone_ds (Freesound) on Pixabay</a>.</p>
 When the game includes clock readings, the clocks show time remaining after each move. Move times use recorded elapsed time when present. Otherwise they are estimates based on successive readings and the increment, and can be affected by rounding, lag, time bonuses or first-move rules. Clocks are hidden during variations.<br>Right-drag and release to draw an arrow. Right-click to highlight a square red. Hold Shift for red, Ctrl for green or Alt for blue. Repeat to remove one mark. Left-click or press Escape to clear.<br>Completed games only · <a href="https://github.com/nmrugg/stockfish.js">Stockfish.js (GPLv3)</a> · <a href="https://github.com/jhlywa/chess.js">chess.js</a> · Openings via <a href="https://github.com/lichess-org/chess-openings">Lichess</a> · Public games via Chess.com and Lichess</details></footer></main>
@@ -405,17 +422,35 @@ let prefix=site==='Chess.com'?'https://www.chess.com/member/':site==='Lichess'?'
 if(!prefix||!user||!/^[a-z0-9_-]+$/i.test(user)||/^(anonymous|unknown)$/i.test(user))return esc(display)
 return '<a class="archiveName" href="'+prefix+encodeURIComponent(user)+'" target="_blank" rel="noopener noreferrer">'+esc(display)+'</a>'
 }
+let drawReason=''
+function drawLabel(c,outcome,termination,game){
+if(['1-0','0-1'].includes(outcome)||c.isCheckmate())return ''
+let cause=[game?.white.result,game?.black.result,game?.status,termination].join(' ')
+if(c.isStalemate()||/stalemate/i.test(cause))return 'Stalemate'
+if(/timevsinsufficient|time.*insufficient/i.test(cause))return 'Time vs. insufficient material'
+if(c.isInsufficientMaterial()||/insufficient/i.test(cause))return 'Insufficient material'
+if(c.isThreefoldRepetition()||/repetition/i.test(cause))return 'Repetition'
+if(c.isDrawByFiftyMoves()||/50.?move|fifty.?move/i.test(cause))return '50-move rule'
+if(/agreed|agreement/i.test(cause))return 'Agreement'
+return outcome==='1/2-1/2'||/\bdraw(n)?\b/i.test(cause)?'Draw':''
+}
 function finalFlag(){return timedOut&&!preview&&!branch&&at===moves.length}
 function board(force=false){
 syncMarks()
 if(flight&&(force||flight.fen!==currentFen()||flight.flipped!==!!flip||selected))endFlight()
 let cells=currentFen().split(' ')[0].replaceAll('/','').replace(/\d/g,n=>'.'.repeat(+n)),m=preview||branch?pathMoves().at(-1):moves[at-1],html='',pos
 let finalWinner=!branch&&!preview&&at===moves.length?(result==='1-0'?0:result==='0-1'?1:-1):-1
-let mate=!!m?.san.endsWith('#'),flag=!mate&&finalFlag(),ended=mate||flag,win=mate?(m.color==='w'?0:1):finalWinner
+let drawn=!branch&&!preview&&at===moves.length&&drawReason
+if((branch||preview)&&m){
+let c=new Chess(currentFen())
+let id=currentFen().split(' ').slice(0,4).join(' ')
+drawn=drawLabel(c,'','',null)||([positions[0],...pathMoves().map(v=>v.after)].filter(f=>f.split(' ').slice(0,4).join(' ')===id).length>=3?'Repetition':'')
+}
+let mate=!!m?.san.endsWith('#'),flag=!mate&&finalFlag(),ended=drawn||mate||flag,win=mate?(m.color==='w'?0:1):finalWinner
 for(let j=0;j<64;j++){let i=flip?63-j:j,x=i%8,y=i>>3,s=files[x]+(8-y)
 if(m?.to===s)pos=j
 let royal=ended&&cells[i].toLowerCase()==='k',won=royal&&cells[i]===(win?'k':'K')
-html+='<div data-square="'+s+'" class="sq '+(royal?(won?'victor ':'defeated '):'')+(selected===s?'pick ':'')+(targets.includes(s)?'target ':'')+((x+y)%2?'odd ':'')+([m?.from,m?.to].includes(s)?'last':'')+'">'+(j%8?'':'<i>'+s[1]+'</i>')+(j<56?'':'<u>'+s[0]+'</u>')+(cells[i]==='.'?'':piece(cells[i]))+(royal?'<span class="seal" aria-label="'+(won?'Winner':flag?'Out of time':'Checkmate')+'">'+(won?crown:flag?flagClock:'#')+'</span>':'')+'</div>'}
+html+='<div data-square="'+s+'" class="sq '+(royal?(drawn?'drawn ':won?'victor ':'defeated '):'')+(selected===s?'pick ':'')+(targets.includes(s)?'target ':'')+((x+y)%2?'odd ':'')+([m?.from,m?.to].includes(s)?'last':'')+'">'+(j%8?'':'<i>'+s[1]+'</i>')+(j<56?'':'<u>'+s[0]+'</u>')+(cells[i]==='.'?'':piece(cells[i]))+(royal?'<span class="seal" aria-label="'+(drawn?'Draw · '+drawn:won?'Winner':flag?'Out of time':'Checkmate')+'">'+(drawn?'½':won?crown:flag?flagClock:'#')+'</span>':'')+'</div>'}
 let g=preview?(preview.index===1?2:null):branch?response?.rating.rank:grades[at-1]?.rank
 let brilliant=!!(g===0&&m&&pos!=null)
 let badgeHTML=g!=null&&!ended?'<b style="left:'+Math.min(94.7,pos%8*12.5+9)+'%;top:'+Math.max(.3,(pos>>3)*12.5-1)+'%;color:#151515;background:'+colors[g]+'">'+symbols[g]+'</b>':''
@@ -424,18 +459,20 @@ if(force||html!==lastBoard){endFlight();grid.innerHTML=html+badgeHTML;lastBoard=
 else if(grid._badge!==badgeHTML){grid.querySelector(':scope > b')?.remove();if(badgeHTML)grid.insertAdjacentHTML('beforeend',badgeHTML)}
 grid._badge=badgeHTML
 if(m)grid.querySelector('[data-square="'+m.to+'"]')?.classList.toggle('brilliantSquare',!!brilliant)
-;['bottomP','topP'].forEach((id,j)=>{let i=j^flip;by(id).className='player '+(i?'dark':'');let markup=portrait(i)+'<span class="grow name">'+profileLink(source,users[i],names[i])+'</span>'+(win!==-1?(i===win?'<small class="verdict">'+crown+'Winner</small>':'<small class="verdict defeat">'+(flag?'Out of time':mate?'Checkmate':'Lost')+'</small>'):j?(example?'<span class="pill">Sample · Paris 1858</span>':''):'<small>'+esc(result)+'</small>')+clockHTML(i);if(by(id)._player!==markup){by(id).innerHTML=markup;by(id)._player=markup}})
+;['bottomP','topP'].forEach((id,j)=>{let i=j^flip;by(id).className='player '+(i?'dark':'');let markup=portrait(i)+'<span class="grow name">'+profileLink(source,users[i],names[i])+'</span>'+(drawn?'<small class="verdict split">½ '+(j?'Draw':drawn)+'</small>':win!==-1?(i===win?'<small class="verdict">'+crown+'Winner</small>':'<small class="verdict defeat">'+(flag?'Out of time':mate?'Checkmate':'Lost')+'</small>'):j?(example?'<span class="pill">Sample · Paris 1858</span>':''):'<small>'+esc(result)+'</small>')+clockHTML(i);if(by(id)._player!==markup){by(id).innerHTML=markup;by(id)._player=markup}})
 }
 function format(s){return s?.mate===0?'Mate':!s?'':s.mate!=null?'M'+(s.cp<0?'−':'')+Math.abs(s.mate):(s.cp>0?'+':'')+(s.cp/100).toFixed(2)}
 function prob(cp){return 1/(1+Math.exp(-cp/270))}
-function jump(i,animate=true){
+function jump(i,animate=true,session=null){
+if(!session)stopPlayback()
 let old=at,leaving=!!branch
 follow=false;clearTrial();at=Math.max(0,Math.min(i,moves.length));render(true)
 awaiting=-1
 if(animate&&!leaving&&at!==old){
 if(at===old-1)slide(moves[old-1],true)
-else if(at>old)slide(moves[at-1])
+else if(at>old)slide(moves[at-1],false,false,session?.fast&&at<session.end?session.ms:SLIDE_MS)
 }
+if(session?.fast&&at<session.end)return
 if(leaving&&old===at)return
 if(at>old){moveSound(moves[at-1],grades[at-1]?.rank,false,animate&&!leaving);if(!grades[at-1])awaiting=at}
 else if(at<old)moveSound(moves[old-1],null,true)
@@ -459,11 +496,11 @@ by('flight').replaceChildren()
 by('board').classList.remove('inMotion')
 by('board').querySelectorAll('.landing').forEach(el=>el.classList.remove('landing'))
 }
-function slide(m,reverse=false,auto=false){
+function slide(m,reverse=false,auto=false,duration=SLIDE_MS){
 if(!m||!motion())return
 endFlight()
 let grid=by('board'),overlay=by('flight'),parts=[]
-let state={id:0,fen:currentFen(),flipped:!!flip,auto,remaining:SLIDE_MS/1000}
+let state={id:0,fen:currentFen(),flipped:!!flip,auto,remaining:duration/1000}
 flight=state
 grid.classList.add('inMotion')
 function sprite(from,to,kind,color,role='moving'){
@@ -486,7 +523,7 @@ if(m.piece==='k'&&/^O-O/.test(m.san)){
 let long=m.to[0]==='c',r=m.to[1];travel((long?'a':'h')+r,(long?'d':'f')+r,'r')
 }
 travel(m.from,m.to,m.piece)
-let start=window.performance?.now?.()??null,duration=SLIDE_MS
+let start=window.performance?.now?.()??null
 function paint(t){
 state.remaining=duration*(1-t)/1000
 let progress=slideProgress(t)
@@ -600,7 +637,9 @@ by('cards').innerHTML=names.map((n,i)=>'<div><div class="row"><span class="token
 function report(){
 let data=[0,1].map(side=>{
 let rows=grades.filter((g,j)=>j%2===side),n=rows.length,normal=rows.filter(g=>g.cpLoss!=null)
-let acc=n?rows.reduce((t,g)=>t+g.acc,0)/n:null
+let total=rows.reduce((t,g)=>t+g.weight,0)
+let mean=fn=>rows.reduce((t,g)=>t+g.weight*fn(g.acc),0)/total
+let acc=total ? .75*mean(v=>v)+.25*Math.exp(mean(Math.log)):null
 by('acc'+side).textContent=acc==null?'—':acc.toFixed(1)+'%'
 let worst=normal.reduce((a,b)=>!a||a.cpLoss<b.cpLoss?b:a,null)
 return {rows,n,acc,avg:normal.length?Math.round(normal.reduce((t,g)=>t+g.cpLoss,0)/normal.length):'—',best:n?Math.round(100*rows.filter(g=>g.best).length/n)+'%':'—',worst}
@@ -620,9 +659,15 @@ else extra+=markup
 })
 let breakdown=by('breakdown'),expanded=by('moreRanks')?.open
 breakdown.innerHTML=h+'<details id="moreRanks" '+(expanded?'open':'')+'><summary>More move types</summary>'+extra+'</details>'
-let ready=grades.length===moves.length&&data.every(d=>d.n>=5)&&ratings.every(r=>Number.isFinite(r)&&r>0)
-by('rating').innerHTML=row('Est. game rating',(d,i)=>ready?Math.max(100,10*Math.round(((ratings[0]+ratings[1])/2+Math.max(-400,Math.min(400,12*(d.acc-data[1-i].acc))))/10)):'—')
-by('rating').title=ready?'Rough comparison based on player ratings and accuracy. See analysis method below.':'Requires both player ratings, five moves per side and a completed analysis.'
+function estimate(d,i){
+let elo=ratings[i]
+if(!Number.isFinite(elo)||elo<=0||d.n<5||d.acc==null||grades.length!==moves.length)return '—'
+let baseline=Math.min(95,61+.012*elo)
+let delta=Math.max(-700,Math.min(700,32*(d.acc-baseline)*d.n/(d.n+8)))
+return Math.max(100,50*Math.round((elo+delta)/50))
+}
+by('rating').innerHTML=row('Est. game rating',estimate)
+by('rating').title='Single-game estimate based on starting rating and move quality. Requires a rating and at least five moves.'
 by('metrics').innerHTML=row('Avg. loss (cp)',d=>d.avg)+row('Engine match',d=>d.best)+row('Largest drop (cp)',d=>d.worst?.cpLoss?'<button onclick="reviewAt('+(d.worst.index+1)+')">'+d.worst.cpLoss+'</button>':d.worst?'0':'—')+row('Checks',d=>d.rows.filter(g=>/[+#]/.test(moves[g.index].san)).length)+row('Captures',d=>d.rows.filter(g=>moves[g.index].captured).length)
 }
 const word={p:'pawn',n:'knight',b:'bishop',r:'rook',q:'queen',k:'king'},value={p:1,n:3,b:3,r:5,q:9,k:20}
@@ -846,6 +891,7 @@ ideas.push(idea)
 return ideas
 }
 function startBest(){
+stopPlayback()
 if(preview)return
 let seq=pathMoves(),played=seq.at(-1),root=branch?response?.before:scores[at-1]
 if(!played||!root?.best)return
@@ -904,6 +950,8 @@ by('stats').hidden=by('start').hidden=!summary
 by('start').disabled=!moves.length
 let nextBtn=by('keyNext')
 nextBtn.hidden=summary||!!preview||!!branch||busy
+by('transport').hidden=nextBtn.hidden
+transportState()
 let done=at===moves.length
 nextBtn.textContent=done?'Back to summary':'Next key moment →'
 nextBtn.title=done?'Return to the game summary':'Jump to the next key moment'
@@ -931,7 +979,7 @@ by('advanced').ontoggle=()=>{if(by('advanced').open)by('stats').scrollTop=by('st
 by('notes').onclick=()=>notes(by('opening').hidden)
 by('closeNotes').onclick=()=>notes(false)
 by('mt').onclick=()=>{summary=follow=false;render(true)}
-by('st').onclick=()=>{awaiting=-1;summary=true;clearTrial();notes(false);render();by('stats').scrollTop=0}
+by('st').onclick=()=>{stopPlayback();awaiting=-1;summary=true;clearTrial();notes(false);render();by('stats').scrollTop=0}
 function nextMoment(){
 let first=grades.findIndex(g=>g.rank===5),last=grades.map(g=>g.rank).lastIndexOf(5)
 for(let i=at;i<grades.length;i++){
@@ -940,10 +988,44 @@ if(i===first||i===last||((!viewSide||moves[i].color===viewSide)&&[0,1,2,8,9,10].
 }
 return moves.length
 }
+let playback=null
+function transportState(){
+by('previousPly').disabled=at===0
+by('nextPly').disabled=at>=moves.length
+by('autoplay').textContent=playback?'Ⅱ Pause':at>=moves.length?'↻ Replay':'▶ Play'
+}
+function stopPlayback(){
+if(!playback)return
+clearTimeout(playback.timer)
+playback=null
+transportState()
+}
+function playTo(end,fast=false){
+stopPlayback()
+const session=playback={end,fast,ms:fast?Math.max(55,Math.min(140,1300/(end-at))):1050}
+function advance(){
+if(playback!==session)return
+if(summary||branch||preview||at>=end)return stopPlayback()
+jump(at+1,true,session)
+if(at===end)return stopPlayback()
+session.timer=setTimeout(advance,session.ms+(fast?28:0))
+}
+advance()
+}
+by('previousPly').onclick=()=>step(-1)
+by('nextPly').onclick=()=>step(1)
+by('autoplay').onclick=()=>{
+if(playback)return stopPlayback()
+if(at===moves.length)jump(0,false)
+playTo(moves.length)
+}
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#autoplay,#keyNext'))stopPlayback()},true)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopPlayback()})
+document.addEventListener('keydown',e=>{if(e.key==='Escape')stopPlayback()})
 by('keyNext').onclick=()=>{
 if(at>=moves.length){by('st').click();return}
-let target=nextMoment()
-jump(target,target===at+1)
+if(playback?.fast)return stopPlayback()
+playTo(nextMoment(),true)
 }
 by('start').onclick=()=>{
 if(!moves.length)return
@@ -1061,10 +1143,12 @@ function load(pgn,players,black=false,sample=false,origin="",elos=[],game=null,s
 if(!Chess)throw Error('Chess library unavailable. Reconnect and reload the page.')
 let c=new Chess();c.loadPgn(pgn.trim().replace(/\r/g,''));let h=c.getHeaders?.()||c.header(),a=c.history({verbose:true})
 if(!a.length||a[0].before!==new Chess().fen())throw Error('Use a standard chess game from the starting position.')
-stop();moves=a;positions=[a[0].before,...a.map(v=>v.after)];names=players||[h.White||'White',h.Black||'Black'];example=sample;flip=black;result=h.Result||pgn.trim().match(/(1-0|0-1|1\/2-1\/2)$/)?.[0]||'';scores=[];grades=[];source=origin||(/lichess\.org/i.test(h.Site)?'Lichess':/chess\.com/i.test(h.Site)?'Chess.com':'')
+stopPlayback();stop();moves=a;positions=[a[0].before,...a.map(v=>v.after)];names=players||[h.White||'White',h.Black||'Black'];example=sample;flip=black;result=h.Result||pgn.trim().match(/(1-0|0-1|1\/2-1\/2)$/)?.[0]||'';scores=[];grades=[];source=origin||(/lichess\.org/i.test(h.Site)?'Lichess':/chess\.com/i.test(h.Site)?'Chess.com':'')
 users=sample?[]:game?[game.white.username,game.black.username]:[h.White,h.Black]
 if(game?.white.result==='win')result='1-0'
 if(game?.black.result==='win')result='0-1'
+drawReason=drawLabel(c,result,h.Termination,game)
+if(drawReason)result='1/2-1/2'
 timedOut=['1-0','0-1'].includes(result)&&([game?.white.result,game?.black.result,game?.status].some(x=>['timeout','outoftime'].includes(x))||/on time\b|time forfeit|out of time|timed? ?out|flag (?:fell|fall)/i.test(h.Termination||''))
 let sides=game?[game.white,game.black].map(({username,rating,result})=>({username,rating,result})):null
 currentReview=sample?null:{pgn,players,black,origin:source,elos,game:game?{white:sides[0],black:sides[1],clocks:game.clocks,time_control:game.time_control,status:game.status,time_class:game.time_class,end_time:game.end_time,opening:game.opening}:null}
@@ -1080,14 +1164,20 @@ by('run').textContent='Reanalyze';by('status').textContent='';render()
 }else analyze()
 }
 const book=['e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7','e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6','e4 e5 Nf3 d6 d4','e4 e5 Nf3 Nf6','e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6','e4 c5 Nf3 Nc6 d4 cxd4 Nxd4','e4 e6 d4 d5','e4 c6 d4 d5','e4 d5 exd5 Qxd5','d4 d5 c4 e6 Nc3 Nf6','d4 d5 c4 c6','d4 Nf6 c4 g6 Nc3 Bg7','d4 Nf6 c4 e6 Nc3 Bb4','d4 d5 Bf4','c4 e5','Nf3 d5']
+// Independent rating-adjusted expected points. More experienced players convert smaller edges.
+function expectedPoints(cp,rating){
+let scale=Math.max(165,Math.min(330,350-.068*(rating||1500)))
+return 1/(1+Math.exp(-cp/scale))
+}
 function grade(i,seq=moves,evals=scores){
-let a=evals[i],b=evals[i+1],m=seq[i],sign=i%2?-1:1,best=m.lan===a.best,p=prob(sign*a.cp),q=prob(sign*b.cp),loss=best?0:Math.max(0,p-q),c=new Chess(m.before),line=[],val={p:1,n:3,b:3,r:5,q:9,k:0}
+let expected=cp=>expectedPoints(cp,ratings[i%2])
+let a=evals[i],b=evals[i+1],m=seq[i],sign=i%2?-1:1,best=m.lan===a.best,p=expected(sign*a.cp),q=expected(sign*b.cp),loss=best?0:Math.max(0,p-q),c=new Chess(m.before),line=[],val={p:1,n:3,b:3,r:5,q:9,k:0}
 let forced=c.moves().length===1
 for(let u of a.pv.slice(0,5)){try{line.push(c.move(u).san)}catch{break}}
 let sacrifice=val[m.piece]>=3&&val[m.piece]>(val[m.captured]||0)&&new Chess(m.after).moves({verbose:true}).some(t=>t.to===m.to&&val[t.piece]<val[m.piece])
 let known=i<14&&book.some(t=>(t+' ').startsWith(seq.slice(0,i+1).map(v=>v.san).join(' ')+' '))
-let rank=forced?6:known&&loss<.05?5:best&&sacrifice&&q>.52?0:best&&a.alt!=null&&p-prob(sign*a.alt)>.13&&p>.4?1:best?2:(a.mate!=null&&sign*a.cp>0&&b.mate==null&&q<.9||p>.8&&q<.57&&q>.36)?9:loss>=.2?10:loss>=.1?8:loss>=.05?7:loss>=.02?4:3
-return {rank,index:i,best,cpLoss:a.mate!=null||b.mate!=null?null:best?0:Math.max(0,sign*(a.cp-b.cp)),line:line.join(' ')||a.best,acc:100*Math.exp(-5*loss)}
+let rank=forced?6:known&&loss<.05?5:best&&sacrifice&&q>.52?0:best&&a.alt!=null&&p-expected(sign*a.alt)>.13&&p>.4?1:best?2:(a.mate!=null&&sign*a.cp>0&&b.mate==null&&q<.9||p>.8&&q<.57&&q>.36)?9:loss>=.2?10:loss>=.1?8:loss>=.05?7:loss>=.02?4:loss===0?2:3
+return {rank,index:i,best,cpLoss:a.mate!=null||b.mate!=null?null:best?0:Math.max(0,sign*(a.cp-b.cp)),line:line.join(' ')||a.best,weight:forced?0:rank===5 ? .4 :Math.max(.25,4*p*(1-p),loss),acc:100*Math.exp(-4.5*loss)}
 }
 function ask(w,commands,end,sign=1,update){
 return new Promise((resolve,reject)=>{
@@ -1106,7 +1196,7 @@ by('percent').textContent=value+'%'
 by('analysisProgress').value=value
 }
 async function analyze(){
-stop();gameDepth=+by('depth').value;let id=serial;busy=true;summary=true;notes(false);clearTrial();grades=[];scores=[];setPercent(0);render();by('depth').disabled=true;by('run').textContent='Stop'
+stopPlayback();stop();gameDepth=+by('depth').value;let id=serial;busy=true;summary=true;notes(false);clearTrial();grades=[];scores=[];setPercent(0);render();by('depth').disabled=true;by('run').textContent='Stop'
 const status=t=>by('status').textContent=t
 status('Loading Stockfish on this device…')
 try{
@@ -1338,7 +1428,7 @@ catch{by('error').textContent='Could not update history.'}
 }
 by('historyBtn').onclick=()=>{modal('Review history','');showReviews()}
 let lookup=0
-function modal(title,html){lookup++;by('heading').textContent=title;by('error').textContent='';by('content').innerHTML=html;if(!by('modal').open)by('modal').showModal();by('modal').scrollTop=0}
+function modal(title,html){stopPlayback();lookup++;by('heading').textContent=title;by('error').textContent='';by('content').innerHTML=html;if(!by('modal').open)by('modal').showModal();by('modal').scrollTop=0}
 by('paste').onclick=()=>{modal('Import a game','<textarea id="pgn" rows="10" placeholder="Paste one completed game in PGN format"></textarea><button class="go" id="import">Analyze PGN</button>');by('import').onclick=()=>{try{load(by('pgn').value)}catch(e){by('error').textContent='Check your PGN and connection. Use one standard game from the starting position.'}}}
 async function api(path){let r=await fetch('https://api.chess.com/pub/player/'+path,{signal:AbortSignal.timeout(30000)});if(!r.ok)throw Error(r.status===404?'Username not found.':r.status===429?'Please wait a minute before searching again.':'Chess.com is unavailable.');return r.json()}
 function showGames(games,u,box){
@@ -1602,6 +1692,44 @@ const openings=new Map(Object.entries({'e4':"King’s Pawn Game",'e4 e5':'Open G
 let openKey=null,wikiTask,wikiCache=new Map(),wikiAbort
 const root='Chess Opening Theory',wiki='https://en.wikibooks.org'
 function wikiLink(title){return wiki+'/wiki/'+title.replaceAll(' ','_').split('/').map(encodeURIComponent).join('/')}
+const guides={
+'':['White moves first. Try a central pawn move to open a diagonal for a bishop, or develop a knight to control the center.'],
+'e4':['White’s pawn controls d5 and f5 and clears a path for the bishop on f1. White often plays Nf3 next, aiming to castle quickly. Black can meet White in the center with …e5 or challenge d4 from the flank with …c5.'],
+'e4 e5':['Both sides have opened a diagonal for their king’s bishop. Nf3 develops with a threat against e5. Black can defend with …Nc6 or counterattack with …Nf6.'],
+'e4 c5':['Black controls d4 from the side. If White plays Nf3 and d4, Black can trade a wing pawn for a central pawn and put a rook on the half-open c-file.'],
+'e4 e6':['Black prepares …d5. If White advances e5, Black can challenge the base of the pawn chain with …c5.'],
+'e4 c6':['Black prepares …d5 while leaving the c8 bishop a way out. White can take more space with d4.'],
+'e4 d5':['Black immediately attacks e4. After exd5 Qxd5, Nc3 develops a knight while attacking the queen.'],
+'e4 e5 Nf3':['The knight attacks e5 and helps White castle. Watch how Black answers the threat before choosing a square for the bishop.'],
+'e4 e5 Nf3 Nc6':['Black defends e5. White can attack its defender with Bb5 or put pressure on f7 with Bc4.'],
+'e4 e5 Nf3 Nc6 Bb5':['White puts pressure on the knight defending e5. Taking the knight immediately can let Black recover the pawn with a queen attack.'],
+'e4 e5 Nf3 Nc6 Bc4':['The bishop points at f7, a pawn defended only by the king. White can castle soon and prepare d4 with c3.'],
+'e4 e5 Nf3 d6':['The pawn protects e5 but limits the bishop on f8. White can challenge the center immediately with d4.'],
+'d4':['The queen protects the pawn on d4. White controls e5 and can now develop the bishop on c1. Black often contests e5 with …Nf6 or plants a pawn on d5.'],
+'d4 d5':['White can use the c-pawn to challenge Black’s central pawn. Developing the dark-squared bishop first is another route.'],
+'d4 d5 c4':['White offers a flank pawn to draw the d5 pawn away from the center. Black can accept or reinforce d5 with …e6 or …c6.'],
+'d4 Nf6':['The knight stops White building a broad center with e4 right away. White can play c4 and Nc3 to support that advance.'],
+'c4':['White controls d5 without committing either central pawn. A knight on c3 can increase that pressure.'],
+'Nf3':['White develops a knight, covers e5 and keeps both central pawns flexible.']
+}
+function guideHTML(san,key){
+let prefix=san.slice()
+while(prefix.length&&!guides[prefix.join(' ')])prefix.pop()
+let line=prefix.map((m,i)=>(i%2?'':(i/2+1)+'. ')+m).join(' ')
+let note=prefix.length||!san.length?guides[prefix.join(' ')][0]:''
+let replies=[...new Set(book.map(row=>row.split(' ')).filter(row=>row.slice(0,san.length).join(' ')===key).map(row=>row[san.length]).filter(Boolean))]
+return (line?'<div class="lineName">'+(prefix.length<san.length?'Earlier in this line · ':'')+esc(line)+'</div>':'')+(note?'<p>'+note+'</p>':'')+(!preview&&replies.length?'<div class="lineName">Try a continuation</div>'+replies.map(m=>'<button class="reply" data-san="'+m+'">'+m+'</button>').join(''):'')
+}
+by('reading').onclick=e=>{
+let san=e.target.dataset.san
+if(!san||preview)return
+stopPlayback()
+let c=new Chess(currentFen())
+if(!c.moves().includes(san))return
+let m=c.move(san)
+selectSquare(m.from)
+playSquare(m.to,m.promotion)
+}
 function opening(){
 if(summary)return
 let san=pathMoves().slice(0,32).map(m=>m.san),key=san.join(' ')
@@ -1613,15 +1741,17 @@ let eco=match?.match(/^([A-E]\d\d) /)?.[1]
 by('eco').textContent=eco||'Opening'
 by('opname').textContent=match?match.replace(/^[A-E]\d\d /,''):(san.length?'Opening theory':'Starting position')
 by('openingName').textContent=(eco?eco+' · ':'')+by('opname').textContent
+by('notes').title='Opening notes and Wikibooks'
 if(by('opening').hidden)return
 let titles=[root]
 san.slice(0,Math.min(22,Math.max(12,k+2))).forEach((m,i)=>titles.push(titles.at(-1)+'/'+(Math.floor(i/2)+1)+(i%2?'...':'. ')+m.replace(/[+#]+$/,'')))
-let target=by('reading'),fallback=titles[k]||titles.at(-1)
-target.innerHTML='<a target="_blank" rel="noopener" href="'+wikiLink(fallback)+'">Wikibooks ↗</a>'
+let target=by('reading'),fallback=titles[k||1]||titles[0]
+by('opening').scrollTop=0
+target.innerHTML=guideHTML(san,key)+'<article id="wikiArticle"><a target="_blank" rel="noopener" href="'+wikiLink(fallback)+'">Read on Wikibooks ↗</a></article>'
 if(san.length)wikiTask=setTimeout(()=>readBook(titles,key),350)
 }
 async function readBook(titles,key){
-let abort=wikiAbort=new AbortController(),out=by('reading')
+let abort=wikiAbort=new AbortController(),out=by('wikiArticle')
 let timeout=setTimeout(()=>abort.abort(),12000)
 async function query(params){
 let r=await fetch(wiki+'/w/api.php?'+new URLSearchParams({origin:'*',format:'json',formatversion:2,...params}),{signal:abort.signal})
@@ -1629,6 +1759,7 @@ if(!r.ok)throw Error()
 return r.json()
 }
 try{
+if(titles.length===2&&!wikiCache.has(titles[1]))wikiCache.set(titles[1],{title:titles[1]})
 let missing=titles.slice(1).filter(t=>!wikiCache.has(t))
 if(missing.length){
 let {query:q}=await query({action:'query',titles:missing.join('|'),redirects:1})
@@ -1640,14 +1771,15 @@ let pick=titles.slice(1).reverse().find(t=>wikiCache.get(t))
 if(!pick)return
 let page=wikiCache.get(pick)
 if(!page.paras){
-let {parse}=await query({action:'parse',pageid:page.pageid,prop:'text',disableeditsection:1})
+let {parse}=await query({action:'parse',...(page.pageid?{pageid:page.pageid}:{page:page.title,redirects:1}),prop:'text',disableeditsection:1})
 let tpl=document.createElement('template');tpl.innerHTML=parse.text
 tpl.content.querySelectorAll('table,script,style,sup,.navbox,.metadata,.mw-editsection,.noprint,figure,.thumb,.reflist').forEach(n=>n.remove())
 page.paras=[...tpl.content.querySelectorAll('p,li,dd')].filter(p=>!p.querySelector('p,li,dd')).map(p=>p.textContent.trim().replace(/\s+/g,' ')).filter(t=>t.length>22&&!t.startsWith('Position in Forsyth'))
 }
 if(key!==openKey)return
 let p=page.paras,link=wikiLink(page.title)
-out.innerHTML=(p.length?'<p>'+esc(p[0])+'</p>':'')+(p.length>1?'<details><summary>Read more</summary>'+p.slice(1).map(t=>'<p>'+esc(t)+'</p>').join('')+'</details> ':'')+'<a target="_blank" rel="noopener" href="'+link+'">Wikibooks · '+esc(pick.split('/').at(-1))+' ↗</a> <small> · <a target="_blank" rel="noopener" href="'+link+'?action=history">Contributors</a> · <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small>'
+if(!p.length)return
+out.innerHTML='<div class="lineName">Wikibooks · '+esc(pick.split('/').at(-1))+'</div>'+p.slice(0,2).map(t=>'<p>'+esc(t)+'</p>').join('')+(p.length>2?'<details><summary>Read more</summary>'+p.slice(2).map(t=>'<p>'+esc(t)+'</p>').join('')+'</details> ':'')+'<a target="_blank" rel="noopener" href="'+link+'">Wikibooks · '+esc(pick.split('/').at(-1))+' ↗</a> <small> · <a target="_blank" rel="noopener" href="'+link+'?action=history">Contributors</a> · <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small>'
 out.scrollTop=0
 }catch{}finally{clearTimeout(timeout)}
 }
