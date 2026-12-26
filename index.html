@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chess Analysis</title>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>chess analysis.</title>
+<meta name="description" content="Review a Chess.com or Lichess game and try your own lines with Stockfish in your browser.">
 <script>
 const themeMedia=window.matchMedia('(prefers-color-scheme: dark)')
 let savedTheme
@@ -193,8 +194,24 @@ aside:not(.calculating) #loading{display:none}
 @media(max-width:900px){header{height:auto;flex-wrap:wrap;padding-block:14px}header form{order:4;width:100%}header form input{width:0;flex:1}}
 @media(max-width:460px){header{gap:4px;padding-inline:8px}.brand{font-size:21px;gap:4px}#paste{font-size:12px}.player{gap:5px}.player .verdict{font-size:12px}.player .clock{padding:3px 5px}}
 @media(max-width:365px){.brand svg{display:none}}
+.brand{font:650 clamp(20px,2.1vw,30px)/1 system-ui,sans-serif;letter-spacing:-.064em;gap:8px}
+.brand svg{width:1em;height:1.1em}.period{color:var(--green)}
+.credit{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.credit a{text-decoration:none;font-weight:600}.credit a:hover{text-decoration:underline}
+.rankRow{display:grid;grid-template-columns:46% 18% 18% 18%;align-items:center;text-align:center;width:100%;padding:0 5px;min-height:clamp(32px,4.25vh,40px);border-radius:5px;font-size:.93rem;font-weight:650;line-height:1.1}
+.rankRow>span:first-child{text-align:left}
+.rankRow b{font-weight:800;color:var(--day);font-size:1.13rem}
+[data-theme=dark] .rankRow b{color:var(--tone)}
+.rankRow:disabled{opacity:1;cursor:default;background:transparent}
+.rankRow .rankIcon{display:grid;place-items:center;justify-self:center;width:23px;height:23px;border-radius:50%;background:var(--tone);color:white;font:900 16px/1 system-ui,sans-serif;letter-spacing:-.06em;text-shadow:0 1px 2px #0003}
+.rankIcon svg{width:74%;height:74%}
+.rankRow .double{font-size:14px}
+.rankRow.rankHead{font-size:.78rem;color:var(--muted);font-weight:500;min-height:28px;margin:1px 0 2px;border-bottom:1px solid var(--rule);border-radius:0}
+.rankHead .token{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px}
+#moreRanks summary{font-size:.82rem;color:var(--muted);padding:6px 5px;width:fit-content}
+@media(max-width:460px){.brand{font-size:18px;gap:4px}.rankRow{min-height:37px}}
 </style>
-<header><a class="brand" href="./" title="Return to the sample game"><svg viewBox="0 0 36 40" aria-hidden="true"><path d="M2 35h32v4H2zM4 33v-5l10-9-6 3-6-4L13 5V0l7 4C30 6 34 16 32 33H20c3-12 2-17-1-20 1 8-1 14-6 20z"/><circle cx="13" cy="11" r="1.8" fill="#f7f5ed"/></svg><span>Chess <em>Analysis</em></span></a><div class="grow"></div>
+<header><a class="brand" href="./" title="Return to the sample game"><svg viewBox="0 0 36 40" aria-hidden="true"><path d="M2 35h32v4H2zM4 33v-5l10-9-6 3-6-4L13 5V0l7 4C30 6 34 16 32 33H20c3-12 2-17-1-20 1 8-1 14-6 20z"/><circle cx="13" cy="11" r="1.8" fill="#f7f5ed"/></svg><span>chess analysis<span class="period">.</span></span></a><div class="grow"></div>
 <form id="search"><select id="platform" aria-label="Chess platform"><option>Chess.com</option><option>Lichess</option></select><input id="user" required maxlength="50" placeholder="Username" aria-label="Username" autocapitalize="none" spellcheck="false"><button>Find games</button></form><button id="paste">Import PGN</button>
 <button id="historyBtn" title="Review history" aria-label="Review history"><svg viewBox="0 0 24 24" aria-hidden="true" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2"/></svg><span>History</span></button>
 <button id="themeToggle" type="button" aria-label="Dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M21 13A9 9 0 1 1 11 3a7.5 7.5 0 0 0 10 10Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g></svg></button></header>
@@ -222,7 +239,7 @@ aside:not(.calculating) #loading{display:none}
 <div class="track"><div id="progress"></div></div>
 <div class="tools"><b id="engine" class="grow">Stockfish 19 Lite</b><select id="depth" aria-label="Engine depth"><option value="10">Quick · 10</option><option selected value="13">Standard · 13</option><option value="16">Deep · 16</option></select><button id="run">Analyze game</button></div><small id="status" role="status"></small>
 </aside></div>
-<footer><details><summary>Analysis method &amp; sources</summary><p>Chess Analysis estimates accuracy and move labels independently of Chess.com and Lichess. Scores are from White’s perspective. Each centipawn score is mapped to a win estimate using 1 / (1 + exp(−score / 270)). Accuracy averages 100 × exp(−5 × probability lost) per player. Engine choices lose zero. A loss of 20, 10 or 5 percentage points marks a blunder, mistake or inaccuracy. A missed win or forced mate can be marked Miss. Brilliant flags a top move offering a valuable piece for less material with a favorable evaluation. Great flags a strong best move with a substantially worse second choice. Book covers a small built-in opening list. These are estimates and can change with depth. Select a move category to jump to its next occurrence. Estimated game rating is a rough comparison for this game only. It uses the two players’ average starting rating plus 12 points per percentage point of accuracy advantage over the opponent, capped at ±400. It is rounded to the nearest 10 and requires both ratings and at least five moves per player. It is not an official rating or a prediction of future strength.</p>
+<footer><div class="credit"><span>made by <a href="https://github.com/harel-p">visualzombie</a></span><a href="https://github.com/harel-p/chess-analysis">view source ↗</a></div><details><summary>Analysis method &amp; sources</summary><p>Chess Analysis estimates accuracy and move labels independently of Chess.com and Lichess. Scores are from White’s perspective. Each centipawn score is mapped to a win estimate using 1 / (1 + exp(−score / 270)). Accuracy averages 100 × exp(−5 × probability lost) per player. Engine choices lose zero. A loss of 20, 10 or 5 percentage points marks a blunder, mistake or inaccuracy. A missed win or forced mate can be marked Miss. Brilliant flags a top move offering a valuable piece for less material with a favorable evaluation. Great flags a strong best move with a substantially worse second choice. Book covers a small built-in opening list. These are estimates and can change with depth. Select a move category to jump to its next occurrence. Estimated game rating is a rough comparison for this game only. It uses the two players’ average starting rating plus 12 points per percentage point of accuracy advantage over the opponent, capped at ±400. It is rounded to the nearest 10 and requires both ratings and at least five moves per player. It is not an official rating or a prediction of future strength.</p>
 <p><a href="https://commons.wikimedia.org/wiki/File:President_Barack_Obama_(cropped)_4.jpg" target="_blank" rel="noopener">Barack Obama portrait</a> by Pete Souza. The site generates the chess commentary.</p>
 <p>Piece sounds adapted from <a href="https://pixabay.com/sound-effects/film-special-effects-chess-pieces-60890/" target="_blank" rel="noopener">Chess Pieces by simone_ds (Freesound) on Pixabay</a>.</p>
 When the game includes clock readings, the clocks show time remaining after each move. Move times use recorded elapsed time when present. Otherwise they are estimates based on successive readings and the increment, and can be affected by rounding, lag, time bonuses or first-move rules. Clocks are hidden during variations.<br>Right-drag and release to draw an arrow. Right-click to highlight a square red. Hold Shift for red, Ctrl for green or Alt for blue. Repeat to remove one mark. Left-click or press Escape to clear.<br>Completed games only · <a href="https://github.com/nmrugg/stockfish.js">Stockfish.js (GPLv3)</a> · <a href="https://github.com/jhlywa/chess.js">chess.js</a> · Openings via <a href="https://github.com/lichess-org/chess-openings">Lichess</a> · Public games via Chess.com and Lichess</details></footer></main>
@@ -555,12 +572,20 @@ let worst=normal.reduce((a,b)=>!a||a.cpLoss<b.cpLoss?b:a,null)
 return {rows,n,acc,avg:normal.length?Math.round(normal.reduce((t,g)=>t+g.cpLoss,0)/normal.length):'—',best:n?Math.round(100*rows.filter(g=>g.best).length/n)+'%':'—',worst}
 })
 function row(title,fn){return '<div class="summary"><div>'+fn(data[0],0)+'</div><span>'+title+'</span><div>'+fn(data[1],1)+'</div></div>'}
-let h=row('Moves analyzed',d=>d.n)
+let h='<div class="rankRow rankHead"><span>Moves analyzed</span><span title="White"><i class="token"></i>'+data[0].n+'</span><span></span><span title="Black"><i class="token dark"></i>'+data[1].n+'</span></div>'
+const tones=['#24aece','#769fc2','#88b74a','#91bc57','#81ad83','#ba9165','#8994a2','#d3a238','#f7a052','#f56c60','#f04a40']
+const day=['#006c84','#305f90','#477218','#4b701e','#406943','#795127','#505966','#836010','#99460a','#a1362c','#b12820']
+const thumb='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 10h4v12H2zm6 0 4-5 1-4c3 0 4 2 3 5l-1 3h5c2 0 3 1 2 4l-2 7q-.5 2-3 2h-6l-3-1Z"/></svg>'
+let extra=''
 labels.forEach((label,r)=>{
-let counts=data.map(d=>d.rows.filter(g=>g.rank===r).length)
-h+='<div class="summary">'+counts[0]+'<button onclick="findRank('+r+')" '+(counts[0]+counts[1]?'':'disabled')+'>'+badge(r)+label+'</button>'+counts[1]+'</div>'
+let count=data.map(d=>d.rows.filter(g=>g.rank===r).length)
+let symbol=r===3?thumb:r===9?'✕':symbols[r]
+let markup='<button class="rankRow" style="--tone:'+tones[r]+';--day:'+day[r]+'" aria-label="'+label+', White '+count[0]+', Black '+count[1]+'" onclick="findRank('+r+')" '+(count[0]+count[1]?'':'disabled')+'><span>'+label+'</span><b>'+count[0]+'</b><span aria-hidden="true" class="rankIcon '+([0,7,10].includes(r)?'double':'')+'">'+symbol+'</span><b>'+count[1]+'</b></button>'
+if([1,2,3,8,9,10].includes(r)||(r===0&&count[0]+count[1]))h+=markup
+else extra+=markup
 })
-by('breakdown').innerHTML=h
+let breakdown=by('breakdown'),expanded=by('moreRanks')?.open
+breakdown.innerHTML=h+'<details id="moreRanks" '+(expanded?'open':'')+'><summary>More move types</summary>'+extra+'</details>'
 let ready=grades.length===moves.length&&data.every(d=>d.n>=5)&&ratings.every(r=>Number.isFinite(r)&&r>0)
 by('rating').innerHTML=row('Est. game rating',(d,i)=>ready?Math.max(100,10*Math.round(((ratings[0]+ratings[1])/2+Math.max(-400,Math.min(400,12*(d.acc-data[1-i].acc))))/10)):'—')
 by('rating').title=ready?'Rough comparison based on player ratings and accuracy. See analysis method below.':'Requires both player ratings, five moves per side and a completed analysis.'
