@@ -2,35 +2,17 @@
 
 **[open the site ↗](https://harel-p.github.io/chess-analysis/)** · [report a bug](https://github.com/harel-p/chess-analysis/issues/new) · [what changed](CHANGELOG.md)
 
-Find the move that turned a game, try the line you had in mind, and see what Stockfish would play. Free to use in your browser. No sign-in required.
+no sign in, i didn't want to pay for diamond membership so i created the analysis myself using the same engine that calculates evaluation in chess.com (stockfish 19 lite)
 
-## Try it in a minute
+- im sure theres stronger evaluation with membership included? Unsure how to get into more 'depth' in the analysis.
 
-1. Open the site. The sample is Paul Morphy’s 1858 Opera Game.
-2. Select **Start review**. Jump to **16. Qb8+** and see what happens after Black takes the queen.
-3. Play a different move on the board to explore a variation. Choose **Return to game** to get back to the recorded line.
+Should work the same way as in chess.com, arrows show, board flip, what if moves, stuff like that
 
 For your own games, pick Chess.com or Lichess, enter a username and choose a completed game. **Import PGN** accepts one standard game from the normal starting position.
 
-## Reading a review
-
-- **Summary** compares accuracy and move counts for White and Black. Select a category to review an example. **More move types** shows the remaining categories.
-- **Graph** plots the evaluation from White’s perspective. Dots mark brilliant moves, great moves, mistakes, misses and blunders. Select a point to open that position.
-- **Best** plays a suggested line and explains the idea. The depth selector trades speed for a longer search.
-- **History** reopens up to 50 completed reviews in this browser. Clearing site data removes them. The sample game stays out of history.
+history tab shows your previous games, and then the other games from that player
 
 Move labels, accuracy and game ratings are this project’s estimates. See **Analysis method & sources** on the site for the formulas.
-
-## Controls
-
-| Action | Control |
-| --- | --- |
-| Previous or next move | ← or → |
-| Beginning or end | ↓ or ↑ |
-| Highlight a square | Right-click |
-| Draw an arrow | Right-drag and release |
-| Change arrow color | Hold Shift for red, Ctrl for green or Alt for blue |
-| Clear markings | Left-click or Esc |
 
 ## Run locally
 
