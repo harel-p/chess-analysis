@@ -262,15 +262,52 @@ body .player .verdict.split{color:var(--muted);white-space:normal;text-align:rig
 #recentMenu [role=option]:hover,#recentMenu [aria-selected=true]{background:var(--hover,#19584012);color:var(--green)}
 #recentMenu span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 #recentMenu small{margin-left:auto;color:var(--muted);font-weight:400}
+#reviewSide.home>:not(#homePanel):not(#status):not(#notes):not(.tools),#reviewSide.home:not(.activePosition) .tools,#reviewSide.home #run,#reviewSide:not(.home) #homePanel{display:none!important}
+#homePanel{margin:auto 0;padding:16px 3px;overflow:auto;scrollbar-width:thin}
+#homePanel h2{font:normal clamp(26px,2.2vw,34px)/1.15 var(--serif);letter-spacing:-.035em;margin:0 0 8px}
+#homePanel p{line-height:1.5;color:var(--muted);margin:0 0 16px}
+#homePanel .divider{border-top:1px solid var(--rule);margin:26px 0}
+#homePanel :is(.go,.outline,input){display:block;width:100%;min-height:42px;border-radius:6px;padding:8px 12px}
+#homePanel .outline,#homePanel input{border:1px solid var(--rule);color:var(--green)}
+#homePanel .outline:hover,#playedLine button:hover{background:var(--hover,#19584012)}
+#fenBox{margin-top:14px;color:var(--muted);font-size:.9rem}
+#fenBox input{margin:10px 0}
+#turnLabel{display:block;color:var(--green);margin-bottom:8px;font-weight:600}
+#suggest{margin-top:16px}
+#homePanel #pvLine{font:1.14rem/1.6 var(--serif);margin:12px 0;min-height:3.2em;white-space:pre-wrap}
+#playedLine{position:relative;overflow:auto;max-height:135px;margin-bottom:16px}
+#playedLine button{padding:6px 9px;border-radius:4px}
+#playedLine button.on{background:var(--green);color:var(--paper)}
+@media(max-width:820px){#reviewSide.home{height:auto;min-height:0}#homePanel{padding-top:0}}
 </style>
-<header><a class="brand" href="./" title="Return to the sample game"><svg viewBox="0 0 36 40" aria-hidden="true"><path d="M2 35h32v4H2zM4 33v-5l10-9-6 3-6-4L13 5V0l7 4C30 6 34 16 32 33H20c3-12 2-17-1-20 1 8-1 14-6 20z"/><circle cx="13" cy="11" r="1.8" fill="#f7f5ed"/></svg><span>chess analysis<span class="period">.</span></span></a><div class="grow"></div>
+<header><a class="brand" href="./" title="Reset to the starting position"><svg viewBox="0 0 36 40" aria-hidden="true"><path d="M2 35h32v4H2zM4 33v-5l10-9-6 3-6-4L13 5V0l7 4C30 6 34 16 32 33H20c3-12 2-17-1-20 1 8-1 14-6 20z"/><circle cx="13" cy="11" r="1.8" fill="#f7f5ed"/></svg><span>chess analysis<span class="period">.</span></span></a><div class="grow"></div>
 <form id="search"><select id="platform" aria-label="Chess platform"><option>Chess.com</option><option>Lichess</option></select><input id="user" role="combobox" autocomplete="off" aria-autocomplete="list" aria-controls="recentMenu" aria-expanded="false" required maxlength="50" placeholder="Username" aria-label="Username" autocapitalize="none" spellcheck="false"><button>Find games</button><div hidden id="recentMenu" role="listbox" aria-label="Recent players"></div></form><button id="paste">Import PGN</button>
 <button id="historyBtn" title="Review history" aria-label="Review history"><svg viewBox="0 0 24 24" aria-hidden="true" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2"/></svg><span>History</span></button>
 <button id="themeToggle" type="button" aria-label="Dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M21 13A9 9 0 1 1 11 3a7.5 7.5 0 0 0 10 10Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g></svg></button></header>
 <main>
 <div class="layout"><div hidden id="opening"><div class="row"><small class="grow" id="eco">Opening</small><button id="closeNotes" aria-label="Close opening notes">×</button></div><b id="opname"></b><div id="reading"></div></div><section><div class="player dark" id="topP"></div><div class="position"><div id="meter" role="img" aria-label="Waiting for evaluation"><div id="whiteFill"></div><b id="score">…</b></div><div class="stage"><div class="board" id="board" aria-label="Chessboard. Right-drag and release to draw an arrow. Right-click to highlight a square red. Left-click to clear."></div><div id="flight" aria-hidden="true"></div><svg id="annotations" viewBox="0 0 800 800" aria-hidden="true"></svg></div></div><div class="player" id="bottomP"></div>
 <div class="controls"><button title="Flip board" aria-label="Flip board" id="flip"><svg viewBox="0 0 24 24"><path d="M4 9a8 8 0 0114-3l2 3m0-6v6h-6M20 15a8 8 0 01-14 3l-2-3m0 6v-6h6"/></svg></button><button title="Beginning of game (↓)" aria-keyshortcuts="ArrowDown" aria-label="First" onclick="jump(0)"><svg viewBox="0 0 24 24"><path d="M6 5v14M18 5l-7 7 7 7"/></svg></button><button title="Previous" aria-label="Previous" onclick="step(-1)"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button title="Next" aria-label="Next" onclick="step(1)"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button title="End of game (↑)" aria-keyshortcuts="ArrowUp" aria-label="Last" onclick="jump(moves.length)"><svg viewBox="0 0 24 24"><path d="M18 5v14M6 5l7 7-7 7"/></svg></button><small id="count"></small><button id="sound" title="Mute sound" aria-label="Mute sound"></button></div></section>
-<aside id="reviewSide">
+<aside id="reviewSide" class="home">
+<div id="homePanel">
+<div id="intro">
+<h2>Review a game</h2>
+<p>Find a player on Chess.com or Lichess to choose a game.</p>
+<button class="go" id="findPlayer">Enter username →</button>
+<div class="divider"></div>
+<h2>Analyze a position</h2>
+<p>Move a piece to start, or load a position from FEN.</p>
+<button class="outline" id="beginPosition" disabled>Analyze position →</button>
+</div>
+<div hidden id="livePosition">
+<small id="turnLabel"></small>
+<h2>Live analysis</h2>
+<button id="suggest" class="go" disabled>Thinking…</button>
+<p id="pvLine"></p>
+<div id="playedLine"></div>
+<button class="outline" id="resetPosition">Reset board</button>
+</div>
+<details id="fenBox"><summary>Paste FEN</summary><input aria-label="Position FEN" id="fen" autocomplete="off" spellcheck="false" placeholder="Position in FEN notation"><button class="outline" id="loadFen" disabled>Load position</button><small id="fenError" role="alert"></small></details>
+</div>
 <div id="loading"><output id="percent" aria-live="off">0%</output><progress id="analysisProgress" aria-label="Analyzing game" max="100" value="0"></progress></div>
 <nav class="tabs" aria-label="Review view"><button class="on" id="st">Summary</button><button id="mt">Moves</button></nav>
 <div id="stats">
@@ -320,9 +357,9 @@ k:'M24 3V14M19 7H29M13 35C-2 17 12 11 20 18Q17 12 24 12Q31 12 28 18C36 11 50 17 
 function piece(p){let w=p===p.toUpperCase(),t=p.toLowerCase();return '<svg viewBox="0 0 48 48" aria-hidden="true"><g fill="'+(w?'#fffcf2':'#252328')+'" stroke="#161419" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="'+figures[t]+'"/><path d="M11 35H37L41 41Q42 43 39 43H9Q6 43 7 41Z"/>'+(t==='q'?[[5,12],[15,8],[24,5],[34,8],[43,12]].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="2.5"/>').join(''):'')+(!w?'<path stroke="#aaa3a2" stroke-width="1.4" fill="none" d="M13 36H35 '+({n:'M19 14L17 15M26 12Q34 19 33 30',b:'M17 13L24 21',k:'M20 18L24 27 28 18',r:'M16 21H32',q:'M14 30Q24 26 34 30'}[t]||'')+'"/>':'')+'</g></svg>'}
 const labels=['Brilliant','Great','Best','Excellent','Good','Book','Forced','Inaccuracy','Mistake','Miss','Blunder'],symbols=['!!','!','★','✓','+','<svg class="bookIcon" viewBox="0 0 24 24" aria-label="Book" role="img" fill="#fff8e6" stroke="#392c22" stroke-width="1.8" stroke-linejoin="round"><path d="M2 5Q7 3 12 6Q17 3 22 5V20Q17 18 12 21Q7 18 2 20Z"/><path d="M12 6V21M4 8Q7 7 10 9M14 9Q17 7 20 8M4 12Q7 11 10 13M14 13Q17 11 20 12" fill="none" stroke-width="1.4"/></svg>','→','?!','?','×','??'],colors=['#58c9ff','#7cbcff','#94d572','#b1d995','#adbf9c','#d8b691','#c5c7cc','#fbda66','#ffad65','#ed9285','#ff7070']
 function badge(i){return i==null?'':'<span class="badge" title="'+labels[i]+'" style="background:'+colors[i]+';color:#16171a">'+symbols[i]+'</span>'}
-const demo='1. e4 e5 2. Nf3 d6 3. d4 Bg4 4. dxe5 Bxf3 5. Qxf3 dxe5 6. Bc4 Nf6 7. Qb3 Qe7 8. Nc3 c6 9. Bg5 b5 10. Nxb5 cxb5 11. Bxb5+ Nbd7 12. O-O-O Rd8 13. Rxd7 Rxd7 14. Rd1 Qe6 15. Bxd7+ Nxd7 16. Qb8+ Nxb8 17. Rd8# 1-0'
+let home=true
 let source='',ratings=[0,0],follow=false,liveScore=null
-let Chess,moves=[],positions=[],names=['Paul Morphy','Duke & Count'],at=0,flip=false,summary=false,scores=[],grades=[],example=true,serial=0,busy=false,result='1-0'
+let Chess,moves=[],positions=[],names=['White','Black'],at=0,flip=false,summary=false,scores=[],grades=[],serial=0,busy=false,result=''
 let preview=null,previewTimer=null,previewWorker=null,previewTick=0,photos=['',''],photoSession=0
 const avatarCache=new Map()
 let branch=null,selected='',targets=[],response=null,trialError='',trialId=0,trialWorker,drag
@@ -447,13 +484,13 @@ syncMarks()
 if(flight&&(force||flight.fen!==currentFen()||flight.flipped!==!!flip||selected))endFlight()
 let cells=currentFen().split(' ')[0].replaceAll('/','').replace(/\d/g,n=>'.'.repeat(+n)),m=preview||branch?pathMoves().at(-1):moves[at-1],html='',pos
 let finalWinner=!branch&&!preview&&at===moves.length?(result==='1-0'?0:result==='0-1'?1:-1):-1
-let drawn=!branch&&!preview&&at===moves.length&&drawReason
+let drawn=!branch&&!preview&&(home||at===moves.length)&&drawReason
 if((branch||preview)&&m){
 let c=new Chess(currentFen())
 let id=currentFen().split(' ').slice(0,4).join(' ')
 drawn=drawLabel(c,'','',null)||([positions[0],...pathMoves().map(v=>v.after)].filter(f=>f.split(' ').slice(0,4).join(' ')===id).length>=3?'Repetition':'')
 }
-let mate=!!m?.san.endsWith('#'),flag=!mate&&finalFlag(),ended=drawn||mate||flag,win=mate?(m.color==='w'?0:1):finalWinner
+let mate=!!m?.san.endsWith('#')||!!(home&&Chess&&!m&&new Chess(currentFen()).isCheckmate()),flag=!mate&&finalFlag(),ended=drawn||mate||flag,win=mate?(currentFen().split(' ')[1]==='b'?0:1):finalWinner
 for(let j=0;j<64;j++){let i=flip?63-j:j,x=i%8,y=i>>3,s=files[x]+(8-y)
 if(m?.to===s)pos=j
 let royal=ended&&cells[i].toLowerCase()==='k',won=royal&&cells[i]===(win?'k':'K')
@@ -466,11 +503,18 @@ if(force||html!==lastBoard){endFlight();grid.innerHTML=html+badgeHTML;lastBoard=
 else if(grid._badge!==badgeHTML){grid.querySelector(':scope > b')?.remove();if(badgeHTML)grid.insertAdjacentHTML('beforeend',badgeHTML)}
 grid._badge=badgeHTML
 if(m)grid.querySelector('[data-square="'+m.to+'"]')?.classList.toggle('brilliantSquare',!!brilliant)
-;['bottomP','topP'].forEach((id,j)=>{let i=j^flip;by(id).className='player '+(i?'dark':'');let markup=portrait(i)+'<span class="grow name">'+profileLink(source,users[i],names[i])+'</span>'+(drawn?'<small class="verdict split">½ '+(j?'Draw':drawn)+'</small>':win!==-1?(i===win?'<small class="verdict">'+crown+'Winner</small>':'<small class="verdict defeat">'+(flag?'Out of time':mate?'Checkmate':'Lost')+'</small>'):j?(example?'<span class="pill">Sample · Paris 1858</span>':''):'<small>'+esc(result)+'</small>')+clockHTML(i);if(by(id)._player!==markup){by(id).innerHTML=markup;by(id)._player=markup}})
+;['bottomP','topP'].forEach((id,j)=>{let i=j^flip;by(id).className='player '+(i?'dark':'');let markup=(home?'<span class="token '+(i?'dark':'')+'"></span>':portrait(i))+'<span class="grow name">'+profileLink(source,users[i],names[i])+'</span>'+(drawn?'<small class="verdict split">½ '+(j?'Draw':drawn)+'</small>':win!==-1?(i===win?'<small class="verdict">'+crown+'Winner</small>':'<small class="verdict defeat">'+(flag?'Out of time':mate?'Checkmate':'Lost')+'</small>'):j?'':'<small>'+esc(result)+'</small>')+clockHTML(i);if(by(id)._player!==markup){by(id).innerHTML=markup;by(id)._player=markup}})
 }
 function format(s){return s?.mate===0?'Mate':!s?'':s.mate!=null?'M'+(s.cp<0?'−':'')+Math.abs(s.mate):(s.cp>0?'+':'')+(s.cp/100).toFixed(2)}
 function prob(cp){return 1/(1+Math.exp(-cp/270))}
 function jump(i,animate=true,session=null){
+if(home){
+if(!Chess||!exploring)return
+let old=at;at=Math.max(0,Math.min(i,moves.length));selected='';targets=[]
+positionAnalysis()
+if(animate&&Math.abs(old-at)===1){let m=moves[Math.max(old,at)-1];slide(m,old>at);moveSound(m,null,old>at,true)}
+return
+}
 if(!session)stopPlayback()
 let old=at,leaving=!!branch
 follow=false;clearTrial();at=Math.max(0,Math.min(i,moves.length));render(true)
@@ -950,6 +994,7 @@ else showPly(preview.index===preview.line.length?0:preview.index+1,true)
 
 function render(scroll=false){
 if(!drag)board()
+if(home)return homePanel()
 opening()
 meter(preview?preview.score:branch?response?.after||liveScore:scores[at])
 by('focus').hidden=by('list').hidden=by('notes').hidden=summary
@@ -1150,7 +1195,9 @@ function load(pgn,players,black=false,sample=false,origin="",elos=[],game=null,s
 if(!Chess)throw Error('Chess library unavailable. Reconnect and reload the page.')
 let c=new Chess();c.loadPgn(pgn.trim().replace(/\r/g,''));let h=c.getHeaders?.()||c.header(),a=c.history({verbose:true})
 if(!a.length||a[0].before!==new Chess().fen())throw Error('Use a standard chess game from the starting position.')
-stopPlayback();stop();moves=a;positions=[a[0].before,...a.map(v=>v.after)];names=players||[h.White||'White',h.Black||'Black'];example=sample;flip=black;result=h.Result||pgn.trim().match(/(1-0|0-1|1\/2-1\/2)$/)?.[0]||'';scores=[];grades=[];source=origin||(/lichess\.org/i.test(h.Site)?'Lichess':/chess\.com/i.test(h.Site)?'Chess.com':'')
+stopPosition();home=false;by('reviewSide').classList.remove('home','activePosition')
+document.querySelectorAll('.controls button[onclick]').forEach(b=>b.disabled=false)
+stopPlayback();stop();moves=a;positions=[a[0].before,...a.map(v=>v.after)];names=players||[h.White||'White',h.Black||'Black'];flip=black;result=h.Result||pgn.trim().match(/(1-0|0-1|1\/2-1\/2)$/)?.[0]||'';scores=[];grades=[];source=origin||(/lichess\.org/i.test(h.Site)?'Lichess':/chess\.com/i.test(h.Site)?'Chess.com':'')
 users=sample?[]:game?[game.white.username,game.black.username]:[h.White,h.Black]
 if(game?.white.result==='win')result='1-0'
 if(game?.black.result==='win')result='0-1'
@@ -1288,7 +1335,7 @@ if(summary&&!branch&&!preview){endFlight();clearMarks();selected='';targets=[];d
 render();status(saveReview()?'':'Review complete · Browser storage unavailable');by('run').textContent='Reanalyze'
 }catch(e){if(id===serial){stop();render();status('Analysis interrupted. Check your connection and retry in Chrome or Edge.');console.warn(e)}}}
 by('run').onclick=()=>{if(!Chess||!moves.length)return;if(!busy){if(preview)backToPlayed();if(summary){clearTimeout(awardPause);awardPause=0;endFlight();follow=false;at=0}analyze()}else{stop();render();by('status').textContent='Stopped · Partial review'}}
-by('depth').onchange=()=>{if(preview)backToPlayed();if(branch?.line.length)rateTrial();by('run').textContent='Reanalyze'}
+by('depth').onchange=()=>{if(home)return positionAnalysis();if(preview)backToPlayed();if(branch?.line.length)rateTrial();by('run').textContent='Reanalyze'}
 const savedKey='chess-analysis:reviews:1'
 function readReviews(){
 const items=JSON.parse(localStorage.getItem(savedKey)||'[]')
@@ -1609,7 +1656,7 @@ let i=seq.length,c=new Chess(seq.at(-1)?.after||positions[0])
 if(c.isCheckmate())return {cp:i%2?10000:-10000,mate:0,pv:[]}
 let key=f=>f.split(' ').slice(0,4).join(' ')
 if(c.isDraw()||[positions[0],...seq.map(m=>m.after)].filter(f=>key(f)===key(c.fen())).length>=3)return {cp:0,pv:[]}
-let score=await ask(w,['position startpos'+(i?' moves '+seq.map(m=>m.lan).join(' '):''),'go depth '+d],'bestmove',i%2?-1:1,update)
+let score=await ask(w,['position fen '+positions[0]+(i?' moves '+seq.map(m=>m.lan).join(' '):''),'go depth '+d],'bestmove',c.turn()==='b'?-1:1,update)
 if(score.cp==null)throw Error()
 return score
 }
@@ -1648,6 +1695,13 @@ modal('Promote to',['Queen','Rook','Bishop','Knight'].map((p,i)=>'<button data-p
 by('content').querySelectorAll('button').forEach(b=>b.onclick=()=>{by('modal').close();playSquare(s,b.dataset.promote)})
 return}
 let m=c.move({from:selected,to:s,promotion})
+if(home){
+exploring=true
+if(m.lan!==moves[at]?.lan){moves.splice(at,Infinity,m);positions.splice(at+1,Infinity,c.fen())}
+jump(at+1,!dropped)
+if(dropped)moveSound(m,null,false,false)
+return
+}
 follow=summary=false;liveScore=null
 if(!branch&&moves[at]?.lan===m.lan&&scores[at+1]){jump(at+1,!dropped);return}
 if(!branch)branch={base:at,line:[]}
@@ -1722,7 +1776,7 @@ if(typeof window!=='undefined')window.addEventListener('blur',()=>finishMark(fal
 by('board').onpointerdown=e=>{
 if(e.button===2){startMark(e);return}
 if(e.button===0&&(drawing||marks.size))clearMarks()
-if(preview||!Chess||!moves.length||e.button!==0||!e.isPrimary||new Chess(currentFen()).isGameOver())return
+if(preview||!Chess||(!home&&!moves.length)||e.button!==0||!e.isPrimary||new Chess(currentFen()).isGameOver())return
 let s=e.target.dataset.square;if(!s)return
 follow=false;endFlight();e.preventDefault()
 if(targets.includes(s)){playSquare(s);return}
@@ -1789,7 +1843,7 @@ selectSquare(m.from)
 playSquare(m.to,m.promotion)
 }
 function opening(){
-if(summary)return
+if(summary||home&&positions[0]!==initialFen)return
 let san=pathMoves().slice(0,32).map(m=>m.san),key=san.join(' ')
 if(key===openKey)return
 openKey=key;clearTimeout(wikiTask);wikiAbort?.abort()
@@ -1858,11 +1912,92 @@ if(pgn&&/^[A-E]\d\d$/.test(eco))openings.set(pgn.replace(/\d+\.\s*/g,'').trim(),
 }))
 openKey=null;opening()
 }
+const initialFen='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1'
+let exploring=false,positionTimer,positionJob=0,positionMove=null
+function homePanel(){
+let custom=positions[0]!==initialFen
+by('intro').hidden=exploring
+by('livePosition').hidden=!exploring
+by('notes').hidden=!exploring||custom
+by('count').textContent=exploring?at+' / '+moves.length:''
+by('reviewSide').classList.toggle('activePosition',exploring)
+document.querySelectorAll('.controls button[onclick]').forEach((b,i)=>b.disabled=i<2?!at:at>=moves.length)
+by('turnLabel').textContent=(currentFen().split(' ')[1]==='w'?'White':'Black')+' to move'
+let list=by('playedLine'),first=positions[0].split(' '),offset=(+first[5]-1)*2+(first[1]==='b'?1:0)
+list.innerHTML=moves.map((m,i)=>'<button class="'+(at===i+1?'on':'')+'" data-ply="'+(i+1)+'">'+((i+offset)%2?(i?'':Math.floor(offset/2+1)+'… '):Math.floor((i+offset)/2+1)+'. ')+m.san+'</button>').join('')
+let active=list.querySelector('.on')
+if(active)list.scrollTop=active.offsetTop-list.clientHeight/2
+if(!custom)opening()
+}
+function stopPosition(){
+clearTimeout(positionTimer);positionJob++;positionMove=null
+trialId++;trialWorker?.terminate();trialWorker=null
+}
+function positionAnalysis(){
+stopPosition()
+exploring=true
+let job=positionJob,fen=currentFen(),c=new Chess(fen),d=by('depth').value
+let key=f=>f.split(' ').slice(0,4).join(' ')
+drawReason=drawLabel(c,'','',null)||(positions.slice(0,at+1).filter(f=>key(f)===key(fen)).length>=3?'Repetition':'')
+by('suggest').disabled=true
+by('suggest').textContent='Thinking…'
+by('pvLine').textContent=''
+render()
+if(c.isCheckmate()||drawReason){
+by('suggest').textContent=drawReason||'Checkmate'
+by('turnLabel').textContent=drawReason?'Draw':'Checkmate'
+meter(drawReason?{cp:0}:{cp:c.turn()==='w'?-10000:10000,mate:0})
+return
+}
+meter(null)
+positionTimer=setTimeout(async()=>{
+try{
+let cached=idleEngine;idleEngine=null
+let engine=cached||await startEngine(),w=engine.w
+if(job!==positionJob){w.terminate();return}
+trialWorker=w;by('engine').textContent=engine.name
+let value=await evaluate(w,pathMoves(),d,s=>{if(job===positionJob)meter(s)})
+if(job!==positionJob)return
+meter(value)
+if(!idleEngine){idleEngine=engine;trialWorker=null}
+let line=[]
+for(let u of value.pv.slice(0,8)){try{line.push(c.move(u))}catch{break}}
+if(!line.length)throw Error()
+positionMove=line[0]
+by('suggest').textContent='Play '+positionMove.san+' →'
+by('suggest').disabled=false
+by('pvLine').textContent=line.map(m=>m.san).join('  ')
+}catch{if(job===positionJob){by('suggest').textContent='Retry analysis';by('suggest').disabled=false;by('pvLine').textContent='Stockfish could not evaluate this position.'}}
+finally{if(job===positionJob){trialWorker?.terminate();trialWorker=null}}
+},160)
+}
+function setPosition(fen){
+if(!Chess)return
+try{
+let c=new Chess(fen.trim())
+if(!fen.trim())throw Error()
+let opposite=new Chess(c.fen().replace(/ ([wb]) /,(_,side)=>side==='w'?' b ':' w ').replace(/ [a-h][36] /,' - '))
+if(opposite.inCheck())throw Error()
+positions=[c.fen()]
+}catch{by('fenError').textContent='Check the FEN and side to move.';return}
+notes(false);clearMarks();moves=[];at=0;selected='';targets=[];by('fenError').textContent='';by('fen').value='';by('fenBox').open=false
+positionAnalysis()
+}
+by('findPlayer').onclick=()=>{searchInput.focus();searchInput.select()}
+by('beginPosition').onclick=()=>setPosition(initialFen)
+by('resetPosition').onclick=()=>setPosition(initialFen)
+by('loadFen').onclick=()=>setPosition(by('fen').value)
+by('fen').onkeydown=e=>{if(e.key==='Enter')by('loadFen').click()}
+by('playedLine').onclick=e=>{if(e.target.dataset.ply)jump(+e.target.dataset.ply)}
+by('suggest').onclick=()=>{
+if(!positionMove)return positionAnalysis()
+let m=positionMove
+selectSquare(m.from);playSquare(m.to,m.promotion)
+}
+positions=[initialFen];render()
 openingNames()
-positions=['1Q2kb1r/p2n1ppp/4q3/4p1B1/4P3/8/PPP2PPP/2KR4 b k - 1 16'];board()
-people();by('status').textContent='Opening sample game…'
-;(async()=>{for(let host of ['cdn.jsdelivr.net/npm','unpkg.com'])try{Chess=(await import('https://'+host+'/chess.js@1.4.0/dist/esm/chess.js')).Chess;load(demo,names,false,true);return}catch(e){console.warn(e)}
-by('status').textContent='Could not load chess.js. Check your internet connection and reload.';by('run').textContent='Reload';by('run').onclick=()=>location.reload()})()
+;(async()=>{for(let host of ['cdn.jsdelivr.net/npm','unpkg.com'])try{Chess=(await import('https://'+host+'/chess.js@1.4.0/dist/esm/chess.js')).Chess;by('beginPosition').disabled=by('loadFen').disabled=false;return}catch(e){console.warn(e)}
+by('status').textContent='Could not load chess.js. Check your internet connection and reload.';by('beginPosition').disabled=false;by('beginPosition').textContent='Reload';by('beginPosition').onclick=()=>location.reload()})()
 </script></html>
 
 
