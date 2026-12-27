@@ -420,8 +420,9 @@ header{gap:14px;padding-inline:2.5vw}
 .onMap #journey.campaign #levelHelp{min-height:2.8em}
 #journey.campaign #terrain svg{height:100%;width:100%;overflow:visible;display:block}
 
-#terrain .levelTiles{position:absolute;inset:0;z-index:1;pointer-events:none}
-#terrain .mapHit{position:absolute;transform:translate(-50%,-65%);width:21%;height:22%;border-radius:45%;z-index:2}
+#terrain .mapTrail,#terrain .levelTiles{position:absolute;inset:0;z-index:1;pointer-events:none}
+#terrain .levelTiles{z-index:2}
+#terrain .mapHit{position:absolute;transform:translate(-50%,-65%);width:21%;height:22%;border-radius:45%;z-index:3}
 #terrain .mapHit:focus-visible{outline:3px dashed white}
 @media(prefers-reduced-motion:no-preference){.mapPawn{animation:floatPawn 1.5s ease-in-out infinite alternate}@keyframes floatPawn{to{transform:translateY(-5px)}}}
 #journey.campaign #levelBlock{padding:0 17px 10px}
@@ -2416,7 +2417,15 @@ function worldEdge(n){
 let base=i=>worldColors[i%worlds.length][0]
 return 'color-mix(in srgb, '+base(n)+' 50%, '+base(n+worlds.length-1)+')'
 }
-function worldScene(scene){
+// Each bend spans three moves. Keep the same route after a reload.
+function pathPoint(n){
+let bend=Math.floor(n/3),step=n%3,side=bend%2?1:-1
+let wave=b=>Math.round(88+8*Math.sin(2.37*b+.6)+4*Math.cos(1.42*b))
+let inset=b=>54+Math.round(5*Math.sin(b*3.81+1.2))
+let x=step===2?180-side*(wave(bend+1)-inset(bend+1)):180+side*(wave(bend)-(step?inset(bend):0))
+return [x,308-144*bend-[0,53,91][step]]
+}
+function worldScene(scene,total){
 let index=Math.floor(scene/scenesPerWorld),part=scene%scenesPerWorld
 let k=index%worlds.length,[title,sky,haze,far,mid,grass,shade,leaf,ink]=worlds[k]
 let [base,light,deep,accent]=worldColors[k]
@@ -2435,14 +2444,14 @@ let art=`<svg viewBox="0 44 360 288" xmlns="http://www.w3.org/2000/svg" aria-hid
 <g id="pawn"><ellipse cy="1" rx="18" ry="6" fill="#38261666"/><path d="M-16 0V-6Q-5-11-6-23L-10-26L-8-30H8L10-26L6-23Q5-11 16-6V0Q0 5-16 0Z" fill="url(#jade)" stroke="#164934" stroke-width="2"/><circle cy="-39" r="12" fill="url(#jade)" stroke="#164934" stroke-width="2"/><circle cx="-4" cy="-44" r="3" fill="#edffcf"/><path d="M-9-26H9M-15-5H15" stroke="#ffdf77" stroke-width="3"/></g>
 </defs>
 <rect x="-350" y="44" width="1060" height="288" fill="url(#checks)"/>
-<g transform="${part===1?'translate(360 0) scale(-1 1)':''}">
-<circle cx="76" cy="76" r="54" fill="url(#halo)"/><circle cx="76" cy="76" r="17" fill="#fff0b8"/>
-<g transform="translate(293 147)"><ellipse rx="55" ry="16" fill="#0003"/><path d="M-45 3V-40H45V3Z" fill="url(#metal)"/><use href="#spire" transform="translate(-33 0) scale(.78)"/><use href="#spire" transform="translate(33 0) scale(.78)"/><use href="#spire" transform="translate(0 4) scale(1.19)"/><use href="#flag" transform="scale(1.19)"/><path d="M-8 4V-10Q0-25 8-10V4" fill="${deep}"/></g>
-<use href="#horse" transform="translate(65 195) scale(1.04)"/>
-<use href="#crown" transform="translate(302 280) scale(.94)"/>
-<use href="#basePiece" transform="translate(55 324) scale(.74)"/><use href="#spire" transform="translate(55 320) scale(.77)"/>
+<g>
+<circle cx="215" cy="54" r="54" fill="url(#halo)"/><circle cx="215" cy="54" r="17" fill="#fff0b8"/>
+<g transform="translate(79 215) scale(.9)"><ellipse rx="55" ry="16" fill="#0003"/><path d="M-45 3V-40H45V3Z" fill="url(#metal)"/><use href="#spire" transform="translate(-33 0) scale(.78)"/><use href="#spire" transform="translate(33 0) scale(.78)"/><use href="#spire" transform="translate(0 4) scale(1.19)"/><use href="#flag" transform="scale(1.19)"/><path d="M-8 4V-10Q0-25 8-10V4" fill="${deep}"/></g>
+<use href="#horse" transform="translate(291 105) scale(.87)"/>
+<use href="#crown" transform="translate(288 309) scale(.94)"/>
+
 `
-for(let [x,y,z] of [[5,133,.8],[33,103,.45],[349,198,.9],[310,186,.48],[15,245,.7],[90,251,.44],[346,322,.65],[263,316,.5],[99,62,.42],[391,273,1],[-29,307,1]]){
+for(let [x,y,z] of [[5,133,.8],[33,103,.45],[349,198,.9],[323,181,.4],[15,245,.7],[48,266,.44],[346,322,.65],[246,320,.38],[39,62,.48],[391,273,1],[-29,307,1]]){
 art+='<g transform="translate('+x+' '+y+') scale('+z+')"><ellipse rx="23" ry="7" fill="#0003"/>'
 art+=[
 '<path d="M0-71L-18-38H-11L-25-9H25L11-38H18Z" fill="#7bbe71"/><path d="M0-71V-9H25L11-38H18Z" fill="#25694f"/>',
@@ -2455,8 +2464,20 @@ art+=[
 art+='</g>'
 for(let j=0;j<56;j++)art+='<circle cx="'+(j*123%451-40)+'" cy="'+(j*67%346)+'" r="'+(j%3===0?1.7:.9)+'" fill="#fffac1" opacity=".64"/>'
 // Draw the path above all scenery, including where tiles cross a scene boundary.
+const first=scene*tilesPerScene+1
+function point(i){
+let [x,y]=pathPoint(first-1+i)
+return [x,y+288*scene]
+}
+const coords=Array.from({length:tilesPerScene},(_,i)=>point(i))
+art+='</svg><svg class="mapTrail" viewBox="0 44 360 288" aria-hidden="true">'
+coords.forEach(([x,y],i)=>{
+if(scene===total-1&&i===tilesPerScene-1)return
+let [prev]=point(i-1),[next,ny]=point(i+1),[after]=point(i+2)
+let d=`M${x} ${y} C${x+(next-prev)/6} ${y-16} ${next-(after-x)/6} ${ny+16} ${next} ${ny}`
+art+=`<path d="${d}" fill="none" stroke="#271809" opacity=".24" stroke-width="10"/><path d="${d}" fill="none" stroke="${first+i<pStats.level?'#c2f896':'#ffe2a0'}" stroke-width="4" stroke-dasharray="1 9" stroke-linecap="round"/>`
+})
 art+='</svg><svg class="levelTiles" viewBox="0 44 360 288" aria-hidden="true">'
-const coords=[[148,308],[214,260],[148,212],[214,164],[148,116],[214,68]],first=scene*tilesPerScene+1
 let buttons=''
 coords.forEach(([x,y],i)=>{
 let level=first+i,done=level<pStats.level,active=level===pStats.level,play=active&&by('puzzlePanel').hidden
@@ -2492,7 +2513,7 @@ function scenery(index,level=pStats.level){
 let terrain=by('terrain'),count=Math.max(worlds.length,region(pStats.level)+2)
 terrain.style.setProperty("--north",worldEdge(count));terrain.style.setProperty("--south",worldEdge(0))
 let total=count*scenesPerWorld
-terrain.innerHTML=Array.from({length:total},(_,i)=>worldScene(total-1-i)).join('')
+terrain.innerHTML=Array.from({length:total},(_,i)=>worldScene(total-1-i,total)).join('')
 terrain.dataset.level=level
 terrain.scrollTop=(total-1-sceneFor(level))*worldStep(terrain)
 showWorld(index)
