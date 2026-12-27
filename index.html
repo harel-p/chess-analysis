@@ -319,7 +319,7 @@ header{gap:14px;padding-inline:2.5vw}
 #clearLine{width:100%;margin:6px 0 0}
 @media(prefers-reduced-motion:no-preference){#pReward:not(:empty){animation:popUp .4s ease-out}@keyframes popUp{from{opacity:0;transform:translateY(7px)}}}
 .worldHeader{display:flex;justify-content:space-between;text-align:center;align-items:center;margin-bottom:14px}
-.worldHeader button{width:40px;height:40px;border:1px solid var(--rule);border-radius:50%;font-size:24px}
+
 .worldHeader h2,#setup h2{font:normal clamp(26px,2.3vw,35px)/1.1 var(--serif);margin:4px 0}
 #worldNumber,#mapProgress,#runProgress,#setup p,#setup small{color:var(--muted);font-size:.9rem;line-height:1.5}
 #setup{min-width:0}
@@ -346,7 +346,7 @@ header{gap:14px;padding-inline:2.5vw}
 @media(min-width:821px){.puzzling section{position:sticky;top:6px}}
 #journey .worldHeader{margin:0 0 9px}
 #journey .worldHeader h2{font:normal 1.55rem/1.1 var(--serif);margin:1px 0}
-#journey .worldHeader button{width:32px;height:32px;font-size:20px}
+
 #journey #worldNumber{font:600 .76rem system-ui;letter-spacing:.04em;color:var(--muted)}
 #landscape{overflow:hidden;border-radius:13px;background:var(--rule)}
 #terrain{aspect-ratio:600/282;position:relative;container-type:inline-size}
@@ -378,7 +378,7 @@ header{gap:14px;padding-inline:2.5vw}
 #journey #eloNote{font-size:.78rem;margin:5px 0}
 #journey #status{margin:0}
 #journey .pHeading{margin-bottom:4px}
-.puzzling:not(.onMap) .worldHeader button{visibility:hidden}
+
 .puzzling:not(.onMap) #terrain .node{pointer-events:none}
 @media(max-width:820px){
 .puzzling #journey{gap:10px;padding:0 0 10px}
@@ -387,7 +387,7 @@ header{gap:14px;padding-inline:2.5vw}
 #journey #landscape{grid-column:1;grid-row:1/3}
 #journey .worldHeader{grid-column:2;grid-row:1;align-self:end;margin:0 0 4px}
 #journey .worldHeader h2{font-size:clamp(15px,4vw,20px)}
-#journey .worldHeader button{width:24px;height:24px;flex:none}
+
 #journey #levelBlock{grid-column:2;grid-row:2;align-self:start}
 #journey #levelHelp{grid-column:1/3}
 #journey #levelTitle,#journey #mapProgress{font-size:.8rem}
@@ -399,14 +399,19 @@ header{gap:14px;padding-inline:2.5vw}
 }
 #journey.campaign{gap:8px}
 #journey.campaign #worldCard{display:flex;position:relative;isolation:isolate;flex-direction:column;border-radius:18px;background:var(--deep);color:#fff9e7;overflow:hidden;box-shadow:0 6px 18px #0001}
-#journey.campaign .worldHeader{display:flex;align-items:center;background:linear-gradient(var(--deep),var(--base));padding:10px 14px 12px;gap:8px;position:relative;z-index:1;margin:0}
+#journey.campaign .worldHeader{display:flex;justify-content:center;align-items:center;background:linear-gradient(var(--deep),var(--base));padding:10px 14px 12px;gap:8px;position:relative;z-index:1;margin:0}
 #journey.campaign #worldNumber{color:#ffdd94;letter-spacing:.14em;text-transform:uppercase;font-size:.68rem}
 #journey.campaign #worldName{font:700 1.22rem/1.2 system-ui;letter-spacing:-.04em;margin-top:3px}
-#journey.campaign .worldHeader button{color:#fff9e7;background:#0002;border-color:#fff4}
+
 #journey.campaign #landscape{position:relative;display:flex;justify-content:center;overflow:hidden;border-radius:0;background:var(--base);height:clamp(278px,calc(var(--board) - 215px),430px)}
-#journey.campaign #terrain{position:relative;flex:none;height:100%;width:auto;aspect-ratio:360/350;max-width:none}
+#journey.campaign #terrain{width:100%;height:100%;aspect-ratio:auto;overflow:hidden auto;overscroll-behavior-y:contain;scrollbar-width:thin;scrollbar-color:#ffdf9477 transparent;scroll-snap-type:y mandatory;overflow-anchor:none}
+.worldScene{position:relative;height:100%;overflow:hidden;scroll-snap-align:start;display:flex;justify-content:center;background:var(--base)}
+.worldArt{position:relative;height:100%;aspect-ratio:360/350;flex:none}
+#terrain:focus-visible{outline:2px solid #ffdd94;outline-offset:-2px}
+.onMap #journey.campaign #levelBars{min-height:16px}
+.onMap #journey.campaign #levelHelp{min-height:2.8em}
 #journey.campaign #terrain svg{height:100%;width:100%;overflow:visible;display:block}
-#journey.campaign #landscape:after{position:absolute;inset:0;content:"";background:linear-gradient(180deg,var(--base),transparent 7%,transparent 91%,var(--deep));pointer-events:none}
+#journey.campaign .worldScene:after{position:absolute;inset:0;content:"";background:linear-gradient(180deg,var(--above),transparent 9%,transparent 91%,var(--deep));pointer-events:none}
 #terrain .mapHit{position:absolute;transform:translate(-50%,-65%);width:21%;height:22%;border-radius:45%;z-index:2}
 #terrain .mapHit:focus-visible{outline:3px dashed white}
 @media(prefers-reduced-motion:no-preference){.mapPawn{animation:floatPawn 1.5s ease-in-out infinite alternate}@keyframes floatPawn{to{transform:translateY(-5px)}}}
@@ -456,8 +461,8 @@ header{gap:14px;padding-inline:2.5vw}
 <button id="advancedPuzzles" aria-pressed="false">Advanced options</button>
 </div>
 <div id="worldCard">
-<div class="worldHeader"><button id="worldPrev" aria-label="Previous world">‹</button><div><small id="worldNumber"></small><h2 id="worldName"></h2></div><button id="worldNext" aria-label="Preview next world">›</button></div>
-<div id="landscape"><div id="terrain"></div></div>
+<div class="worldHeader"><div><small id="worldNumber"></small><h2 id="worldName"></h2></div></div>
+<div id="landscape"><div id="terrain" tabindex="0" role="region" aria-label="Puzzle worlds. Scroll up for later worlds, down for earlier worlds."></div></div>
 <div id="levelBlock">
 <div id="levelStatus"><b id="levelTitle"></b><span id="mapProgress"></span></div>
 <div id="levelBars"></div>
@@ -2390,13 +2395,17 @@ const perWorld=6
 const goal=l=>3+(l-1)%perWorld
 const region=l=>Math.floor((l-1)/perWorld)
 let mapIndex=0,lastReward=null
-function scenery(index){
-let k=index%worlds.length,[title,sky,haze,far,mid,grass,shade,leaf,ink]=worlds[k]
-let [base,light,deep,accent]=[
+const worldColors=[
+
+
 ['#215446','#4d9675','#0e302c','#c6ef87'],['#87402b','#de884a','#4b2424','#ffe290'],['#375d83','#8bcfea','#172e50','#b7f8ff'],['#6c4679','#cc81b7','#3f224c','#ffc3ec'],['#313165','#776fc7','#151631','#cac6ff']
-][k]
-let card=by('worldCard')
-card.style.setProperty('--deep',deep);card.style.setProperty('--base',base);card.style.setProperty('--glow',light)
+]
+function worldScene(index){
+let k=index%worlds.length,[title,sky,haze,far,mid,grass,shade,leaf,ink]=worlds[k]
+let [base,light,deep,accent]=worldColors[k]
+let above=worldColors[(k+1)%worlds.length][2]
+
+
 let art=`<svg viewBox="0 0 360 350" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs>
 <linearGradient id="metal"><stop stop-color="#99602c"/><stop offset=".16" stop-color="#ffd67c"/><stop offset=".36" stop-color="#ffefb0"/><stop offset=".74" stop-color="#f1ae41"/><stop offset="1" stop-color="#934817"/></linearGradient>
@@ -2450,12 +2459,37 @@ ${done?'':'<text text-anchor="middle" y="'+(active?18:7)+'" fill="'+(active?'#54
 </g>`
 if(play)buttons+='<button class="mapHit" aria-label="Play level '+level+'" style="left:'+x/3.6+'%;top:'+y/3.5+'%"></button>'
 })
-by('terrain').innerHTML=art+'</svg>'+buttons
+// Each inline SVG needs its own paint and piece IDs.
+art=art.replaceAll('id="','id="w'+index+'-').replaceAll('href="#','href="#w'+index+'-').replaceAll('url(#','url(#w'+index+'-')
+return `<div class="worldScene" style="--deep:${deep};--base:${base};--above:${above}" aria-label="World ${index+1} · ${title}"><div class="worldArt">${art}</svg>${buttons}</div></div>`
+}
+function showWorld(index){
+let [base,light,deep]=worldColors[index%worlds.length],card=by('worldCard'),title=worlds[index%worlds.length][0]
+card.style.setProperty('--deep',deep);card.style.setProperty('--base',base);card.style.setProperty('--glow',light)
 by('worldName').textContent=title
 by('worldNumber').textContent='World '+(index+1)
-by('worldPrev').disabled=!index
-by('worldNext').disabled=index>=region(pStats.level)+1
-by('terrain').querySelector('.mapHit')?.addEventListener('click',()=>by('startPuzzles').click())
+
+
+if(by('puzzlePanel').hidden)refreshMap()
+}
+function scenery(index){
+let terrain=by('terrain'),count=Math.max(worlds.length,region(pStats.level)+2)
+terrain.innerHTML=Array.from({length:count},(_,i)=>worldScene(count-1-i)).join('')
+terrain.scrollTop=(count-1-index)*terrain.clientHeight
+showWorld(index)
+terrain.querySelector('.mapHit')?.addEventListener('click',()=>by('startPuzzles').click())
+}
+by('terrain').addEventListener('scroll',e=>{
+let t=e.currentTarget
+if(!t.clientHeight||!t.childElementCount)return
+let last=t.childElementCount-1
+let index=Math.max(0,Math.min(last,last-Math.round(t.scrollTop/t.clientHeight)))
+if(by('puzzlePanel').hidden)mapIndex=index
+if(by('worldNumber').textContent!=='World '+(index+1))showWorld(index)
+},{passive:true})
+function returnToLevel(){
+let t=by('terrain')
+t.scrollTo({top:(t.childElementCount-1-region(pStats.level))*t.clientHeight,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
 }
 
 const liveKey='chess-analysis:live:1'
@@ -2523,15 +2557,15 @@ by('levelBars').innerHTML='<div class="levelTrack" aria-hidden="true">'+Array.fr
 }
 function refreshMap(){
 let l=pStats.level,here=region(l)===mapIndex,locked=mapIndex>region(l)
-scenery(mapIndex)
+
 paintLevel(l,pStats.points)
 if(!here){
 by('levelTitle').textContent=locked?'Locked':'Complete'
 by('mapProgress').textContent=locked?'After level '+mapIndex*perWorld:'6 / 6 levels'
 by('levelBars').replaceChildren()
 }
-by('levelHelp').textContent=here?'Difficulty adapts as you play. Earn double points on a first-try streak of 3 or more.':'Your current level is in '+worlds[region(l)%worlds.length][0]+'.'
-by('startPuzzles').textContent=here?'Solve puzzles':'Return to level '+l+' →'
+by('levelHelp').textContent=here?'Scroll up to explore worlds. Get double points on a streak of 3 or more.':'Your current level is in '+worlds[region(l)%worlds.length][0]+'.'
+by('startPuzzles').textContent=here?'Solve puzzles':'Return to level '+l+''
 }
 function configurePuzzles(){
 let fixed=practiceMode&&['daily','practice'].includes(by('pTheme').value)
@@ -2551,7 +2585,7 @@ by('advancedPuzzles').setAttribute('aria-pressed',String(advanced))
 by('worldCard').hidden=advanced
 by('themeChoice').hidden=by('practiceHeader').hidden=!advanced
 if(advanced)by('startPuzzles').textContent='Start practice →'
-else refreshMap()
+else scenery(mapIndex)
 configurePuzzles();showStats()
 }
 function showMapScreen(advanced=false){
@@ -2566,12 +2600,12 @@ chooseMode(advanced)
 }
 by('worldMode').onclick=()=>chooseMode(false)
 by('advancedPuzzles').onclick=()=>chooseMode(true)
-by('worldPrev').onclick=()=>{mapIndex--;refreshMap()}
-by('worldNext').onclick=()=>{mapIndex++;refreshMap()}
+
+
 by('pTheme').onchange=configurePuzzles
 by('mapBack').onclick=()=>{showMapScreen(practiceMode);window.scrollTo(0,0)}
 by('startPuzzles').onclick=()=>{
-if(!practiceMode&&mapIndex!==region(pStats.level)){mapIndex=region(pStats.level);refreshMap();return}
+if(!practiceMode&&mapIndex!==region(pStats.level)){returnToLevel();return}
 pStats.difficulty=by('pDifficulty').value;savePuzzleStats()
 document.body.classList.remove('onMap')
 by('startPuzzles').hidden=by('modePick').hidden=by('setup').hidden=by('levelHelp').hidden=true
