@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>chess analysis.</title>
+<link id="siteIcon" rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2036%2040%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2240%22%20height%3D%2240%22%20fill%3D%22%23195840%22%3E%3Cpath%20d%3D%22M2%2035h32v4H2zM4%2033v-5l10-9-6%203-6-4L13%205V0l7%204C30%206%2034%2016%2032%2033H20c3-12%202-17-1-20%201%208-1%2014-6%2020z%22%2F%3E%3Ccircle%20cx%3D%2213%22%20cy%3D%2211%22%20r%3D%221.8%22%20fill%3D%22%23f7f5ed%22%2F%3E%3C%2Fsvg%3E">
 <meta name="description" content="Review a Chess.com or Lichess game and try your own lines with Stockfish in your browser.">
 <script>
 const themeMedia=window.matchMedia('(prefers-color-scheme: dark)')
@@ -8,6 +9,9 @@ try{savedTheme=localStorage.getItem('chess-analysis-theme')}catch{}
 function applyTheme(){
 const dark=savedTheme==='dark'||(savedTheme!=='light'&&themeMedia.matches)
 document.documentElement.dataset.theme=dark?'dark':'light'
+const icon=document.getElementById('siteIcon')
+const iconURL=icon.href.replace(/%23(?:195840|95dbb2)/,dark?'%2395dbb2':'%23195840')
+if(icon.href!==iconURL)icon.href=iconURL
 const toggle=document.getElementById('themeToggle')
 if(toggle){
 toggle.title=dark?'Switch to light mode':'Switch to dark mode'
