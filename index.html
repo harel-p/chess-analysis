@@ -503,7 +503,7 @@ if(force||html!==lastBoard){endFlight();grid.innerHTML=html+badgeHTML;lastBoard=
 else if(grid._badge!==badgeHTML){grid.querySelector(':scope > b')?.remove();if(badgeHTML)grid.insertAdjacentHTML('beforeend',badgeHTML)}
 grid._badge=badgeHTML
 if(m)grid.querySelector('[data-square="'+m.to+'"]')?.classList.toggle('brilliantSquare',!!brilliant)
-;['bottomP','topP'].forEach((id,j)=>{let i=j^flip;by(id).className='player '+(i?'dark':'');let markup=(home?'<span class="token '+(i?'dark':'')+'"></span>':portrait(i))+'<span class="grow name">'+profileLink(source,users[i],names[i])+'</span>'+(drawn?'<small class="verdict split">½ '+(j?'Draw':drawn)+'</small>':win!==-1?(i===win?'<small class="verdict">'+crown+'Winner</small>':'<small class="verdict defeat">'+(flag?'Out of time':mate?'Checkmate':'Lost')+'</small>'):j?'':'<small>'+esc(result)+'</small>')+clockHTML(i);if(by(id)._player!==markup){by(id).innerHTML=markup;by(id)._player=markup}})
+;['bottomP','topP'].forEach((id,j)=>{let i=j^flip;by(id).className='player '+(i?'dark':'');let markup=(home?'':portrait(i))+'<span class="grow name">'+profileLink(source,users[i],names[i])+'</span>'+(drawn?'<small class="verdict split">½ '+(j?'Draw':drawn)+'</small>':win!==-1?(i===win?'<small class="verdict">'+crown+'Winner</small>':'<small class="verdict defeat">'+(flag?'Out of time':mate?'Checkmate':'Lost')+'</small>'):j?'':'<small>'+esc(result)+'</small>')+clockHTML(i);if(by(id)._player!==markup){by(id).innerHTML=markup;by(id)._player=markup}})
 }
 function format(s){return s?.mate===0?'Mate':!s?'':s.mate!=null?'M'+(s.cp<0?'−':'')+Math.abs(s.mate):(s.cp>0?'+':'')+(s.cp/100).toFixed(2)}
 function prob(cp){return 1/(1+Math.exp(-cp/270))}
