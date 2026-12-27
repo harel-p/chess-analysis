@@ -1,4 +1,4 @@
-# chess analysis.
+# free chess analysis
 
 **[open the site ↗](https://harel-p.github.io/chess-analysis/)** · [report a bug](https://github.com/harel-p/chess-analysis/issues/new) · [what changed](CHANGELOG.md)
 
@@ -7,6 +7,8 @@ no sign in, i didn't want to pay for diamond membership so i created the analysi
 - im sure theres stronger evaluation with membership included? Unsure how to get into more 'depth' in the analysis.
 
 Should work the same way as in chess.com, arrows show, board flip, what if moves, stuff like that
+
+Added puzzles created with the puzzles provided by the lichess database
 
 For your own games, pick Chess.com or Lichess, enter a username and choose a completed game. **Import PGN** accepts one standard game from the normal starting position.
 
