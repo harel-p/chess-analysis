@@ -2301,11 +2301,11 @@ if(reviewLine){reviewAt(items[index].i+1);startBest()}else render()
 }
 function finishMistake(){
 pBusy=false;puzzle.done=true
-let answer=moves.at(-1),same=answer.lan===puzzle.solution[0]
+let item=training.items[training.index],answer=moves.at(-1),same=answer.lan===puzzle.solution[0]
 if(!puzzle.revealing)training.solved.add(training.index)
 feedback(puzzle.revealing?'Solution · '+answer.san:'Correct · '+answer.san,'In the game, '+training.name+' played '+puzzle.played.san+'.')
 puzzleButtons()
-by('pReward').textContent=(same?puzzle.idea+(puzzle.line.length>1?'\nStockfish line · '+puzzle.lineSAN:''):'You found another checkmate.')+'\n\n'+training.solved.size+' of '+training.items.length+' solved'
+by('pReward').textContent=(same?puzzle.idea+(item.line.length>1?'\nStockfish line · '+puzzle.lineSAN:''):'You found another checkmate.')+'\n\n'+training.solved.size+' of '+training.items.length+' solved'
 }
 
 pStats.practice??={solved:0,streak:0,best:0,recent:[]}
