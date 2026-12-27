@@ -2095,7 +2095,7 @@ positionAnalysis()
 }
 by('findPlayer').onclick=()=>{searchInput.focus();searchInput.select()}
 by('beginPosition').onclick=resumeLine
-by('resetPosition').onclick=()=>{if(!temporaryLine)eraseLine();setPosition(initialFen)}
+by('resetPosition').onclick=()=>{if(!temporaryLine)eraseLine();flip=false;setPosition(initialFen)}
 by('loadFen').onclick=()=>setPosition(by('fen').value)
 by('fen').onkeydown=e=>{if(e.key==='Enter')by('loadFen').click()}
 by('playedLine').onclick=e=>{if(e.target.dataset.ply)jump(+e.target.dataset.ply)}
@@ -2151,7 +2151,7 @@ function restartPuzzle(){
 clearTimeout(pTimer);clearMarks();endFlight()
 puzzle.done=false;puzzle.revealing=false;puzzle.hint=0;pBusy=false
 positions=[puzzle.fen];moves=[];at=0;selected='';targets=[];drag=null;flip=puzzle.fen.split(' ')[1]==='b'
-by('pMeta').textContent=puzzle.label+' · '+puzzle.rating
+by('pMeta').textContent=puzzle.label+' · '+puzzle.rating+' Elo'
 by('pSource').href='https://lichess.org/training/'+encodeURIComponent(puzzle.id)
 by('pSource').hidden=false
 feedback((flip?'Black':'White')+' to move','Find the best move.')
@@ -2294,7 +2294,9 @@ shape('M-5 0L-3-46H3L6 0Z',ink)
 if(k===3){circle(0,-45,30,leaf);circle(-18,-48,18,'#ffbed9');circle(3,-65,20,'#ffd5de');circle(18,-45,18,'#ff93cb')}
 else{shape('M0-93L-23-50H-14L-32-14H32L14-50H23Z',leaf);shape('M0-93V-14H32L14-50H23Z',ink,'opacity=".48"');if(k===2)shape('M0-93L-18-60L-4-66L6-60L15-65Z','white')}
 }end()}
-group(437,108,1)
+shape('M325 190Q359 172 391 108L484 108Q504 150 562 175L521 188Q447 154 325 190Z',shade)
+shape('M378 119Q390 100 437 100T497 119Q435 132 378 119Z',grass)
+group(437,114,.90)
 shape('M-45 0V-47H-21V-29H24V-47H46V0Z','#fff1c5')
 shape('M-18 0V-68H18V0Z','#fffbdf')
 shape('M-52-47L-33-79L-14-47ZM15-47L35-79L54-47ZM-25-68L0-100L25-68Z',k===1?'#277575':'#ce5060')
@@ -2318,7 +2320,7 @@ const liveKey='chess-analysis:live:1'
 let savedLine=null,temporaryLine=false
 try{savedLine=JSON.parse(localStorage.getItem(liveKey))}catch{}
 function storeLine(){
-if(!home||!exploring||puzzleMode||temporaryLine)return
+if(!home||!exploring||puzzleMode||temporaryLine||(!moves.length&&positions[0]===initialFen&&!flip))return
 savedLine={fen:positions[0],line:moves.map(m=>m.lan),at,flip,depth:by('depth').value}
 try{localStorage.setItem(liveKey,JSON.stringify(savedLine))}catch{}
 }
@@ -2380,7 +2382,7 @@ scenery(mapIndex)
 let l=pStats.level,here=region(l)===mapIndex,locked=mapIndex>region(l)
 by('levelTitle').textContent=here?'Level '+l:locked?'Next world':'World complete'
 by('mapProgress').innerHTML=here?progressHTML(l,pStats.points):locked?'Unlock after level '+mapIndex*perWorld:'All six levels cleared'
-by('levelHelp').textContent=here?'Earn 1 point per new solve. From your third first-try solve in a row, earn 2 each.':'Your progress is saved in '+worlds[region(l)%worlds.length][0]+'.'
+by('levelHelp').textContent=here?'Each new solve earns 1 point. A first-try streak of 3 or more earns 2 per solve.':'Your progress is saved in '+worlds[region(l)%worlds.length][0]+'.'
 by('startPuzzles').textContent=here?'Start puzzles →':'Return to level '+l+' →'
 by('setupStats').textContent=pStats.solved+' solved  ·  '+pStats.streak+' first-try streak  ·  '+pStats.best+' best'
 }
@@ -2412,7 +2414,7 @@ nextPuzzle();window.scrollTo(0,0)
 function drawProgress(){
 let l=lastReward?.level||pStats.level
 by('runProgress').innerHTML=worlds[region(l)%worlds.length][0]+' · Level '+l+progressHTML(l,lastReward?.cleared?goal(l):pStats.points)
-by('pReward').textContent=!lastReward?'':(lastReward.cleared?(l%perWorld===0?'World complete! ':'Level complete! '):'')+(lastReward.gain===2?'+2 streak bonus':'+1 point')
+by('pReward').textContent=!lastReward?'':(lastReward.cleared?(l%perWorld===0?'World complete! ':'Level complete! '):'')+(lastReward.gain===2?'+2 points · Streak bonus':'+1 point')
 }
 function earnPoints(){
 let level=pStats.level,gain=pStats.streak>=3&&!puzzle.assisted?2:1
