@@ -2401,8 +2401,9 @@ const worlds=[
 ['Orchid Isles','#f0abe1','#ffe2b7','#c790c9','#986eb2','#efa9c9','#bc699d','#c55193','#58346a'],
 ['Moonlit Peaks','#202653','#a488cd','#7469ad','#554e97','#626bb0','#414b8f','#2b416a','#192955']
 ]
-const perWorld=6
-const goal=l=>3+(l-1)%perWorld
+const tilesPerScene=6,scenesPerWorld=3,perWorld=tilesPerScene*scenesPerWorld
+const sceneFor=l=>Math.floor((l-1)/tilesPerScene)
+const goal=l=>3+(l-1)%tilesPerScene
 const region=l=>Math.floor((l-1)/perWorld)
 let mapIndex=0,lastReward=null
 const worldColors=[
@@ -2414,7 +2415,8 @@ function worldEdge(n){
 let base=i=>worldColors[i%worlds.length][0]
 return 'color-mix(in srgb, '+base(n)+' 50%, '+base(n+worlds.length-1)+')'
 }
-function worldScene(index){
+function worldScene(scene){
+let index=Math.floor(scene/scenesPerWorld),part=scene%scenesPerWorld
 let k=index%worlds.length,[title,sky,haze,far,mid,grass,shade,leaf,ink]=worlds[k]
 let [base,light,deep,accent]=worldColors[k]
 let art=`<svg viewBox="0 44 360 288" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -2432,6 +2434,7 @@ let art=`<svg viewBox="0 44 360 288" xmlns="http://www.w3.org/2000/svg" aria-hid
 <g id="pawn"><ellipse cy="1" rx="18" ry="6" fill="#38261666"/><path d="M-16 0V-6Q-5-11-6-23L-10-26L-8-30H8L10-26L6-23Q5-11 16-6V0Q0 5-16 0Z" fill="url(#jade)" stroke="#164934" stroke-width="2"/><circle cy="-39" r="12" fill="url(#jade)" stroke="#164934" stroke-width="2"/><circle cx="-4" cy="-44" r="3" fill="#edffcf"/><path d="M-9-26H9M-15-5H15" stroke="#ffdf77" stroke-width="3"/></g>
 </defs>
 <rect x="-350" y="44" width="1060" height="288" fill="url(#checks)"/>
+<g transform="${part===1?'translate(360 0) scale(-1 1)':''}">
 <circle cx="76" cy="76" r="54" fill="url(#halo)"/><circle cx="76" cy="76" r="17" fill="#fff0b8"/>
 <g transform="translate(293 147)"><ellipse rx="55" ry="16" fill="#0003"/><path d="M-45 3V-40H45V3Z" fill="url(#metal)"/><use href="#spire" transform="translate(-33 0) scale(.78)"/><use href="#spire" transform="translate(33 0) scale(.78)"/><use href="#spire" transform="translate(0 4) scale(1.19)"/><use href="#flag" transform="scale(1.19)"/><path d="M-8 4V-10Q0-25 8-10V4" fill="${deep}"/></g>
 <use href="#horse" transform="translate(65 195) scale(1.04)"/>
@@ -2448,8 +2451,9 @@ art+=[
 '<path d="M0-60L22-29L0-1L-22-29Z" fill="#a29cff"/><path d="M0-60L22-29L0-1Z" fill="#7563d9"/>'
 ][k]+'</g>'
 }
+art+='</g>'
 for(let j=0;j<56;j++)art+='<circle cx="'+(j*123%451-40)+'" cy="'+(j*67%346)+'" r="'+(j%3===0?1.7:.9)+'" fill="#fffac1" opacity=".64"/>'
-const coords=[[148,308],[214,260],[148,212],[214,164],[148,116],[214,68]],first=index*perWorld+1
+const coords=[[148,308],[214,260],[148,212],[214,164],[148,116],[214,68]],first=scene*tilesPerScene+1
 let buttons=''
 coords.forEach(([x,y],i)=>{
 let level=first+i,done=level<pStats.level,active=level===pStats.level,play=active&&by('puzzlePanel').hidden
@@ -2466,23 +2470,26 @@ ${done?'':'<text text-anchor="middle" y="'+(active?18:7)+'" fill="'+(active?'#54
 if(play)buttons+='<button class="mapHit" aria-label="Play level '+level+'" style="left:'+x/3.6+'%;top:'+(y-44)/2.88+'%"></button>'
 })
 // Each inline SVG needs its own paint and piece IDs.
-art=art.replaceAll('id="','id="w'+index+'-').replaceAll('href="#','href="#w'+index+'-').replaceAll('url(#','url(#w'+index+'-')
-return `<div class="worldScene" style="--base:${base};--north-edge:${worldEdge(index+1)};--south-edge:${worldEdge(index)}" aria-label="World ${index+1} · ${title}"><div class="worldArt">${art}</svg>${buttons}</div></div>`
+art=art.replaceAll('id="','id="w'+scene+'-').replaceAll('href="#','href="#w'+scene+'-').replaceAll('url(#','url(#w'+scene+'-')
+return `<div class="worldScene" style="--base:${base};--north-edge:${part===scenesPerWorld-1?worldEdge(index+1):light};--south-edge:${part?light:worldEdge(index)}" aria-label="World ${index+1} · ${title} · Levels ${first}–${first+tilesPerScene-1}"><div class="worldArt">${art}</svg>${buttons}</div></div>`
 }
 function showWorld(index){
 let [base,light,deep]=worldColors[index%worlds.length],card=by('worldCard'),title=worlds[index%worlds.length][0]
 card.style.setProperty('--deep',deep);card.style.setProperty('--base',base);card.style.setProperty('--glow',light)
 by('worldName').textContent=title
-by('worldNumber').textContent='World '+(index+1)
+by('worldNumber').textContent='World '+(index+1)+' · Levels '+(index*perWorld+1)+'–'+((index+1)*perWorld)
+by('terrain').dataset.world=index
 
 
 if(by('puzzlePanel').hidden)refreshMap()
 }
-function scenery(index){
+function scenery(index,level=pStats.level){
 let terrain=by('terrain'),count=Math.max(worlds.length,region(pStats.level)+2)
 terrain.style.setProperty("--north",worldEdge(count));terrain.style.setProperty("--south",worldEdge(0))
-terrain.innerHTML=Array.from({length:count},(_,i)=>worldScene(count-1-i)).join('')
-terrain.scrollTop=(count-1-index)*worldStep(terrain)
+let total=count*scenesPerWorld
+terrain.innerHTML=Array.from({length:total},(_,i)=>worldScene(total-1-i)).join('')
+terrain.dataset.level=level
+terrain.scrollTop=(total-1-sceneFor(level))*worldStep(terrain)
 showWorld(index)
 terrain.querySelector('.mapHit')?.addEventListener('click',()=>by('startPuzzles').click())
 }
@@ -2491,13 +2498,14 @@ by('terrain').addEventListener('scroll',e=>{
 let t=e.currentTarget
 if(!t.clientHeight||!t.childElementCount)return
 let last=t.childElementCount-1
-let index=Math.max(0,Math.min(last,last-Math.round(t.scrollTop/worldStep(t))))
+let scene=Math.max(0,Math.min(last,last-Math.round(t.scrollTop/worldStep(t))))
+let index=Math.floor(scene/scenesPerWorld)
 if(by('puzzlePanel').hidden)mapIndex=index
-if(by('worldNumber').textContent!=='World '+(index+1))showWorld(index)
+if(Number(t.dataset.world)!==index)showWorld(index)
 },{passive:true})
 function returnToLevel(){
 let t=by('terrain')
-t.scrollTo({top:(t.childElementCount-1-region(pStats.level))*worldStep(t),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+t.scrollTo({top:(t.childElementCount-1-sceneFor(pStats.level))*worldStep(t),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
 }
 
 const liveKey='chess-analysis:live:1'
@@ -2569,7 +2577,7 @@ let l=pStats.level,here=region(l)===mapIndex,locked=mapIndex>region(l)
 paintLevel(l,pStats.points)
 if(!here){
 by('levelTitle').textContent=locked?'Locked':'Complete'
-by('mapProgress').textContent=locked?'After level '+mapIndex*perWorld:'6 / 6 levels'
+by('mapProgress').textContent=locked?'After level '+mapIndex*perWorld:perWorld+' / '+perWorld+' levels'
 by('levelBars').replaceChildren()
 }
 by('levelHelp').textContent=here?'Scroll up to explore. A streak of 3 earns double points.':'Your current level is in '+worlds[region(l)%worlds.length][0]+'.'
@@ -2627,7 +2635,7 @@ nextPuzzle();window.scrollTo(0,0)
 function drawProgress(){
 if(practiceMode){by('pReward').textContent='';return}
 let l=lastReward?.level||pStats.level
-if(region(l)!==mapIndex){mapIndex=region(l);scenery(mapIndex)}
+if(Number(by('terrain').dataset.level)!==l){mapIndex=region(l);scenery(mapIndex,l)}
 paintLevel(l,lastReward?.cleared?goal(l):pStats.points)
 by('pReward').textContent=!lastReward?'':(lastReward.cleared?(l%perWorld===0?'World complete! ':'Level complete! '):'')+(lastReward.gain===2?'+2 points · Streak bonus':'+1 point')
 }
