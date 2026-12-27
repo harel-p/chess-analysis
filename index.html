@@ -420,6 +420,7 @@ header{gap:14px;padding-inline:2.5vw}
 .onMap #journey.campaign #levelHelp{min-height:2.8em}
 #journey.campaign #terrain svg{height:100%;width:100%;overflow:visible;display:block}
 
+#terrain .levelTiles{position:absolute;inset:0;z-index:1;pointer-events:none}
 #terrain .mapHit{position:absolute;transform:translate(-50%,-65%);width:21%;height:22%;border-radius:45%;z-index:2}
 #terrain .mapHit:focus-visible{outline:3px dashed white}
 @media(prefers-reduced-motion:no-preference){.mapPawn{animation:floatPawn 1.5s ease-in-out infinite alternate}@keyframes floatPawn{to{transform:translateY(-5px)}}}
@@ -2441,7 +2442,7 @@ let art=`<svg viewBox="0 44 360 288" xmlns="http://www.w3.org/2000/svg" aria-hid
 <use href="#crown" transform="translate(302 280) scale(.94)"/>
 <use href="#basePiece" transform="translate(55 324) scale(.74)"/><use href="#spire" transform="translate(55 320) scale(.77)"/>
 `
-for(let [x,y,z] of [[5,133,.8],[33,103,.45],[349,198,.9],[310,186,.48],[15,245,.7],[90,251,.44],[346,322,.65],[263,316,.5],[111,62,.47],[391,273,1],[-29,307,1]]){
+for(let [x,y,z] of [[5,133,.8],[33,103,.45],[349,198,.9],[310,186,.48],[15,245,.7],[90,251,.44],[346,322,.65],[263,316,.5],[99,62,.42],[391,273,1],[-29,307,1]]){
 art+='<g transform="translate('+x+' '+y+') scale('+z+')"><ellipse rx="23" ry="7" fill="#0003"/>'
 art+=[
 '<path d="M0-71L-18-38H-11L-25-9H25L11-38H18Z" fill="#7bbe71"/><path d="M0-71V-9H25L11-38H18Z" fill="#25694f"/>',
@@ -2453,6 +2454,8 @@ art+=[
 }
 art+='</g>'
 for(let j=0;j<56;j++)art+='<circle cx="'+(j*123%451-40)+'" cy="'+(j*67%346)+'" r="'+(j%3===0?1.7:.9)+'" fill="#fffac1" opacity=".64"/>'
+// Draw the path above all scenery, including where tiles cross a scene boundary.
+art+='</svg><svg class="levelTiles" viewBox="0 44 360 288" aria-hidden="true">'
 const coords=[[148,308],[214,260],[148,212],[214,164],[148,116],[214,68]],first=scene*tilesPerScene+1
 let buttons=''
 coords.forEach(([x,y],i)=>{
@@ -2460,12 +2463,14 @@ let level=first+i,done=level<pStats.level,active=level===pStats.level,play=activ
 let tile='M-36-4L-5-27Q0-30 5-27L36-4Q41 0 36 4L5 27Q0 30-5 27L-36 4Q-41 0-36-4Z'
 art+=`<g transform="translate(${x} ${y})">
 ${active?'<circle r="67" fill="url(#halo)"/>':''}
+<g transform="scale(.88)">
 <path d="${tile}" transform="translate(0 11)" fill="#0005"/>
 <path d="${tile}" transform="translate(0 6)" fill="${done?'#1c6542':'#935619'}" stroke="#663918" stroke-width="3"/>
 <path d="${tile}" fill="${done?'url(#jade)':active?'url(#metal)':deep}" stroke="${done?'#d2ffa2':'#ffdb83'}" stroke-width="2.6"/>
 <path d="${tile}" transform="scale(.83)" fill="none" stroke="#ffe39b" opacity=".55"/>
+</g>
 ${done?'<path d="M-11-1L-3 7L12-8" fill="none" stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>':active?'<g class="mapPawn"><use href="#pawn" y="-5"/></g>':''}
-${done?'':'<text text-anchor="middle" y="'+(active?18:7)+'" fill="'+(active?'#542e14':'#ffe4a2')+'" font-family="system-ui" font-size="'+(active?15:20)+'" font-weight="800">'+level+'</text>'}
+${done?'':'<text text-anchor="middle" y="'+(active?16:7)+'" fill="'+(active?'#542e14':'#ffe4a2')+'" font-family="system-ui" font-size="'+(active?15:20)+'" font-weight="800">'+level+'</text>'}
 </g>`
 if(play)buttons+='<button class="mapHit" aria-label="Play level '+level+'" style="left:'+x/3.6+'%;top:'+(y-44)/2.88+'%"></button>'
 })
