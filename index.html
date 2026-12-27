@@ -131,7 +131,7 @@ aside,section{overflow-anchor:none}
 #board:not(.inMotion) .brilliantSquare{animation:blueLanding .46s ease-out}
 @keyframes blueLanding{0%,26%{background-color:#a6e3ff}}
 @media(prefers-reduced-motion:reduce){#board:not(.inMotion) .brilliantSquare{animation:none}}
-#annotations{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}#board.drawing{cursor:crosshair}
+#annotations{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
 #board .sq.redMark{background:#ed6961!important;color:#781e1c}
 #board .sq.odd.redMark{background:#dc504b!important;color:#fff0dc}
 aside.calculating>:not(#loading):not(.tools){display:none!important}
@@ -255,9 +255,16 @@ body .player .verdict.split{color:var(--muted);white-space:normal;text-align:rig
 #reading .lineName{font:600 .8rem/1.45 system-ui;color:var(--muted);overflow-wrap:anywhere}
 #reading article{border-top:1px solid var(--rule);margin-top:14px;padding-top:12px}
 #reading article p{margin:0 0 .85em}
+#search{position:relative;overflow:visible}
+#recentMenu{position:absolute;z-index:20;top:calc(100% + 6px);left:0;right:0;background:var(--paper);border:1px solid var(--rule);border-radius:9px;padding:5px;box-shadow:0 10px 28px #0002;max-height:min(320px,48svh);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#recentMenu:before{content:'Recent players';display:block;padding:8px 10px 6px;font-size:.78rem;font-weight:600;color:var(--muted)}
+#recentMenu [role=option]{display:flex;align-items:center;gap:10px;padding:10px;border-radius:5px;cursor:pointer;color:var(--ink);font-weight:550}
+#recentMenu [role=option]:hover,#recentMenu [aria-selected=true]{background:var(--hover,#19584012);color:var(--green)}
+#recentMenu span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#recentMenu small{margin-left:auto;color:var(--muted);font-weight:400}
 </style>
 <header><a class="brand" href="./" title="Return to the sample game"><svg viewBox="0 0 36 40" aria-hidden="true"><path d="M2 35h32v4H2zM4 33v-5l10-9-6 3-6-4L13 5V0l7 4C30 6 34 16 32 33H20c3-12 2-17-1-20 1 8-1 14-6 20z"/><circle cx="13" cy="11" r="1.8" fill="#f7f5ed"/></svg><span>chess analysis<span class="period">.</span></span></a><div class="grow"></div>
-<form id="search"><select id="platform" aria-label="Chess platform"><option>Chess.com</option><option>Lichess</option></select><input id="user" required maxlength="50" placeholder="Username" aria-label="Username" autocapitalize="none" spellcheck="false"><button>Find games</button></form><button id="paste">Import PGN</button>
+<form id="search"><select id="platform" aria-label="Chess platform"><option>Chess.com</option><option>Lichess</option></select><input id="user" role="combobox" autocomplete="off" aria-autocomplete="list" aria-controls="recentMenu" aria-expanded="false" required maxlength="50" placeholder="Username" aria-label="Username" autocapitalize="none" spellcheck="false"><button>Find games</button><div hidden id="recentMenu" role="listbox" aria-label="Recent players"></div></form><button id="paste">Import PGN</button>
 <button id="historyBtn" title="Review history" aria-label="Review history"><svg viewBox="0 0 24 24" aria-hidden="true" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2"/></svg><span>History</span></button>
 <button id="themeToggle" type="button" aria-label="Dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M21 13A9 9 0 1 1 11 3a7.5 7.5 0 0 0 10 10Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g></svg></button></header>
 <main>
@@ -1303,6 +1310,56 @@ const playerKey='chess-analysis:players:1'
 function recentPlayers(){
 try{return JSON.parse(localStorage.getItem(playerKey)||'[]')}catch{return []}
 }
+const searchInput=by('user'),recentMenu=by('recentMenu')
+let highlighted=-1
+function hideRecent(){
+recentMenu.hidden=true
+highlighted=-1
+searchInput.setAttribute('aria-expanded','false')
+searchInput.removeAttribute('aria-activedescendant')
+}
+function showRecent(query=''){
+hideRecent()
+const matches=recentPlayers().filter(p=>p.u.toLowerCase().includes(query.trim().toLowerCase()))
+if(!matches.length)return
+recentMenu.replaceChildren()
+matches.forEach(({site,u},i)=>{
+let option=document.createElement('div')
+option.id='recentOption'+i
+option.setAttribute('role','option')
+option.setAttribute('aria-selected','false')
+option.innerHTML='<span>'+esc(u)+'</span><small>'+esc(site)+'</small>'
+option.onclick=()=>{
+hideRecent()
+by('platform').value=site
+searchInput.value=u
+by('search').requestSubmit()
+}
+recentMenu.append(option)
+})
+recentMenu.hidden=false
+searchInput.setAttribute('aria-expanded','true')
+}
+searchInput.onfocus=searchInput.onclick=()=>showRecent()
+searchInput.oninput=()=>showRecent(searchInput.value)
+recentMenu.onmousedown=e=>e.preventDefault()
+document.addEventListener('pointerdown',e=>{if(e.target!==searchInput&&!recentMenu.contains(e.target))hideRecent()},true)
+searchInput.onblur=hideRecent
+searchInput.onkeydown=e=>{
+if(e.key==='Escape'){hideRecent();e.stopPropagation();return}
+if(e.key==='Enter'&&highlighted>=0){e.preventDefault();recentMenu.children[highlighted].click();return}
+if(!['ArrowUp','ArrowDown'].includes(e.key))return
+if(recentMenu.hidden)showRecent()
+if(recentMenu.hidden)return
+e.preventDefault()
+let options=recentMenu.children,n=options.length
+options[highlighted]?.setAttribute('aria-selected','false')
+highlighted=e.key==='ArrowDown'?(highlighted+1)%n:highlighted<=0?n-1:highlighted-1
+let active=options[highlighted]
+active.setAttribute('aria-selected','true')
+searchInput.setAttribute('aria-activedescendant',active.id)
+active.scrollIntoView({block:'nearest'})
+}
 function rememberPlayer(site,u){
 let items=recentPlayers().filter(p=>p.site!==site||p.u.toLowerCase()!==u.toLowerCase())
 try{localStorage.setItem(playerKey,JSON.stringify([{site,u},...items].slice(0,16)))}catch{}
@@ -1481,6 +1538,7 @@ more.onclick=nextPage
 await nextPage()
 }
 by('search').onsubmit=async e=>{
+hideRecent()
 e.preventDefault();let u=by('user').value.trim().toLowerCase()
 let platform=by('platform').value
 modal(platform+' · '+u,'<p>Finding game archives…</p>');let id=lookup
@@ -1773,8 +1831,14 @@ let page=wikiCache.get(pick)
 if(!page.paras){
 let {parse}=await query({action:'parse',...(page.pageid?{pageid:page.pageid}:{page:page.title,redirects:1}),prop:'text',disableeditsection:1})
 let tpl=document.createElement('template');tpl.innerHTML=parse.text
-tpl.content.querySelectorAll('table,script,style,sup,.navbox,.metadata,.mw-editsection,.noprint,figure,.thumb,.reflist').forEach(n=>n.remove())
-page.paras=[...tpl.content.querySelectorAll('p,li,dd')].filter(p=>!p.querySelector('p,li,dd')).map(p=>p.textContent.trim().replace(/\s+/g,' ')).filter(t=>t.length>22&&!t.startsWith('Position in Forsyth'))
+tpl.content.querySelectorAll('table,nav,aside,footer,.navigation-not-searchable,.sistersitebox,script,style,sup,.navbox,.metadata,.mw-editsection,.noprint,figure,.thumb,.reflist').forEach(n=>n.remove())
+// Keep article prose and exclude navigation lists and link-only paragraphs.
+page.paras=[...tpl.content.querySelectorAll('p')].filter(p=>{
+if(p.closest('li,dd,nav,aside,footer,[role="navigation"],.catlinks,.mw-references-wrap'))return false
+let prose=p.cloneNode(true)
+prose.querySelectorAll('a').forEach(n=>n.remove())
+return /[a-z]{3}/i.test(prose.textContent)
+}).map(p=>p.textContent.trim().replace(/\s+/g,' ')).filter(t=>t.length>22&&!t.startsWith('Position in Forsyth'))
 }
 if(key!==openKey)return
 let p=page.paras,link=wikiLink(page.title)
