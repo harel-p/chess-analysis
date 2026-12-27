@@ -279,8 +279,37 @@ body .player .verdict.split{color:var(--muted);white-space:normal;text-align:rig
 #playedLine button{padding:6px 9px;border-radius:4px}
 #playedLine button.on{background:var(--green);color:var(--paper)}
 @media(max-width:820px){#reviewSide.home{height:auto;min-height:0}#homePanel{padding-top:0}}
+#puzzleLink{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--green);white-space:nowrap}
+#puzzleLink svg{width:19px;height:19px}
+@media(max-width:1190px){header{gap:10px;padding-inline:14px}#historyBtn span{display:none}}
+@media(max-width:990px){header{flex-wrap:wrap;height:auto;padding-block:14px}header form{order:5;width:100%}header form input{width:0;flex:1}}
+@media(max-width:530px){#puzzleLink svg,.brand svg{display:none}header{padding-inline:7px;gap:5px}#puzzleLink{font-size:13px}.brand{font-size:18px}}
+@media(max-width:385px){header #paste{order:6}header .grow{display:none}header{justify-content:space-between}}
+.puzzling :is(#meter,#notes,#search,#paste,#historyBtn,#fenBox,#intro,#livePosition,.controls button[onclick],#count){display:none!important}
+.puzzling .position{grid-template-columns:1fr}
+.puzzling .player,.puzzling .controls{margin-left:0}
+.puzzling #homePanel{width:100%}
+.pHeading,.pFilters,.pActions,.pTotals{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pHeading a,#pMeta,.pTotals{font-size:.86rem;color:var(--muted)}
+.pFilters{margin:12px 0 18px}
+.pFilters select{flex:1;border:1px solid var(--rule);border-radius:6px;background:var(--paper);height:40px}
+.pFilters select:first-child{flex:1.4}
+#pFeedback{margin-top:12px}
+#pTurn{display:block;font:normal 1.55rem/1.25 var(--serif);margin-bottom:6px}
+#pTurn[data-tone=ok]{color:var(--green)}
+#pTurn[data-tone=bad]{color:#b34e32}
+[data-theme=dark] #pTurn[data-tone=bad]{color:#ff9c85}
+#pMoves{font:1.15rem/1.6 var(--serif);margin-bottom:14px;word-spacing:5px}
+#pNext{margin-top:10px}
+.pTotals{border-top:1px solid var(--rule);margin-top:22px;padding-top:16px;text-align:center}
+.pTotals span{flex:1}
+.pTotals b{display:block;color:var(--ink);font:normal 1.65rem var(--serif);margin-bottom:3px}
+.sq.pHint:after{content:"";position:absolute;inset:4%;border:4px solid #fadd5a;box-shadow:0 0 0 2px #57450088 inset;border-radius:12%;pointer-events:none}
+#board .sq.pWrong{background:#da796d}
+@media(max-width:820px){.puzzling #homePanel{overflow:visible}.puzzling .player{height:30px}.puzzling #pFeedback{margin-top:6px}.puzzling .pFilters{margin:4px 0 10px}.puzzling #puzzlePanel{display:flex;flex-direction:column}.puzzling #pFeedback{order:-2}.puzzling #pMoves{order:-1}.puzzling .pHeading{margin-top:18px;order:2}.puzzling .pFilters{order:3}.puzzling .pTotals{order:4}.puzzling #pMeta{margin-bottom:10px}}
 </style>
 <header><a class="brand" href="./" title="Reset to the starting position"><svg viewBox="0 0 36 40" aria-hidden="true"><path d="M2 35h32v4H2zM4 33v-5l10-9-6 3-6-4L13 5V0l7 4C30 6 34 16 32 33H20c3-12 2-17-1-20 1 8-1 14-6 20z"/><circle cx="13" cy="11" r="1.8" fill="#f7f5ed"/></svg><span>chess analysis<span class="period">.</span></span></a><div class="grow"></div>
+<a id="puzzleLink" href="?puzzles"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h6a3 3 0 1 1 6 0h5v6a3 3 0 1 1 0 6v4h-6a3 3 0 1 0-6 0H3v-6a3 3 0 1 0 0-6Z"/></svg>Puzzles</a>
 <form id="search"><select id="platform" aria-label="Chess platform"><option>Chess.com</option><option>Lichess</option></select><input id="user" role="combobox" autocomplete="off" aria-autocomplete="list" aria-controls="recentMenu" aria-expanded="false" required maxlength="50" placeholder="Username" aria-label="Username" autocapitalize="none" spellcheck="false"><button>Find games</button><div hidden id="recentMenu" role="listbox" aria-label="Recent players"></div></form><button id="paste">Import PGN</button>
 <button id="historyBtn" title="Review history" aria-label="Review history"><svg viewBox="0 0 24 24" aria-hidden="true" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2"/></svg><span>History</span></button>
 <button id="themeToggle" type="button" aria-label="Dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M21 13A9 9 0 1 1 11 3a7.5 7.5 0 0 0 10 10Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g></svg></button></header>
@@ -289,6 +318,19 @@ body .player .verdict.split{color:var(--muted);white-space:normal;text-align:rig
 <div class="controls"><button title="Flip board" aria-label="Flip board" id="flip"><svg viewBox="0 0 24 24"><path d="M4 9a8 8 0 0114-3l2 3m0-6v6h-6M20 15a8 8 0 01-14 3l-2-3m0 6v-6h6"/></svg></button><button title="Beginning of game (↓)" aria-keyshortcuts="ArrowDown" aria-label="First" onclick="jump(0)"><svg viewBox="0 0 24 24"><path d="M6 5v14M18 5l-7 7 7 7"/></svg></button><button title="Previous" aria-label="Previous" onclick="step(-1)"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button title="Next" aria-label="Next" onclick="step(1)"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button title="End of game (↑)" aria-keyshortcuts="ArrowUp" aria-label="Last" onclick="jump(moves.length)"><svg viewBox="0 0 24 24"><path d="M18 5v14M6 5l7 7-7 7"/></svg></button><small id="count"></small><button id="sound" title="Mute sound" aria-label="Mute sound"></button></div></section>
 <aside id="reviewSide" class="home">
 <div id="homePanel">
+<div id="puzzlePanel" hidden>
+<div class="pHeading"><h2>Puzzles</h2><a id="pSource" target="_blank" rel="noopener">Lichess ↗</a></div>
+<div class="pFilters">
+<select id="pTheme" aria-label="Puzzle theme"><option value="mix">Mixed tactics</option><option value="daily">Daily puzzle</option><option value="mateIn1">Mate in one</option><option value="mateIn2">Mate in two</option><option value="fork">Forks</option><option value="pin">Pins</option><option value="endgame">Endgames</option><option value="practice">Practice set</option></select>
+<select id="pDifficulty" aria-label="Puzzle difficulty"><option value="easiest">Beginner</option><option value="easier" selected>Easy</option><option value="normal">Medium</option><option value="harder">Hard</option><option value="hardest">Expert</option></select>
+</div>
+<div id="pMeta"></div>
+<div id="pFeedback" aria-live="polite"><strong id="pTurn">Loading puzzle…</strong><p id="pMessage"></p></div>
+<div id="pMoves"></div>
+<div class="pActions"><button class="outline" id="pHint">Hint</button><button class="outline" id="pShow">Show solution</button></div>
+<button class="go" id="pNext">Skip puzzle →</button>
+<div class="pTotals"><span><b id="pSolved">0</b>Solved</span><span><b id="pStreak">0</b>First-try streak</span><span><b id="pBest">0</b>Best streak</span></div>
+</div>
 <div id="intro">
 <h2>Review a game</h2>
 <p>Find a player on Chess.com or Lichess to choose a game.</p>
@@ -337,7 +379,7 @@ body .player .verdict.split{color:var(--muted);white-space:normal;text-align:rig
 <footer><div class="credit"><span>made by <a href="https://github.com/harel-p">visualzombie</a></span><a href="https://github.com/harel-p/chess-analysis">view source ↗</a></div><details><summary>Analysis method &amp; sources</summary><p>Chess Analysis uses independent estimates. Stockfish scores appear from White’s perspective. For each move, we estimate expected points from the player’s perspective with a logistic curve adjusted for their rating (1500 if unknown). Losing 2, 5, 10 or 20 percentage points crosses into Good, Inaccuracy, Mistake or Blunder. Engine choices lose zero. A missed win or forced mate can earn Miss. Brilliant recognizes a strong sacrifice and Great a best move with a much weaker alternative. Book uses a short list of opening lines. Accuracy combines arithmetic (75%) and geometric (25%) averages of 100 × exp(−4.5 × points lost), giving less weight to book moves and settled positions and excluding forced moves. The estimated game rating compares accuracy to a heuristic baseline of 61 + 0.012 × starting rating, capped at 95%. Short games get smaller adjustments. Estimates are rounded to 50 points and can vary with depth.</p>
 <p><a href="https://commons.wikimedia.org/wiki/File:President_Barack_Obama_(cropped)_4.jpg" target="_blank" rel="noopener">Barack Obama portrait</a> by Pete Souza. The site generates the chess commentary.</p>
 <p>Piece sounds adapted from <a href="https://pixabay.com/sound-effects/film-special-effects-chess-pieces-60890/" target="_blank" rel="noopener">Chess Pieces by simone_ds (Freesound) on Pixabay</a>.</p>
-When the game includes clock readings, the clocks show time remaining after each move. Move times use recorded elapsed time when present. Otherwise they are estimates based on successive readings and the increment, and can be affected by rounding, lag, time bonuses or first-move rules. Clocks are hidden during variations.<br>Right-drag and release to draw an arrow. Right-click to highlight a square red. Hold Shift for red, Ctrl for green or Alt for blue. Repeat to remove one mark. Left-click or press Escape to clear.<br>Completed games only · <a href="https://github.com/nmrugg/stockfish.js">Stockfish.js (GPLv3)</a> · <a href="https://github.com/jhlywa/chess.js">chess.js</a> · Openings via <a href="https://github.com/lichess-org/chess-openings">Lichess</a> · Public games via Chess.com and Lichess</details></footer></main>
+When the game includes clock readings, the clocks show time remaining after each move. Move times use recorded elapsed time when present. Otherwise they are estimates based on successive readings and the increment, and can be affected by rounding, lag, time bonuses or first-move rules. Clocks are hidden during variations.<br>Right-drag and release to draw an arrow. Right-click to highlight a square red. Hold Shift for red, Ctrl for green or Alt for blue. Repeat to remove one mark. Left-click or press Escape to clear.<br>Puzzles from the <a href="https://database.lichess.org/#puzzles">Lichess open database (CC0)</a> · <a href="https://github.com/nmrugg/stockfish.js">Stockfish.js (GPLv3)</a> · <a href="https://github.com/jhlywa/chess.js">chess.js</a> · Openings via <a href="https://github.com/lichess-org/chess-openings">Lichess</a> · Public games via Chess.com and Lichess</details></footer></main>
 <dialog id="modal"><div class="row"><strong class="grow" id="heading"></strong><button onclick="by('modal').close()">Close</button></div><div id="content"></div><p id="error" role="alert"></p></dialog>
 <script>
 applyTheme()
@@ -1695,6 +1737,7 @@ modal('Promote to',['Queen','Rook','Bishop','Knight'].map((p,i)=>'<button data-p
 by('content').querySelectorAll('button').forEach(b=>b.onclick=()=>{by('modal').close();playSquare(s,b.dataset.promote)})
 return}
 let m=c.move({from:selected,to:s,promotion})
+if(puzzleMode)return puzzleAttempt(m,dropped)
 if(home){
 exploring=true
 if(m.lan!==moves[at]?.lan){moves.splice(at,Infinity,m);positions.splice(at+1,Infinity,c.fen())}
@@ -1776,6 +1819,7 @@ if(typeof window!=='undefined')window.addEventListener('blur',()=>finishMark(fal
 by('board').onpointerdown=e=>{
 if(e.button===2){startMark(e);return}
 if(e.button===0&&(drawing||marks.size))clearMarks()
+if(puzzleMode&&(pBusy||!puzzle||puzzle.done))return
 if(preview||!Chess||(!home&&!moves.length)||e.button!==0||!e.isPrimary||new Chess(currentFen()).isGameOver())return
 let s=e.target.dataset.square;if(!s)return
 follow=false;endFlight();e.preventDefault()
@@ -1915,6 +1959,7 @@ openKey=null;opening()
 const initialFen='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1'
 let exploring=false,positionTimer,positionJob=0,positionMove=null
 function homePanel(){
+if(puzzleMode)return
 let custom=positions[0]!==initialFen
 by('intro').hidden=exploring
 by('livePosition').hidden=!exploring
@@ -1994,9 +2039,160 @@ if(!positionMove)return positionAnalysis()
 let m=positionMove
 selectSquare(m.from);playSquare(m.to,m.promotion)
 }
+// Lichess public puzzles. The export includes the opponent's setup move.
+const puzzleMode=new URLSearchParams(location.search).has('puzzles')
+const practiceSet=[
+['00sO1','1k1r4/pp3pp1/2p1p3/4b3/P3n1P1/8/KPP2PN1/3rBR1R b - - 2 31','b8c7 e1a5 b7b6 f1d1',998,'Discovered attack'],
+['00sHx','q3k1nr/1pp1nQpp/3p4/1P2p3/4P3/B1PP1b2/B5PP/5K2 b k - 0 17','e8d7 a2e6 d7d8 f7f8',1760,'Mate in two'],
+['00sJb','Q1b2r1k/p2np2p/5bp1/q7/5P2/4B3/PPP3PP/2KR1B1R w - - 1 17','d1d7 a5e1 d7d1 e1e3 c1b1 e3b6',2235,'Fork'],
+['00sJ9','r3r1k1/p4ppp/2p2n2/1p6/3P1qb1/2NQR3/PPB2PP1/R1B3K1 w - - 5 18','e3g3 e8e1 g1h2 e1c1 a1c1 f4h6 h2g1 h6c1',2671,'Attraction and fork']
+]
+let puzzle=null,practiceIndex=0,pRequest=0,pTimer,pBusy=true,pAbort,rateLimit=0
+const progressKey='chess-analysis:puzzles:1'
+let pStats={solved:0,streak:0,best:0,recent:[]}
+try{Object.assign(pStats,JSON.parse(localStorage.getItem(progressKey)))}catch{}
+function savePuzzleStats(){
+by('pSolved').textContent=pStats.solved
+by('pStreak').textContent=pStats.streak
+by('pBest').textContent=pStats.best
+try{localStorage.setItem(progressKey,JSON.stringify(pStats))}catch{}
+}
+function loseStreak(){
+if(puzzle&&!puzzle.assisted&&!puzzle.done){
+puzzle.assisted=true;pStats.streak=0;savePuzzleStats()
+}
+}
+function feedback(title,message,tone=''){
+by('pTurn').textContent=title;by('pTurn').dataset.tone=tone
+by('pMessage').textContent=message
+}
+function puzzleButtons(){
+let done=puzzle?.done
+by('pHint').textContent=done?'Retry':'Hint'
+by('pShow').textContent=done?'Analyze position':'Show solution'
+by('pNext').textContent=done?'Next puzzle →':'Skip puzzle →'
+by('pHint').disabled=by('pShow').disabled=pBusy
+by('pNext').disabled=!puzzle
+by('pMoves').textContent=moves.map((m,i)=>(m.color==='w'?m.before.split(' ')[5]+'. ':i===0?m.before.split(' ')[5]+'… ':'')+m.san).join(' ')
+}
+function setupPuzzle(data){
+let c=new Chess(data.fen),line=data.solution.map(u=>c.move(u))
+if(!line.length||line.length%2!==1)throw Error('Invalid puzzle')
+puzzle={...data,line,done:false,assisted:pStats.recent.includes(data.id),hint:0}
+restartPuzzle()
+}
+function restartPuzzle(){
+clearTimeout(pTimer);clearMarks();endFlight()
+puzzle.done=false;puzzle.revealing=false;puzzle.hint=0;pBusy=false
+positions=[puzzle.fen];moves=[];at=0;selected='';targets=[];drag=null;flip=puzzle.fen.split(' ')[1]==='b'
+by('pMeta').textContent=puzzle.label+' · '+puzzle.rating
+by('pSource').href='https://lichess.org/training/'+encodeURIComponent(puzzle.id)
+by('pSource').hidden=false
+feedback((flip?'Black':'White')+' to move','Find the best move.')
+board(true);puzzleButtons()
+}
+function usePractice(fallback){
+let [id,fen,seq,rating,theme]=practiceSet[practiceIndex++%practiceSet.length]
+let c=new Chess(fen),solution=seq.split(' ')
+c.move(solution.shift())
+setupPuzzle({id,fen:c.fen(),solution,rating,theme,label:fallback?'Practice · Lichess unavailable':'Practice set'})
+}
+async function nextPuzzle(){
+let id=++pRequest
+clearTimeout(pTimer);pAbort?.abort();clearMarks();endFlight()
+pBusy=true;puzzle=null;drag=null;selected='';targets=[];moves=[];positions=[initialFen];at=0
+board(true);puzzleButtons()
+by('pSource').hidden=true;by('pMeta').textContent=''
+feedback('Loading puzzle…','')
+let theme=by('pTheme').value,daily=theme==='daily',practice=theme==='practice'
+by('pDifficulty').disabled=daily||practice
+if(practice||Date.now()<rateLimit)return usePractice(!practice)
+let ctrl=pAbort=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),8500)
+try{
+let endpoint=daily?'daily':'next?'+new URLSearchParams({angle:theme,difficulty:by('pDifficulty').value})
+let r=await fetch('https://lichess.org/api/puzzle/'+endpoint,{signal:ctrl.signal,cache:'no-store',headers:{Accept:'application/json'}})
+if(r.status===429)rateLimit=Date.now()+61000
+if(!r.ok)throw Error()
+let {game,puzzle:p}=await r.json()
+if(id!==pRequest)return
+let c=new Chess()
+for(let san of (Array.isArray(game.pgn)?game.pgn:game.pgn.trim().split(/\s+/)))c.move(san)
+let themeText=(p.themes||[]).filter(t=>!['short','long','veryLong','oneMove','crushing','advantage','equality','master','masterVsMaster'].includes(t)).map(t=>t.replace(/([A-Z0-9])/g,' $1').toLowerCase()).slice(0,3).join(' · ')
+setupPuzzle({id:p.id,fen:c.fen(),solution:p.solution,rating:p.rating,theme:themeText,label:daily?'Daily puzzle':'Puzzle #'+p.id})
+}catch{if(id===pRequest)usePractice(true)}finally{clearTimeout(timeout)}
+}
+function puzzlePly(m,dropped=false){
+clearMarks();selected='';targets=[];drag=null;puzzle.hint=0
+moves.push(m);positions.push(m.after);at++
+board(true);if(!dropped)slide(m);moveSound(m,null,false,!dropped)
+}
+function finishPuzzle(){
+pBusy=false;puzzle.done=true
+let shown=puzzle.revealing,repeat=pStats.recent.includes(puzzle.id)
+if(!shown&&!repeat){
+pStats.recent=[puzzle.id,...pStats.recent].slice(0,1000);pStats.solved++
+if(!puzzle.assisted)pStats.streak++
+pStats.best=Math.max(pStats.best,pStats.streak);savePuzzleStats()
+}
+feedback(shown?'Solution shown':repeat?'Solved again':puzzle.assisted?'Solved':'Solved on the first try!',puzzle.theme||'Review the line or try another puzzle.','ok')
+puzzleButtons()
+}
+function puzzleAttempt(m,dropped){
+if(pBusy||!puzzle||puzzle.done)return
+let expected=puzzle.line[at]
+if(m.lan!==expected.lan&&!m.san.endsWith('#')){
+loseStreak();selected='';targets=[];board(true)
+by('board').querySelector('[data-square="'+m.to+'"]').classList.add('pWrong')
+feedback('Try again',m.san+' misses the solution. Look for another move.','bad')
+clearTimeout(pTimer);pTimer=setTimeout(()=>by('board').querySelector('.pWrong')?.classList.remove('pWrong'),650)
+return
+}
+clearTimeout(pTimer);pBusy=true;puzzlePly(m,dropped)
+if(at===puzzle.line.length||m.san.endsWith('#'))return finishPuzzle()
+feedback('Correct','Opponent is moving…','ok');puzzleButtons()
+pTimer=setTimeout(()=>{
+puzzlePly(puzzle.line[at]);pBusy=false;puzzleButtons()
+feedback('Your move','Find the next move in the line.','ok')
+},540)
+}
+by('pHint').onclick=()=>{
+if(puzzle.done){puzzle.assisted=true;restartPuzzle();return}
+loseStreak();puzzle.hint++;selected='';targets=[];board(true)
+let m=puzzle.line[at]
+for(let square of puzzle.hint>1?[m.from,m.to]:[m.from])by('board').querySelector('[data-square="'+square+'"]').classList.add('pHint')
+feedback('Hint',puzzle.hint===1?'Try moving the piece on '+m.from+'.':'Look at '+m.from+' to '+m.to+'.')
+}
+by('pShow').onclick=()=>{
+if(puzzle.done){location.href='./?fen='+encodeURIComponent(puzzle.fen);return}
+loseStreak();clearTimeout(pTimer);pBusy=true;puzzle.revealing=true
+feedback('Solution','Watch the continuation.')
+function showNext(){
+puzzlePly(puzzle.line[at]);puzzleButtons()
+if(at===puzzle.line.length)return finishPuzzle()
+pTimer=setTimeout(showNext,850)
+}
+showNext()
+}
+by('pNext').onclick=()=>{
+loseStreak()
+if(by('pTheme').value==='daily')by('pTheme').value='mix'
+nextPuzzle()
+}
+by('pTheme').onchange=by('pDifficulty').onchange=()=>{loseStreak();nextPuzzle()}
+if(puzzleMode){
+document.body.classList.add('puzzling')
+document.title='puzzles · chess analysis.'
+by('puzzleLink').textContent='← Analysis';by('puzzleLink').href='./'
+by('puzzlePanel').hidden=false
+savePuzzleStats()
+}
 positions=[initialFen];render()
-openingNames()
-;(async()=>{for(let host of ['cdn.jsdelivr.net/npm','unpkg.com'])try{Chess=(await import('https://'+host+'/chess.js@1.4.0/dist/esm/chess.js')).Chess;by('beginPosition').disabled=by('loadFen').disabled=false;return}catch(e){console.warn(e)}
+if(!puzzleMode)openingNames()
+;(async()=>{for(let host of ['cdn.jsdelivr.net/npm','unpkg.com'])try{Chess=(await import('https://'+host+'/chess.js@1.4.0/dist/esm/chess.js')).Chess;by('beginPosition').disabled=by('loadFen').disabled=false
+if(puzzleMode)nextPuzzle()
+else{let fen=new URLSearchParams(location.search).get('fen');if(fen)setPosition(fen)}
+return}catch(e){console.warn(e)}
+if(puzzleMode)feedback('Unable to load puzzles','Check your connection and reload.')
 by('status').textContent='Could not load chess.js. Check your internet connection and reload.';by('beginPosition').disabled=false;by('beginPosition').textContent='Reload';by('beginPosition').onclick=()=>location.reload()})()
 </script></html>
 
