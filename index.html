@@ -411,10 +411,10 @@ header{gap:14px;padding-inline:2.5vw}
 .puzzling .controls{height:34px}
 }
 #journey.campaign{gap:8px}
-#journey.campaign #worldCard{height:clamp(485px,var(--board),658px);flex:none;display:flex;position:relative;isolation:isolate;flex-direction:column;border-radius:18px;background:var(--deep);color:#fff9e7;overflow:hidden;box-shadow:0 6px 18px #0001}
-#journey.campaign .worldHeader{display:flex;justify-content:center;align-items:center;align-self:stretch;background:linear-gradient(#09111ce6,#09111c77 65%,transparent);padding:10px 14px 12px;gap:8px;position:relative;z-index:1;margin:0}
+#journey.campaign #worldCard{height:clamp(485px,var(--board),658px);flex:none;display:flex;position:relative;isolation:isolate;flex-direction:column;border-radius:12px;background:var(--deep);color:#fff9e7;overflow:hidden}
+#journey.campaign .worldHeader{display:flex;justify-content:center;align-items:center;align-self:stretch;background:linear-gradient(#10221fea,#10221fa8 70%,transparent);padding:10px 14px 12px;gap:8px;position:relative;z-index:1;margin:0}
 #journey.campaign #worldNumber{color:#ffdd94;letter-spacing:.14em;text-transform:uppercase;font-size:.68rem}
-#journey.campaign #worldName{font:700 1.22rem/1.2 system-ui;letter-spacing:-.04em;margin-top:3px}
+#journey.campaign #worldName{font:normal 1.65rem/1.1 var(--serif);letter-spacing:-.025em;margin-top:3px}
 
 #journey.campaign #landscape{position:absolute;inset:0;overflow:hidden;border-radius:0}
 #journey.campaign #terrain{width:100%;height:100%;aspect-ratio:auto;overflow:hidden auto;overscroll-behavior-y:contain;scrollbar-width:none;overflow-anchor:none;--step:min(90cqw,100% - 205px);--offset:40px}
@@ -423,9 +423,9 @@ header{gap:14px;padding-inline:2.5vw}
 #terrain:after{height:calc(50% - var(--step)/2 + var(--offset));background:var(--south)}
 .worldScene{position:relative;height:var(--step);display:flex;justify-content:center;background:linear-gradient(var(--north-edge),var(--base) 30%,var(--base) 70%,var(--south-edge))}
 .worldArt{position:relative;height:100%;aspect-ratio:360/288;flex:none}
-#journey.campaign .worldHeader,#journey.campaign #levelBlock,#journey.campaign #levelHelp{pointer-events:none;text-shadow:0 1px 5px #000;position:relative;z-index:4}
+#journey.campaign .worldHeader,#journey.campaign #levelBlock,#journey.campaign #levelHelp{pointer-events:none;text-shadow:none;position:relative;z-index:4}
 #journey.campaign #levelBlock{margin-top:auto}
-#journey.campaign #worldCard:before{content:"";position:absolute;inset:auto 0 0;height:212px;background:linear-gradient(transparent,#07101bc9 32%,#07101bd9);z-index:3;pointer-events:none}
+#journey.campaign #worldCard:before{content:"";position:absolute;inset:auto 0 0;height:212px;background:linear-gradient(transparent,#10221fe6 32%,#10221ff2);z-index:3;pointer-events:none}
 #journey.campaign #worldCard #startPuzzles{position:relative;z-index:4;flex:none}
 #journey.campaign #worldCard .levelTrack i:not(.earned){background:#ffffff42}
 #terrain:focus-visible{outline:2px solid #ffdd94;outline-offset:-2px}
@@ -435,16 +435,15 @@ header{gap:14px;padding-inline:2.5vw}
 
 #terrain .mapTrail,#terrain .levelTiles{position:absolute;inset:0;z-index:1;pointer-events:none}
 #terrain .levelTiles{z-index:2}
-#terrain .mapHit{position:absolute;transform:translate(-50%,-65%);width:21%;height:22%;border-radius:45%;z-index:3}
+#terrain .mapHit{position:absolute;transform:translate(-50%,-50%);width:23%;height:23%;border-radius:45%;z-index:3;background:transparent}
 #terrain .mapHit:focus-visible{outline:3px dashed white}
-@media(prefers-reduced-motion:no-preference){.mapPawn{animation:floatPawn 1.5s ease-in-out infinite alternate}@keyframes floatPawn{to{transform:translateY(-5px)}}}
 #journey.campaign #levelBlock{padding:0 17px 10px}
 #journey.campaign #levelTitle,#journey.campaign #mapProgress{color:#fff7e5;font:650 .88rem system-ui}
 #journey.campaign .levelTrack{gap:4px;margin-top:7px}
-#journey.campaign .levelTrack i{background:#0004;height:9px;box-shadow:inset 0 1px 2px #0002}
-#journey.campaign .levelTrack .earned{background:linear-gradient(#c8f790,#6ccd71)}
+#journey.campaign .levelTrack i{background:#0004;height:5px}
+#journey.campaign .levelTrack .earned{background:#95dbb2}
 #journey.campaign #levelHelp{color:#fffbe0d9;padding:0 17px;font-size:.8rem;line-height:1.4;margin:0}
-#journey #worldCard #startPuzzles{width:calc(100% - 32px);margin:12px 16px 17px;min-height:45px;font:750 1rem system-ui;border-radius:10px;color:#143f29;background:linear-gradient(#c2f896,#87de8e);box-shadow:0 4px 0 #448657,inset 0 1px 0 #efffd5}
+#journey #worldCard #startPuzzles{width:calc(100% - 32px);margin:12px 16px 17px;min-height:45px;font:600 .95rem system-ui;border-radius:7px;color:#10291e;background:#95dbb2}
 #journey #worldCard #startPuzzles:hover{filter:brightness(1.07)}
 #journey #worldCard #startPuzzles:active{transform:translateY(3px);box-shadow:none}
 #journey #worldCard #startPuzzles:before{content:'▶';margin-right:10px;font-size:.83em}
@@ -478,6 +477,14 @@ header{gap:14px;padding-inline:2.5vw}
 #journey.training #pMeta{margin:14px 0;font-weight:600}
 #journey.training #pFeedback{margin:12px 0}
 #journey.training #pMoves{display:none}
+#heading{min-width:0;overflow-wrap:anywhere}
+#refreshGames{display:inline-flex;align-items:center;gap:7px;flex:none;color:var(--green);border:1px solid var(--rule);font-size:.9rem;border-radius:7px;padding:0 10px}
+#refreshGames:disabled{opacity:.65}
+@media(prefers-reduced-motion:no-preference){#refreshGames:disabled svg{animation:checkGames 1s linear infinite}@keyframes checkGames{to{transform:rotate(360deg)}}}
+.archiveTools{display:flex;align-items:center;gap:12px;margin-top:8px}
+#refreshNote{display:block;color:var(--muted);font-size:.82rem;line-height:1.4;margin:6px 0}
+#month{flex:none}
+@media(max-width:490px){#refreshGames span{display:none}#modal>.row{gap:5px}}
 </style>
 <header><a class="brand" href="./" title="Reset to the starting position"><svg viewBox="0 0 36 40" aria-hidden="true"><path d="M2 35h32v4H2zM4 33v-5l10-9-6 3-6-4L13 5V0l7 4C30 6 34 16 32 33H20c3-12 2-17-1-20 1 8-1 14-6 20z"/><circle cx="13" cy="11" r="1.8" fill="#f7f5ed"/></svg><span>chess analysis<span class="period">.</span></span></a><div class="grow"></div>
 <nav class="sections" aria-label="Sections"><a href="./" id="analysisLink">Analysis</a><a id="puzzleLink" href="?puzzles"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h6a3 3 0 1 1 6 0h5v6a3 3 0 1 1 0 6v4h-6a3 3 0 1 0-6 0H3v-6a3 3 0 1 0 0-6Z"/></svg>Puzzles</a></nav>
@@ -581,7 +588,7 @@ This browser estimates your Elo from your first attempt at each new world puzzle
 <p><a href="https://commons.wikimedia.org/wiki/File:President_Barack_Obama_(cropped)_4.jpg" target="_blank" rel="noopener">Barack Obama portrait</a> by Pete Souza. The site generates the chess commentary.</p>
 <p>Piece sounds adapted from <a href="https://pixabay.com/sound-effects/film-special-effects-chess-pieces-60890/" target="_blank" rel="noopener">Chess Pieces by simone_ds (Freesound) on Pixabay</a>.</p>
 When the game includes clock readings, the clocks show time remaining after each move. Move times use recorded elapsed time when present. Otherwise they are estimates based on successive readings and the increment, and can be affected by rounding, lag, time bonuses or first-move rules. Clocks are hidden during variations.<br>Right-drag and release to draw an arrow. Right-click to highlight a square red. Hold Shift for red, Ctrl for green or Alt for blue. Repeat to remove one mark. Left-click or press Escape to clear.<br>Puzzles from the <a href="https://database.lichess.org/#puzzles">Lichess open database (CC0)</a> · <a href="https://github.com/nmrugg/stockfish.js">Stockfish.js (GPLv3)</a> · <a href="https://github.com/jhlywa/chess.js">chess.js</a> · Openings via <a href="https://github.com/lichess-org/chess-openings">Lichess</a> · Public games via Chess.com and Lichess</details></footer></main>
-<dialog id="modal"><div class="row"><strong class="grow" id="heading"></strong><button onclick="by('modal').close()">Close</button></div><div id="content"></div><p id="error" role="alert"></p></dialog>
+<dialog id="modal"><div class="row"><strong class="grow" id="heading"></strong><button id="refreshGames" hidden title="Check for newly finished games" aria-label="Refresh games"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4v6h-6M3 20v-6h6M21 10a9.2 9.2 0 0 0-16.6-3M3 14a9.2 9.2 0 0 0 16.6 3"/></svg><span>Refresh</span></button><button onclick="by('modal').close()">Close</button></div><div id="content"></div><p id="error" role="alert"></p></dialog>
 <script>
 applyTheme()
 document.getElementById('themeToggle').onclick=()=>{
@@ -1779,9 +1786,9 @@ catch{by('error').textContent='Could not update history.'}
 }
 by('historyBtn').onclick=()=>{modal('Review history','');showReviews()}
 let lookup=0
-function modal(title,html){stopPlayback();lookup++;by('heading').textContent=title;by('error').textContent='';by('content').innerHTML=html;if(!by('modal').open)by('modal').showModal();by('modal').scrollTop=0}
+function modal(title,html){stopPlayback();by("refreshGames").hidden=true;lookup++;by('heading').textContent=title;by('error').textContent='';by('content').innerHTML=html;if(!by('modal').open)by('modal').showModal();by('modal').scrollTop=0}
 by('paste').onclick=()=>{modal('Import a game','<textarea id="pgn" rows="10" placeholder="Paste one completed game in PGN format"></textarea><button class="go" id="import">Analyze PGN</button>');by('import').onclick=()=>{try{load(by('pgn').value)}catch(e){by('error').textContent='Check your PGN and connection. Use one standard game from the starting position.'}}}
-async function api(path){let r=await fetch('https://api.chess.com/pub/player/'+path,{signal:AbortSignal.timeout(30000)});if(!r.ok)throw Error(r.status===404?'Username not found.':r.status===429?'Please wait a minute before searching again.':'Chess.com is unavailable.');return r.json()}
+async function api(path,fresh=false){let r=await fetch('https://api.chess.com/pub/player/'+path+(fresh?'?refresh='+Date.now():''),{cache:path.includes('/games/')?'no-store':'default',signal:AbortSignal.timeout(30000)});if(!r.ok)throw Error(r.status===404?'Username not found.':r.status===429?'Please wait a minute before searching again.':'Chess.com is unavailable.');return r.json()}
 function showGames(games,u,box){
 let origin=by('platform').value,saved=[]
 try{saved=readReviews()}catch{}
@@ -1804,15 +1811,33 @@ let result=g.winner==='white'?'1-0':g.winner==='black'?'0-1':'1/2-1/2'
 let san=g.moves.trim().split(/\s+/).map((m,i)=>i%2?m:(i/2+1)+'. '+m).join(' ')
 return {status:g.status,opening:g.opening?.name,white:side('white'),black:side('black'),pgn:'[Result "'+result+'"]\n\n'+san+' '+result,end_time:(g.lastMoveAt||g.createdAt)/1000,time_class:g.speed,clocks:g.clocks,time_control:g.clock?g.clock.initial+'+'+g.clock.increment:null}
 }
+function refreshControl(id,fetchLatest){
+let btn=by('refreshGames'),notice=by('refreshNote')
+btn.hidden=false;btn.disabled=false
+btn.onclick=async()=>{
+if(id!==lookup||btn.disabled)return
+btn.disabled=true;by('error').textContent='';notice.textContent='Checking for new games…'
+try{
+await fetchLatest()
+if(id!==lookup)return
+notice.textContent='Checked '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit',second:'2-digit'})+' · New games may take a moment to appear.'
+by('modal').scrollTop=0
+}catch(e){
+if(id===lookup)notice.textContent=e.name==='Error'?e.message:'Could not refresh. Please try again.'
+}finally{if(id===lookup)btn.disabled=false}
+}
+return btn
+}
 async function lichessArchive(u,id){
-by('content').innerHTML='<p><small>Completed standard games · Sort loaded games</small></p><div id="games"></div><button id="older">Load older games</button>'
+by('content').innerHTML='<small id="refreshNote" role="status">Completed standard games</small><div id="games"></div><button id="older">Load older games</button>'
 let box=by('games'),more=by('older'),until=null,seen=new Set(),loaded=[]
-async function nextPage(){
-more.disabled=true;more.textContent='Loading games…';by('error').textContent=''
+let refresh=refreshControl(id,()=>nextPage(true))
+async function nextPage(fresh=false){
+refresh.disabled=more.disabled=true;more.textContent='Loading games…';by('error').textContent=''
 try{
 let params=new URLSearchParams({max:30,sort:'dateDesc',moves:true,ongoing:false,finished:true,clocks:true,evals:false,opening:true,perfType:'ultraBullet,bullet,blitz,rapid,classical,correspondence'})
-if(until)params.set('until',until)
-let r=await fetch('https://lichess.org/api/games/user/'+encodeURIComponent(u)+'?'+params,{headers:{Accept:'application/x-ndjson'},signal:AbortSignal.timeout(30000)})
+if(fresh)params.set('until',Date.now());else if(until)params.set('until',until)
+let r=await fetch('https://lichess.org/api/games/user/'+encodeURIComponent(u)+'?'+params,{cache:'no-store',headers:{Accept:'application/x-ndjson'},signal:AbortSignal.timeout(30000)})
 if(!r.ok)throw Error(r.status===404?'Lichess username not found.':r.status===429?'Please wait one minute before searching Lichess again.':'Lichess could not return games.')
 let raw=await r.text();if(id!==lookup)return
 let batch=raw.split(/\r?\n/).filter(t=>t.trim()).map(t=>JSON.parse(t))
@@ -1822,13 +1847,16 @@ let game=lichessGame(g);seen.add(g.id);if(game)games.push(game)}
 rememberPlayer('Lichess',u)
 loaded.push(...games)
 if(loaded.length)showGames(loaded,u,box)
+if(!fresh||!until){
 until=batch.at(-1)?.createdAt-1
 more.hidden=batch.length<30||!until
-if(!box.childElementCount)by('error').textContent='No completed standard games found.'
-}catch(e){if(id===lookup)by('error').textContent=e.name==='Error'?e.message:'Could not reach Lichess. Retry or import a PGN.'}
-finally{more.disabled=false;more.textContent=box.childElementCount?'Load older games':'Try again'}
 }
-more.onclick=nextPage
+if(!loaded.length)box.textContent='No completed standard games found.'
+}catch(e){if(fresh)throw e
+if(id===lookup)by('error').textContent=e.name==='Error'?e.message:'Could not reach Lichess. Retry or import a PGN.'}
+finally{if(id===lookup){refresh.disabled=more.disabled=false;more.textContent=loaded.length?'Load older games':'Try again'}}
+}
+more.onclick=()=>nextPage()
 await nextPage()
 }
 by('search').onsubmit=async e=>{
@@ -1839,19 +1867,47 @@ modal(platform+' · '+u,'<p>Finding game archives…</p>');let id=lookup
 function fail(e){if(id!==lookup)return;by('content').innerHTML='';by('error').textContent=(e.name==='Error'?e.message:'Could not reach Chess.com. Check your connection.')+' You can also import a PGN.'}
 try{if(!/^[a-z0-9_-]+$/.test(u))throw Error('Enter a username only.')
 if(platform==='Lichess')return lichessArchive(u,id)
-let data=await api(u+'/games/archives');if(id!==lookup)return
+by('content').innerHTML='<div class="archiveTools"><select id="month" aria-label="Game month" hidden></select><small id="refreshNote" role="status">Finding games…</small></div><div id="games"></div>'
+let month=by('month'),box=by('games')
+let refresh=refreshControl(id,()=>latest(true))
+async function latest(fresh){
+month.disabled=refresh.disabled=true
+try{
+let data=await api(u+'/games/archives',fresh);if(id!==lookup)return
 rememberPlayer('Chess.com',u)
 let dates=data.archives.map(v=>v.slice(-7)).filter(v=>/^\d{4}\/\d{2}$/.test(v)).sort().reverse()
-if(!dates.length)throw Error('No archived games found.')
-by('content').innerHTML='<p><select id="month" aria-label="Game month">'+dates.map(v=>'<option>'+v+'</option>').join('')+'</select> <small>Standard chess</small></p><div id="games"></div>'
-let month=by('month'),box=by('games')
-month.onchange=async()=>{month.disabled=true;box.textContent='Loading games…';by('error').textContent=''
-try{let d=await api(u+'/games/'+month.value);if(id!==lookup)return
-let games=d.games.filter(g=>g.rules==='chess'&&g.pgn).reverse()
-box.textContent=games.length?'':'No standard games this month. Try another month.'
-showGames(games,u,box)
-}catch{box.textContent='Could not load games. Try another month or import a PGN.'}finally{month.disabled=false}}
-month.onchange()
+let now=new Date().toISOString().slice(0,7).replace('-','/')
+let date=dates[0],games=[]
+if(fresh&&date!==now){
+try{games=await monthGames(now,true)}catch(e){if(e.message!=='Username not found.')throw e}
+if(games.length){date=now;dates.unshift(now)}
+}
+if(id!==lookup)return
+if(date&&!games.length)games=await monthGames(date,fresh)
+if(id!==lookup)return
+month.replaceChildren(...dates.map(v=>new Option(v,v)))
+month.hidden=!date
+if(!fresh)by('refreshNote').textContent='Standard chess'
+display(games,date)
+}finally{if(id===lookup)month.disabled=refresh.disabled=false}
+}
+async function monthGames(date,fresh){
+let d=await api(u+'/games/'+date,fresh)
+return d.games.filter(g=>g.rules==='chess'&&g.pgn).reverse()
+}
+function display(games,date){
+if(games.length)showGames(games,u,box)
+else box.textContent=date?'No standard games this month.':'No archived games yet.'
+month.dataset.loaded=date||''
+}
+month.onchange=async()=>{
+month.disabled=refresh.disabled=true;by('refreshNote').textContent='Loading games…';by('error').textContent=''
+try{let games=await monthGames(month.value,false);if(id!==lookup)return
+display(games,month.value);by('refreshNote').textContent='Standard chess'
+}catch(e){if(id===lookup){month.value=month.dataset.loaded;by('refreshNote').textContent='Could not load this month. Try again.'}}
+finally{if(id===lookup)month.disabled=refresh.disabled=false}
+}
+try{await latest(false)}catch(e){if(id===lookup)by('refreshNote').textContent=e.name==='Error'?e.message:'Could not reach Chess.com. Try refreshing.'}
 }catch(e){fail(e)}}
 let preferred,idleEngine,gameDepth=0,engineScript
 async function startEngine(onlyBase){
@@ -2502,9 +2558,9 @@ const worlds=[
 ['Orchid Isles','#f0abe1','#ffe2b7','#c790c9','#986eb2','#efa9c9','#bc699d','#c55193','#58346a'],
 ['Moonlit Peaks','#202653','#a488cd','#7469ad','#554e97','#626bb0','#414b8f','#2b416a','#192955']
 ]
-const tilesPerScene=6,scenesPerWorld=3,perWorld=tilesPerScene*scenesPerWorld
+const tilesPerScene=3,scenesPerWorld=6,perWorld=tilesPerScene*scenesPerWorld
 const sceneFor=l=>Math.floor((l-1)/tilesPerScene)
-const goal=l=>3+(l-1)%tilesPerScene
+const goal=l=>3+(l-1)%6
 const region=l=>Math.floor((l-1)/perWorld)
 let mapIndex=0,lastReward=null
 const worldColors=[
@@ -2522,81 +2578,48 @@ let bend=Math.floor(n/3),step=n%3,side=bend%2?1:-1
 let wave=b=>Math.round(88+8*Math.sin(2.37*b+.6)+4*Math.cos(1.42*b))
 let inset=b=>54+Math.round(5*Math.sin(b*3.81+1.2))
 let x=step===2?180-side*(wave(bend+1)-inset(bend+1)):180+side*(wave(bend)-(step?inset(bend):0))
-return [x,308-144*bend-[0,53,91][step]]
+return [x,240-288*bend-[0,102,186][step]]
+}
+// Matte, two-ink landmarks sit on the outside of each bend.
+function landmark(k,scene){
+const marks=[
+'<path d="M-54 26L-33-20L-11 26M-23 26L5-41L34 26M23 26L40-8L56 26Z"/><path d="M-33 17v18M5 12v23M40 19v16" stroke="currentColor" stroke-width="3"/>',
+'<path d="M-60 30L-39 8L-33-18L-8-18L-2 9L8 7L14-36L32-36L44 10L60 30ZM-53 34H54V37H-53Z"/>',
+'<path d="M-67 30L-28-26L-9 1L13-44L64 30Z"/><path d="M-41-7L-28-26L-15-7L-26-12L-32-6ZM-3-12L13-44L34-13L15-22L10-14L6-19Z" fill="#fff" opacity=".75"/>',
+'<path d="M-52 17Q-28-3 0 13T54 14V24H-52Z"/><path d="M-50 31H-4M7 31H44M-29 39H28" fill="none" stroke="currentColor" stroke-width="3"/><path d="M-6 8V-42L26-2H-2V8ZM-11-29L-34-2H-11Z"/>',
+'<path d="M-60 31L-31-9L-14 6L13-27L55 31Z"/><path d="M-21-47A19 19 0 1 0-6-21A20 20 0 0 1-21-47ZM36-44l2 7 7 2-7 2-2 7-2-7-7-2 7-2Z"/>'
+]
+let x=scene%2?290:70
+let icon=scene%3===1?'<g transform="translate(-26 -30) scale(1.1)" stroke="currentColor" stroke-width="2"><path d="'+figures[['r','n','b','q','r'][k]]+'"/><path d="M11 35H37L41 42H7Z"/></g>':marks[k]
+let rings=[0,1,2].map(i=>'<ellipse rx="'+(59+i*12)+'" ry="'+(46+i*10)+'" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".2"/>').join('')
+return '<g transform="translate('+x+' 92) rotate('+(scene%2?15:-15)+')" color="#fff9e6">'+rings+'</g><g transform="translate('+x+' 92) scale(.85)" color="#fff9e6" fill="currentColor" opacity=".36">'+icon+'</g>'
 }
 function worldScene(scene,total){
-let index=Math.floor(scene/scenesPerWorld),part=scene%scenesPerWorld
-let k=index%worlds.length,[title,sky,haze,far,mid,grass,shade,leaf,ink]=worlds[k]
-let [base,light,deep,accent]=worldColors[k]
-let art=`<svg viewBox="0 44 360 288" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-<defs>
-<linearGradient id="metal"><stop stop-color="#99602c"/><stop offset=".16" stop-color="#ffd67c"/><stop offset=".36" stop-color="#ffefb0"/><stop offset=".74" stop-color="#f1ae41"/><stop offset="1" stop-color="#934817"/></linearGradient>
-<linearGradient id="ivory"><stop stop-color="#fff7d2"/><stop offset=".35" stop-color="#fffef3"/><stop offset=".75" stop-color="#eecc89"/><stop offset="1" stop-color="#ab773d"/></linearGradient>
-<linearGradient id="jade" x2="1" y2="1"><stop stop-color="#d8ff95"/><stop offset=".44" stop-color="#76d572"/><stop offset="1" stop-color="#1c795d"/></linearGradient>
-<pattern id="checks" width="132" height="96" x="14" y="14" patternUnits="userSpaceOnUse"><path d="M66 0L132 48L66 96L0 48Z" fill="#fff6d5" opacity=".078"/></pattern>
-<radialGradient id="halo"><stop stop-color="${accent}" stop-opacity=".75"/><stop offset="1" stop-color="${accent}" stop-opacity="0"/></radialGradient>
-<g id="spire"><path d="M-17 0L-14-34L-19-39V-54H-11V-47H-4V-54H4V-47H11V-54H19V-39L14-34L17 0Z" fill="url(#ivory)" stroke="#82592f" stroke-width="1.4"/><path d="M-18-39H18V-34H-18ZM-19-6H19L21 0H-21Z" fill="url(#metal)"/><path d="M-4-15V-24Q0-31 4-24V-15Z" fill="${deep}"/></g>
-<g id="flag"><path d="M0-54V-88" stroke="#ffd776" stroke-width="2"/><path d="M1-87Q10-92 24-83L16-80L24-74Q10-81 1-75Z" fill="#fa7851" stroke="#ffd576"/></g>
-<g id="basePiece"><ellipse rx="33" ry="12" cy="5" fill="#030d1680"/><rect x="-28" y="-6" width="56" height="14" rx="6" fill="url(#metal)" stroke="#8f4d1f"/><ellipse rx="27" ry="8" cy="-5" fill="#f8da94" stroke="#fff3b1"/><ellipse rx="21" ry="5" cy="-6" fill="${base}"/></g>
-<g id="horse"><use href="#basePiece"/><path d="M-20-6Q-27-47-7-62L-10-74L2-69L9-78L14-62L32-39L26-29L5-36L19-6Q0-1-20-6Z" fill="url(#ivory)" stroke="#895321" stroke-width="1.7"/><path d="M-16-9Q-17-48-3-61Q-24-45-26-20L-21-24Z" fill="url(#metal)"/><path d="M-4-29L6-36L15-15Z" fill="#b98444"/><circle cx="13" cy="-51" r="2.7" fill="${deep}"/><path d="M18-33L25-46" stroke="#a77632" stroke-width="3"/></g>
-<g id="crown"><use href="#basePiece"/><path d="M-17-8L-27-44L-11-32L0-56L11-32L27-44L17-8Q0-2-17-8Z" fill="url(#metal)" stroke="#fcd37c" stroke-width="2"/><path d="M-17-16H17M-15-12H15" stroke="#926320" stroke-width="2"/><path d="M0-35L5-28L0-21L-5-28Z" fill="${base}"/><g fill="#fff3ab"><circle cy="-56" r="4"/><circle cx="-27" cy="-44" r="3"/><circle cx="27" cy="-44" r="3"/></g></g>
-<g id="pawn"><ellipse cy="1" rx="18" ry="6" fill="#38261666"/><path d="M-16 0V-6Q-5-11-6-23L-10-26L-8-30H8L10-26L6-23Q5-11 16-6V0Q0 5-16 0Z" fill="url(#jade)" stroke="#164934" stroke-width="2"/><circle cy="-39" r="12" fill="url(#jade)" stroke="#164934" stroke-width="2"/><circle cx="-4" cy="-44" r="3" fill="#edffcf"/><path d="M-9-26H9M-15-5H15" stroke="#ffdf77" stroke-width="3"/></g>
-</defs>
-<rect x="-350" y="44" width="1060" height="288" fill="url(#checks)"/>
-<g>
-<circle cx="215" cy="54" r="54" fill="url(#halo)"/><circle cx="215" cy="54" r="17" fill="#fff0b8"/>
-<g transform="translate(79 215) scale(.9)"><ellipse rx="55" ry="16" fill="#0003"/><path d="M-45 3V-40H45V3Z" fill="url(#metal)"/><use href="#spire" transform="translate(-33 0) scale(.78)"/><use href="#spire" transform="translate(33 0) scale(.78)"/><use href="#spire" transform="translate(0 4) scale(1.19)"/><use href="#flag" transform="scale(1.19)"/><path d="M-8 4V-10Q0-25 8-10V4" fill="${deep}"/></g>
-<use href="#horse" transform="translate(291 105) scale(.87)"/>
-<use href="#crown" transform="translate(288 309) scale(.94)"/>
-
-`
-for(let [x,y,z] of [[5,133,.8],[33,103,.45],[349,198,.9],[323,181,.4],[15,245,.7],[48,266,.44],[346,322,.65],[246,320,.38],[39,62,.48],[391,273,1],[-29,307,1]]){
-art+='<g transform="translate('+x+' '+y+') scale('+z+')"><ellipse rx="23" ry="7" fill="#0003"/>'
-art+=[
-'<path d="M0-71L-18-38H-11L-25-9H25L11-38H18Z" fill="#7bbe71"/><path d="M0-71V-9H25L11-38H18Z" fill="#25694f"/>',
-'<path d="M-21 0L-14-42L-4-58L10-57L21 0Z" fill="#dd8852"/><path d="M10-57L21 0H1Z" fill="#9b4324"/>',
-'<path d="M-24-12L-18-38L-5-18L4-70L22-21L10 2Z" fill="#c8faff"/><path d="M4-70L22-21L10 2Z" fill="#6eb3d9"/>',
-'<path d="M0 0V-36" stroke="#42294d" stroke-width="6"/><circle cy="-39" r="26" fill="#ed88b9"/><circle cx="-10" cy="-49" r="16" fill="#ffd5ee"/>',
-'<path d="M0-60L22-29L0-1L-22-29Z" fill="#a29cff"/><path d="M0-60L22-29L0-1Z" fill="#7563d9"/>'
-][k]+'</g>'
-}
-art+='</g>'
-for(let j=0;j<56;j++)art+='<circle cx="'+(j*123%451-40)+'" cy="'+(j*67%346)+'" r="'+(j%3===0?1.7:.9)+'" fill="#fffac1" opacity=".64"/>'
-// Draw the path above all scenery, including where tiles cross a scene boundary.
-const first=scene*tilesPerScene+1
+let index=Math.floor(scene/scenesPerWorld),part=scene%scenesPerWorld,k=index%worlds.length
+let [base,light,deep]=worldColors[k],title=worlds[k][0],first=scene*tilesPerScene+1
 function point(i){
 let [x,y]=pathPoint(first-1+i)
 return [x,y+288*scene]
 }
-const coords=Array.from({length:tilesPerScene},(_,i)=>point(i))
-art+='</svg><svg class="mapTrail" viewBox="0 44 360 288" aria-hidden="true">'
-coords.forEach(([x,y],i)=>{
-if(scene===total-1&&i===tilesPerScene-1)return
+let svg='<svg viewBox="0 0 360 288" aria-hidden="true"'
+let art=svg+'>'+landmark(k,scene)+'</svg>'+svg+' class="mapTrail">'
+let tiles='',buttons=''
+for(let i=0;i<tilesPerScene;i++){
+let level=first+i,done=level<pStats.level,active=level===pStats.level
+let [x,y]=point(i)
+if(scene!==total-1||i!==tilesPerScene-1){
 let [prev]=point(i-1),[next,ny]=point(i+1),[after]=point(i+2)
-let d=`M${x} ${y} C${x+(next-prev)/6} ${y-16} ${next-(after-x)/6} ${ny+16} ${next} ${ny}`
-art+=`<path d="${d}" fill="none" stroke="#271809" opacity=".24" stroke-width="10"/><path d="${d}" fill="none" stroke="${first+i<pStats.level?'#c2f896':'#ffe2a0'}" stroke-width="4" stroke-dasharray="1 9" stroke-linecap="round"/>`
-})
-art+='</svg><svg class="levelTiles" viewBox="0 44 360 288" aria-hidden="true">'
-let buttons=''
-coords.forEach(([x,y],i)=>{
-let level=first+i,done=level<pStats.level,active=level===pStats.level,play=active&&by('puzzlePanel').hidden
-let tile='M-36-4L-5-27Q0-30 5-27L36-4Q41 0 36 4L5 27Q0 30-5 27L-36 4Q-41 0-36-4Z'
-art+=`<g transform="translate(${x} ${y})">
-${active?'<circle r="67" fill="url(#halo)"/>':''}
-<g transform="scale(.88)">
-<path d="${tile}" transform="translate(0 11)" fill="#0005"/>
-<path d="${tile}" transform="translate(0 6)" fill="${done?'#1c6542':'#935619'}" stroke="#663918" stroke-width="3"/>
-<path d="${tile}" fill="${done?'url(#jade)':active?'url(#metal)':deep}" stroke="${done?'#d2ffa2':'#ffdb83'}" stroke-width="2.6"/>
-<path d="${tile}" transform="scale(.83)" fill="none" stroke="#ffe39b" opacity=".55"/>
-</g>
-${done?'<path d="M-11-1L-3 7L12-8" fill="none" stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>':active?'<g class="mapPawn"><use href="#pawn" y="-5"/></g>':''}
-${done?'':'<text text-anchor="middle" y="'+(active?16:7)+'" fill="'+(active?'#542e14':'#ffe4a2')+'" font-family="system-ui" font-size="'+(active?15:20)+'" font-weight="800">'+level+'</text>'}
-</g>`
-if(play)buttons+='<button class="mapHit" aria-label="Play level '+level+'" style="left:'+x/3.6+'%;top:'+(y-44)/2.88+'%"></button>'
-})
-// Each inline SVG needs its own paint and piece IDs.
-art=art.replaceAll('id="','id="w'+scene+'-').replaceAll('href="#','href="#w'+scene+'-').replaceAll('url(#','url(#w'+scene+'-')
-return `<div class="worldScene" style="--base:${base};--north-edge:${part===scenesPerWorld-1?worldEdge(index+1):light};--south-edge:${part?light:worldEdge(index)}" aria-label="World ${index+1} · ${title} · Levels ${first}–${first+tilesPerScene-1}"><div class="worldArt">${art}</svg>${buttons}</div></div>`
+let d=`M${x} ${y} C${x+(next-prev)/6} ${y-34} ${next-(after-x)/6} ${ny+34} ${next} ${ny}`
+art+=`<path d="${d}" fill="none" stroke="#faf5de" opacity="${done?1:.68}" stroke-width="3" stroke-dasharray="${done?'none':'2 8'}" stroke-linecap="round"/>`
+}
+let tile='M-31 -6L-7 -24Q0 -29 7 -24L31 -6Q39 0 31 6L7 24Q0 29 -7 24L-31 6Q-39 0 -31 -6Z'
+let mark=active?'<g transform="translate(-16 -17) scale(.67)" fill="#21493e" stroke="#21493e" stroke-width="2"><path d="'+figures.p+'"/><path d="M11 35H37L41 42H7Z"/></g>':done?'<path d="M-10 0l7 7 14-15" stroke="'+deep+'" fill="none" stroke-linecap="round" stroke-width="3.5"/>':'<text text-anchor="middle" y="6" font-family="system-ui" font-size="17" font-weight="600" fill="#fff9e7">'+level+'</text>'
+tiles+=`<g transform="translate(${x} ${y})">
+${active?'<path d="'+tile+'" transform="scale(1.19)" fill="'+base+'" stroke="#f7dea0" stroke-width="1.4"/>':''}
+<path d="${tile}" fill="${active?'#f7dea0':done?'#b7debf':deep}" stroke="${active?'#f7dea0':done?'#b7debf':'#e7debc'}" stroke-width="1.6"/>${mark}</g>`
+if(active&&by('puzzlePanel').hidden)buttons+='<button class="mapHit" aria-label="Play level '+level+'" style="left:'+x/3.6+'%;top:'+y/2.88+'%"></button>'
+}
+return `<div class="worldScene" style="--base:${base};--north-edge:${part===scenesPerWorld-1?worldEdge(index+1):base};--south-edge:${part?base:worldEdge(index)}" aria-label="World ${index+1} · ${title} · Levels ${first}–${first+tilesPerScene-1}"><div class="worldArt">${art}</svg>${svg} class="levelTiles">${tiles}</svg>${buttons}</div></div>`
 }
 function showWorld(index){
 let [base,light,deep]=worldColors[index%worlds.length],card=by('worldCard'),title=worlds[index%worlds.length][0]
@@ -2706,7 +2729,7 @@ by('levelTitle').textContent=locked?'Locked':'Complete'
 by('mapProgress').textContent=locked?'After level '+mapIndex*perWorld:perWorld+' / '+perWorld+' levels'
 by('levelBars').replaceChildren()
 }
-by('levelHelp').textContent=here?'Scroll up to explore. A streak of 3 earns double points.':'Your current level is in '+worlds[region(l)%worlds.length][0]+'.'
+by('levelHelp').textContent=here?'Scroll up to explore. Three in a row earns double points.':'Your current level is in '+worlds[region(l)%worlds.length][0]+'.'
 by('startPuzzles').textContent=here?'Solve puzzles':'Return to level '+l+''
 }
 function configurePuzzles(){
