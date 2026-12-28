@@ -555,6 +555,50 @@ header{gap:14px;padding-inline:2.5vw}
 #homePanel #suggest{margin-bottom:12px}
 #board .sq.pHint{background:#8ccaff;box-shadow:inset 0 0 0 3px #378cdb;color:#153c6b}
 #board .sq.odd.pHint{background:#579de2;color:#fff}
+#searchInfo{font:500 .79rem system-ui;color:var(--muted);font-variant-numeric:tabular-nums;margin:8px 0}
+#choices{display:grid;gap:4px;margin:10px 0}
+#choices button{display:grid;grid-template-columns:56px 65px minmax(0,1fr);align-items:center;gap:6px;min-height:38px;padding:4px;text-align:left;font:500 .93rem system-ui;border-radius:6px}
+#choices button:first-child,#choices button:hover{background:color-mix(in srgb,#5da6ec 13%,transparent)}
+#choices b{font-size:.83rem;border-radius:4px;padding:4px;text-align:center;background:color-mix(in srgb,var(--ink) 9%,transparent)}
+#choices button:first-child b{background:#235779;color:#fff}
+#choices span{color:var(--muted);font-size:.85rem;overflow:hidden;text-overflow:ellipsis;white-space:pre}
+#choices strong{font-weight:650}
+#livePosition #playedLine{max-height:94px}
+#board .sq.rewarded{background:#8cd8c7}
+#board:has(.brilliantSquare)>b,#board:has(.rewarded)>b,.rewarded .miniAward{visibility:hidden}
+#board .miniAward{position:absolute;right:0;top:0;width:36%;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;color:white;background:#159f93;font:900 2.1cqw system-ui;z-index:2}
+#board.inMotion .miniAward{visibility:hidden}
+#board .wow strong{inset:0}
+#board .wow{position:absolute;inset:0;z-index:5;color:white;pointer-events:none;background:#34b7aad9;animation:sea .95s both}
+.wow strong,.wow em{position:absolute;display:grid;place-items:center;font:900 5.8cqw/1 system-ui;letter-spacing:-.05em;text-shadow:0 1px 3px #07585266}
+.wow strong{width:100%;height:100%;border-radius:50%;animation:shrinkAward 1s cubic-bezier(.35,.01,.24,1) both}
+.wow em{left:50%;top:var(--labelY);transform:translateX(var(--shift));font:800 2.2cqw system-ui;letter-spacing:0;color:#148c82;background:white;text-shadow:none;box-shadow:0 2px 9px #15383625;padding:.4cqw 1.6cqw;border-radius:99px;animation:awardLabel 1s both}
+@keyframes sea{0%,70%{background:#34b7aad9}100%{background:transparent}}
+@keyframes awardLabel{0%{opacity:0;scale:.6}18%,66%{opacity:1;scale:1}95%,100%{opacity:0;scale:.85}}
+@keyframes shrinkAward{0%{scale:.5}18%{scale:1.13}36%,66%{transform:translate(0,0) scale(1)}100%{transform:translate(33%,-33%) scale(.36);background:#159f93;box-shadow:0 3px 7px #194f482b}}
+@media(prefers-reduced-motion:reduce){#board .wow,.wow strong,.wow em{animation-duration:.01s}}
+#terrain .curio{cursor:pointer;outline:none}
+#terrain .trinket,#terrain .toy,#terrain .flipToy,#terrain .ripples{transform-box:fill-box;transform-origin:center}
+#terrain .hands{transform-origin:0 0}
+#terrain .curio:is(:focus-visible,:hover) .trinket{filter:drop-shadow(0 0 4px #ffedb4)}
+#terrain .curio .trinket{transition:scale .2s}
+#terrain .curio:hover .trinket{scale:1.05}
+#terrain .pawnObject{pointer-events:none}
+#terrain .mapHit{height:19%;width:20%}
+#journey.campaign #terrain .worldArt>svg:first-child{overflow:hidden}
+#terrain .arrival{animation:none}
+#terrain .curio.playing .trinket{filter:drop-shadow(0 0 6px #ffe793)}
+@media(prefers-reduced-motion:no-preference){
+#terrain .curio.playing .toy{animation:toyHop .8s ease-in-out}
+#terrain .playing .hands{animation:spinHands 1.12s ease-in-out}
+#terrain .playing .ripples{animation:waves .55s ease-out 2}
+#terrain .playing .flipToy{animation:flipToy .9s ease-in-out}
+#terrain .curio:not(.playing) .ripples{animation:waves 3.4s ease-out infinite}
+@keyframes waves{from{scale:.6;opacity:1}to{scale:1.5;opacity:0}}
+@keyframes spinHands{to{transform:rotate(1080deg)}}
+@keyframes toyHop{25%{transform:translateY(-14px) rotate(-18deg)}60%{transform:translateY(-8px) rotate(15deg)}}
+@keyframes flipToy{50%{transform:translateY(-12px) scale(1,-1)}}
+}
 </style>
 <header><a class="brand" href="./" title="Reset to the starting position"><svg viewBox="0 0 36 40" aria-hidden="true"><path d="M2 35h32v4H2zM4 33v-5l10-9-6 3-6-4L13 5V0l7 4C30 6 34 16 32 33H20c3-12 2-17-1-20 1 8-1 14-6 20z"/><circle cx="13" cy="11" r="1.8" fill="#f7f5ed"/></svg><span>chess analysis<span class="period">.</span></span></a><div class="grow"></div>
 <nav class="sections" aria-label="Sections"><a href="./" id="analysisLink">Analysis</a><a id="puzzleLink" href="?puzzles"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h6a3 3 0 1 1 6 0h5v6a3 3 0 1 1 0 6v4h-6a3 3 0 1 0-6 0H3v-6a3 3 0 1 0 0-6Z"/></svg>Puzzles</a></nav>
@@ -623,6 +667,7 @@ First attempts guide your difficulty. You’ll revisit familiar tactics at diffe
 <button id="positionHome">‹ Back to start</button>
 <small id="turnLabel"></small>
 <h2>Live analysis</h2>
+<div id="searchInfo"></div><div id="choices" aria-label="Engine candidates"></div>
 <button id="suggest" class="go" disabled>Thinking…</button>
 <p id="pvLine"></p>
 <div id="playedLine"></div>
@@ -754,19 +799,46 @@ src.buffer=contact(kind)
 src.playbackRate.value=Math.max(.76,Math.min(1.26,f/530))
 gain.gain.value=.8*v;src.connect(gain);gain.connect(out);src.start(t)
 }
+function offeredPiece(m,reply){
+ if(!m||!'nbrq'.includes(m.piece)||value[m.piece]<=(value[m.captured]||0))return false
+ if(reply?.captured&&reply.to===m.to){
+  let recapture=new Chess(reply.after).moves({verbose:true}).some(r=>r.to===m.to&&r.captured)
+  if(!recapture||value[reply.piece]<value[m.piece]-(value[m.captured]||0))return true
+ }
+ return new Chess(m.after).moves({verbose:true}).some(r=>r.captured&&r.to===m.to&&(r.piece==='k'||value[r.piece]<value[m.piece]-(value[m.captured]||0)))
+}
+function flashAward(m){
+ if(!m||m.after!==currentFen())return
+ let square=by('board').querySelector('[data-square="'+m.to+'"]')
+ if(!square||square.querySelector('.wow'))return
+ let [x,y]=squareXY(m.to,flip)
+ let el=document.createElement('span')
+ el.className='wow';el.setAttribute('role','status')
+ el.innerHTML='<strong>!!</strong><em>Brilliant!</em>'
+ el.style.setProperty('--shift',x===7?'-72%':x===0?'0%':'-22%')
+ el.style.setProperty('--labelY',y===0?'88%':'-20%')
+ square.classList.remove('pRight')
+ square.classList.add('rewarded')
+ square.append(el)
+}
 function brilliance(delay=0){
+let m=puzzleMode?puzzleMove():pathMoves().at(-1)
+if(m)setTimeout(()=>flashAward(m),delay*1000)
+
 if(!audioReady())return
 let t=ctx.currentTime+delay+.025
 // A glassy transient blooms into a softer, airy pair of resonances.
 for(let [dt,start,end,life,level] of [
-[0,475,660,.145,.084],[.014,960,1000,.34,.059],
+[0,1314,1318,.74,.113],[.002,2630,2636,.24,.033],[0,475,660,.145,.054],[.014,960,1000,.34,.059],
 [.06,1342,1352,.60,.059],[.071,2689,2700,.33,.018],
 [.122,1986,1990,.53,.034],[.173,3020,3014,.42,.012],
 [.085,674,673,.68,.056]
 ])ring(t+dt,start,end,life,level)
 }
 function moveSound(m,rank,reverse=false,land=true){
-if(!m||!audioReady())return
+if(!m)return
+if(rank===0&&!reverse)brilliance(land?SLIDE_MS/1000:0)
+if(!audioReady())return
 let t=ctx.currentTime+(land&&motion() ? (SLIDE_MS-10)/1000:.004),f=({p:559,n:507,b:517,r:483,q:467,k:456}[m.piece]||510)*(.985+Math.random()*.03)
 if(reverse){knock(t,f*.85,.53);return}
 if(m.captured){let first=Math.max(ctx.currentTime+.004,t-.082);knock(first,593,.82,'strike');t=first+.088}
@@ -780,7 +852,7 @@ ring(t+.067,1547,1531,.115,.014)
 ring(t+.103,987,980,.185,.028)
 }
 else if(m.promotion)ring(t+.062,710,1350,.32,.11)
-if(rank===0)brilliance(Math.max(0,t-ctx.currentTime))
+
 }
 const crown='<svg viewBox="0 0 28 24" aria-hidden="true"><path fill="currentColor" d="m2 5 7 6 5-10 5 10 7-6-3 13H5zm3 15h18v3H5z"/></svg>'
 let lastBoard=''
@@ -826,7 +898,7 @@ if(m?.to===s)pos=j
 let royal=ended&&cells[i].toLowerCase()==='k',won=royal&&cells[i]===(win?'k':'K')
 html+='<div data-square="'+s+'" class="sq '+(royal?(drawn?'drawn ':won?'victor ':'defeated '):'')+(selected===s?'pick ':'')+(targets.includes(s)?'target ':'')+((x+y)%2?'odd ':'')+([m?.from,m?.to].includes(s)?'last':'')+'">'+(j%8?'':'<i>'+s[1]+'</i>')+(j<56?'':'<u>'+s[0]+'</u>')+(cells[i]==='.'?'':piece(cells[i]))+(royal?'<span class="seal" aria-label="'+(drawn?'Draw · '+drawn:won?'Winner':flag?'Out of time':'Checkmate')+'">'+(drawn?'½':won?crown:flag?flagClock:'#')+'</span>':'')+'</div>'}
 let g=puzzleMode?null:preview?(preview.index===1?2:null):branch?response?.rating.rank:grades[at-1]?.rank
-let brilliant=!!(g===0&&m&&pos!=null)
+let brilliant=!!(m&&(g===0||puzzleMode&&puzzle?.awards?.includes(m.after)||home&&!puzzleMode&&liveAward===m.after))
 let badgeHTML=g!=null&&!ended?'<b style="left:'+Math.min(94.7,pos%8*12.5+9)+'%;top:'+Math.max(.3,(pos>>3)*12.5-1)+'%;color:#151515;background:'+colors[g]+'">'+symbols[g]+'</b>':''
 let grid=by('board')
 if(force||html!==lastBoard){endFlight();grid.innerHTML=html+badgeHTML;lastBoard=html;if(marks.size||drawing)paintSquares()}
@@ -834,11 +906,20 @@ else if(grid._badge!==badgeHTML){grid.querySelector(':scope > b')?.remove();if(b
 grid._badge=badgeHTML
 paintArrows()
 if(puzzleMode&&puzzle&&puzzle.cursor==null){
- if(puzzle.done&&!puzzle.revealing&&at)markAnswer(moves[at-1],true)
+ if(puzzle.done&&!puzzle.revealing&&at&&!brilliant)markAnswer(moves[at-1],true)
  if(puzzle.wrong)markAnswer(puzzle.wrong,false)
  if(!pBusy&&!puzzle.done&&puzzle.hint)paintHint()
 }
-if(m)grid.querySelector('[data-square="'+m.to+'"]')?.classList.toggle('brilliantSquare',!!brilliant)
+if(brilliant&&!summary){
+ let cell=grid.querySelector('[data-square="'+m.to+'"]')
+ if(cell&&!cell.classList.contains('rewarded')){
+  cell.classList.add('brilliantSquare')
+  if(!cell.querySelector('.miniAward')){
+   let dot=document.createElement('span')
+   dot.className='miniAward';dot.textContent='!!';cell.append(dot)
+  }
+ }
+}
 ;['bottomP','topP'].forEach((id,j)=>{let i=j^flip;by(id).className='player '+(i?'dark':'');let markup=(home?'':portrait(i))+'<span class="grow name">'+profileLink(source,users[i],names[i])+'</span>'+(drawn?'<small class="verdict split">½ '+(j?'Draw':drawn)+'</small>':win!==-1?(i===win?'<small class="verdict">'+crown+'Winner</small>':'<small class="verdict defeat">'+(flag?'Out of time':mate?'Checkmate':'Lost')+'</small>'):j?'':'<small>'+esc(result)+'</small>')+clockHTML(i);if(by(id)._player!==markup){by(id).innerHTML=markup;by(id)._player=markup}})
 }
 function format(s){return s?.mate===0?'Mate':!s?'':s.mate!=null?'M'+(s.cp<0?'−':'')+Math.abs(s.mate):(s.cp>0?'+':'')+(s.cp/100).toFixed(2)}
@@ -1492,6 +1573,11 @@ e.preventDefault()
 if(!e.repeat)jump(e.key==='ArrowUp'?moves.length:0)
 return
 }
+if(e.key==='ArrowRight'&&home&&exploring){
+ e.preventDefault()
+ if(!e.repeat){if(positionMove)playCandidate();else if(by('suggest').textContent==='Thinking…')queuedBest=true}
+ return
+}
 if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}
 }
 const reviewWorkers=new Set()
@@ -1589,20 +1675,22 @@ let expected=cp=>expectedPoints(cp,ratings[i%2])
 let a=evals[i],b=evals[i+1],m=seq[i],sign=i%2?-1:1,best=m.lan===a.best,p=expected(sign*a.cp),q=expected(sign*b.cp),loss=best?0:Math.max(0,p-q),c=new Chess(m.before),line=[],val={p:1,n:3,b:3,r:5,q:9,k:0}
 let forced=c.moves().length===1
 for(let u of a.pv.slice(0,5)){try{line.push(c.move(u).san)}catch{break}}
-let sacrifice=val[m.piece]>=3&&val[m.piece]>(val[m.captured]||0)&&new Chess(m.after).moves({verbose:true}).some(t=>t.to===m.to&&val[t.piece]<val[m.piece])
+let sacrifice=offeredPiece(m)
 let known=i<14&&book.some(t=>(t+' ').startsWith(seq.slice(0,i+1).map(v=>v.san).join(' ')+' '))
 let rank=forced?6:known&&loss<.05?5:best&&sacrifice&&q>.52?0:best&&a.alt!=null&&p-expected(sign*a.alt)>.13&&p>.4?1:best?2:(a.mate!=null&&sign*a.cp>0&&b.mate==null&&q<.9||p>.8&&q<.57&&q>.36)?9:loss>=.2?10:loss>=.1?8:loss>=.05?7:loss>=.02?4:loss===0?2:3
 return {rank,index:i,best,cpLoss:a.mate!=null||b.mate!=null?null:best?0:Math.max(0,sign*(a.cp-b.cp)),line:line.join(' ')||a.best,weight:forced?0:rank===5 ? .4 :Math.max(.25,4*p*(1-p),loss),acc:100*Math.exp(-4.5*loss)}
 }
-function ask(w,commands,end,sign=1,update){
+function ask(w,commands,end,sign=1,update,stream){
 return new Promise((resolve,reject)=>{
 let timer=setTimeout(()=>reject(Error('Engine timed out')),60000),lines={}
 w.onerror=()=>{clearTimeout(timer);reject(Error('Worker unavailable'))}
 w.onmessage=e=>{for(let msg of String(e.data).split('\n')){
 let z=msg.match(/score (cp|mate) (-?\d+)/),pv=msg.split(' pv ')[1]
-if(z&&pv){let v=+z[2],mate=z[1]==='mate'?v:null;lines[msg.match(/multipv (\d+)/)?.[1]||1]={cp:sign*(mate==null?v:Math.sign(v)*(10000-Math.abs(v))),mate,pv:pv.trim().split(/ +/)}
+if(z&&pv){let v=+z[2],mate=z[1]==='mate'?v:null;let slot=Number(msg.match(/multipv (\d+)/)?.[1]||1)
+lines[slot]={depth:+(msg.match(/depth (\d+)/)?.[1]||0),nodes:+(msg.match(/nodes (\d+)/)?.[1]||0),cp:sign*(mate==null?v:Math.sign(v)*(10000-Math.abs(v))),mate,pv:pv.trim().split(/ +/)}
+if(stream&&lines[1]&&!/bound /.test(msg))stream(Object.values(lines))
 if(update&&(!msg.includes('multipv ')||/multipv 1\b/.test(msg)))update(lines[1])}
-if(msg.startsWith(end)){clearTimeout(timer);resolve({...lines[1],alt:lines[2]?.cp,best:msg.split(' ')[1]})}
+if(msg.startsWith(end)){clearTimeout(timer);resolve({...lines[1],...(stream?{choices:Object.values(lines)}:{}),alt:lines[2]?.cp,best:msg.split(' ')[1]})}
 }}
 commands.forEach(cmd=>w.postMessage(cmd))
 })}
@@ -2140,10 +2228,14 @@ return}
 let m=c.move({from:selected,to:s,promotion})
 if(puzzleMode)return puzzleAttempt(m,dropped)
 if(home){
+let best=candidates[0]
+let earned=best?.move.lan===m.lan&&best.depth>=6&&best.cp*(m.color==='w'?1:-1)>0&&offeredPiece(m)
+liveAward=earned?m.after:''
 exploring=true
 if(m.lan!==moves[at]?.lan){moves.splice(at,Infinity,m);positions.splice(at+1,Infinity,c.fen())}
 jump(at+1,!dropped)
 if(dropped)moveSound(m,null,false,false)
+if(earned)brilliance(dropped?0:SLIDE_MS/1000)
 return
 }
 follow=summary=false;liveScore=null
@@ -2187,7 +2279,7 @@ function paintArrows(){
  if(puzzleMode){
   if(puzzle?.wrong&&puzzle.cursor==null)hint=puzzle.replyArrow
  }else if(home){
-  if(exploring&&positionMove?.before===currentFen())hint=positionMove
+  if(exploring&&positionMove?.before===currentFen())hint=(typeof candidates!=='undefined'&&candidates[candidateHover]?.move)||positionMove
  }else if(!summary){
   let best=preview?preview.line[preview.index]:branch?response?.after?.best:scores[at]?.best
   if(typeof best==='string'&&/^[a-h][1-8][a-h][1-8]/.test(best))hint={from:best.slice(0,2),to:best.slice(2,4)}
@@ -2392,7 +2484,58 @@ let active=list.querySelector('.on')
 if(active)list.scrollTop=active.offsetTop-list.clientHeight/2
 if(!custom)opening()
 }
+let candidates=[],candidateHover=-1,liveAward='',queuedBest=false
+function playCandidate(i=0){
+ let m=candidates[i]?.move
+ if(!m||!home||!exploring||puzzleMode||drag||drawing||m.before!==currentFen())return
+ selectSquare(m.from);playSquare(m.to,m.promotion)
+}
+function updateCandidates(fen,lines,final){
+ if(currentFen()!==fen||!lines.length)return
+ let ranked=[]
+ for(let row of lines){
+  if(!row?.pv?.length)continue
+  let prior=candidates.find(item=>item.move.before===fen&&item.pv===row.pv)
+  if(prior){if(!ranked.some(r=>r.move.lan===prior.move.lan))ranked.push(prior);continue}
+  let c=new Chess(fen),line=[]
+  for(let code of row.pv.slice(0,4)){try{line.push(c.move(code))}catch{break}}
+  if(line.length&&!ranked.some(r=>r.move.lan===line[0].lan))ranked.push({...row,move:line[0],line})
+ }
+ if(!ranked.length)return
+ candidates=ranked
+ let top=ranked[0]
+ positionMove=top.move
+ meter(top)
+ by('suggest').textContent='Play best move →'
+ by('suggest').setAttribute('aria-label','Play best move, '+positionMove.san)
+ by('suggest').disabled=false
+ by('searchInfo').textContent=(final?'Analyzed':'Searching')+' · Depth '+(top.depth||'–')+(top.nodes?' · '+Intl.NumberFormat('en',{notation:'compact',maximumFractionDigits:1}).format(top.nodes)+' nodes':'')
+ let box=by('choices')
+ for(let i=0;i<3;i++){
+  let row=ranked[i],btn=box.children[i]
+  btn.hidden=!row
+  if(!row)continue
+  btn.children[0].textContent=format(row)
+  btn.children[1].textContent=row.move.san
+  btn.children[2].textContent=row.line.slice(1).map(m=>m.san).join('  ')
+  btn.title='Play '+row.move.san
+ }
+ paintArrows()
+ if(queuedBest&&(final||top.depth>=5)){queuedBest=false;playCandidate()}
+}
+for(let i=0;i<3;i++){
+ let btn=document.createElement('button')
+ btn.hidden=true;btn.innerHTML='<b></b><strong></strong><span></span>'
+ btn.onclick=()=>playCandidate(i)
+ btn.onmouseenter=btn.onfocus=()=>{candidateHover=i;paintArrows()}
+ btn.onmouseleave=btn.onblur=()=>{candidateHover=-1;paintArrows()}
+ by('choices').append(btn)
+}
 function stopPosition(){
+candidates=[];candidateHover=-1;queuedBest=false
+for(let b of by('choices').children)b.hidden=true
+by('searchInfo').textContent=''
+
 clearTimeout(positionTimer);positionJob++;positionMove=null
 trialId++;trialWorker?.terminate();trialWorker=null
 }
@@ -2400,6 +2543,7 @@ function positionAnalysis(){
 stopPosition()
 exploring=true
 let job=positionJob,fen=currentFen(),c=new Chess(fen),d=by('depth').value
+by('searchInfo').textContent='Looking for moves…'
 let key=f=>f.split(' ').slice(0,4).join(' ')
 drawReason=drawLabel(c,'','',null)||(positions.slice(0,at+1).filter(f=>key(f)===key(fen)).length>=3?'Repetition':'')
 by('suggest').disabled=true
@@ -2408,7 +2552,7 @@ by('suggest').textContent='Thinking…'
 by('pvLine').textContent=''
 render()
 if(c.isCheckmate()||drawReason){
-by('suggest').textContent=drawReason||'Checkmate'
+by('searchInfo').textContent='';by('suggest').textContent=drawReason||'Checkmate'
 by('turnLabel').textContent=drawReason?'Draw':'Checkmate'
 meter(drawReason?{cp:0}:{cp:c.turn()==='w'?-10000:10000,mate:0})
 return
@@ -2420,17 +2564,21 @@ let cached=idleEngine;idleEngine=null
 let engine=cached||await startEngine(),w=engine.w
 if(job!==positionJob){w.terminate();return}
 trialWorker=w;by('engine').textContent=engine.name
-let value=await evaluate(w,pathMoves(),d,s=>{if(job===positionJob)meter(s)})
+let seq=pathMoves(),root='position fen '+positions[0]+(seq.length?' moves '+seq.map(m=>m.lan).join(' '):'')
+let result=await ask(w,['setoption name MultiPV value 3',root,'go depth '+(+d+6)+' movetime 12000'],'bestmove',c.turn()==='b'?-1:1,null,rows=>{
+ if(job===positionJob)updateCandidates(fen,rows,false)
+})
 if(job!==positionJob)return
-meter(value)
+w.postMessage('setoption name MultiPV value 2')
+let rows=result.choices||[]
+if(!rows.length)throw Error()
+if(result.best&&result.best!==rows[0].pv[0]){
+ let match=rows.find(r=>r.pv[0]===result.best)
+ rows=[match||{...rows[0],pv:[result.best]},...rows.filter(r=>r!==match)].slice(0,3)
+}
 if(!idleEngine){idleEngine=engine;trialWorker=null}
-positionMove=c.move(value.best||value.pv[0])
-by('suggest').textContent='Play best move →'
-by('suggest').setAttribute('aria-label','Play best move, '+positionMove.san)
-paintArrows()
-by('suggest').disabled=false
-
-}catch{if(job===positionJob){by('suggest').textContent='Retry analysis';by('suggest').disabled=false;by('pvLine').textContent='Stockfish could not evaluate this position.'}}
+updateCandidates(fen,rows,true)
+}catch{if(job===positionJob){by('searchInfo').textContent='';if(positionMove)return;by('suggest').textContent='Retry analysis';by('suggest').disabled=false;by('pvLine').textContent='Stockfish could not evaluate this position.'}}
 finally{if(job===positionJob){trialWorker?.terminate();trialWorker=null}}
 },160)
 }
@@ -2454,8 +2602,7 @@ by('fen').onkeydown=e=>{if(e.key==='Enter')by('loadFen').click()}
 by('playedLine').onclick=e=>{if(e.target.dataset.ply)jump(+e.target.dataset.ply)}
 by('suggest').onclick=()=>{
 if(!positionMove)return positionAnalysis()
-let m=positionMove
-selectSquare(m.from);playSquare(m.to,m.promotion)
+playCandidate()
 }
 // Lichess public puzzles. The export includes the opponent's setup move.
 let puzzleMode=new URLSearchParams(location.search).has('puzzles')
@@ -2839,14 +2986,18 @@ function puzzleAttempt(m,dropped){
   if(puzzle.errors>=3)pTimer=setTimeout(showAnswer,5200)
   return
  }
- puzzlePly(m,dropped);markAnswer(m,true)
+ let special=m.lan===expected.lan&&offeredPiece(m,puzzle.line[at+1])
+ if(special)(puzzle.awards??=[]).push(m.after)
+ puzzlePly(m,dropped)
+ if(special)brilliance(dropped?0:SLIDE_MS/1000)
+ else markAnswer(m,true)
  if(at===puzzle.line.length||m.san.endsWith('#'))return finishPuzzle()
  feedback('Correct!','','ok');puzzleButtons()
  pTimer=setTimeout(()=>{
   puzzlePly(puzzle.line[at])
   puzzle.step=at;saveAttempt()
   pTimer=setTimeout(readyToSolve,SLIDE_MS+20)
- },850)
+ },special?1670:850)
 }
 by('pRetry').onclick=()=>{
  if(!puzzle?.wrong||puzzle.errors>=3)return
@@ -2896,7 +3047,7 @@ const worlds=[
 ['Orchid Isles','#f0abe1','#ffe2b7','#c790c9','#986eb2','#efa9c9','#bc699d','#c55193','#58346a'],
 ['Moonlit Peaks','#202653','#a488cd','#7469ad','#554e97','#626bb0','#414b8f','#2b416a','#192955']
 ]
-const tilesPerScene=3,scenesPerWorld=6,perWorld=tilesPerScene*scenesPerWorld
+const tilesPerScene=6,scenesPerWorld=3,perWorld=tilesPerScene*scenesPerWorld
 const sceneFor=l=>Math.floor((l-1)/tilesPerScene)
 const goal=l=>320+Math.round(390*(1-Math.exp(-(l-1)/18)))+((l-1)%6)*21
 if(!pStats.trailVersion){
@@ -2916,25 +3067,68 @@ return 'color-mix(in srgb, '+base(n)+' 50%, '+base(n+worlds.length-1)+')'
 }
 // Each bend spans three moves. Keep the same route after a reload.
 function pathPoint(n){
-let bend=Math.floor(n/3),step=n%3,side=bend%2?1:-1
-let wave=b=>Math.round(88+8*Math.sin(2.37*b+.6)+4*Math.cos(1.42*b))
-let inset=b=>54+Math.round(5*Math.sin(b*3.81+1.2))
-let x=step===2?180-side*(wave(bend+1)-inset(bend+1)):180+side*(wave(bend)-(step?inset(bend):0))
-return [x,240-288*bend-[0,102,186][step]]
+ const row=((n%6)+6)%6,cycle=Math.floor(n/6)
+ let x=[152,97,149,208,264,211][row]+Math.round(6*Math.sin(cycle*3+row*.6))
+ return [x,264-48*n]
 }
-// Matte, two-ink landmarks sit on the outside of each bend.
+// Lathe a turned pawn around its vertical axis, then project and shade its faces.
+let pawnMesh=''
+function turnedPawn(){
+ if(pawnMesh)return pawnMesh
+ let profile=[[1,0],[15,0],[17,2],[17,5],[15,7],[14,8],[14,10],[11,12],[8,16],[6,22],[6,26],[10,27],[11,29],[10,31],[6,32]]
+ for(let i=-5;i<=8;i++){
+  let a=i*Math.PI/16
+  profile.push([10.8*Math.cos(a),41+10.8*Math.sin(a)])
+ }
+ let faces=[],segments=36
+ function vertex([r,h],i){
+  let a=i*2*Math.PI/segments,z=r*Math.cos(a)
+  return [r*Math.sin(a),z*.38-h*.925,z*.925+h*.38]
+ }
+ for(let j=1;j<profile.length;j++){
+  let [r,h]=profile[j-1],[R,H]=profile[j],s=Math.hypot(R-r,H-h)
+  for(let i=0;i<segments;i++){
+   let a=(i+.5)*2*Math.PI/segments,nx=(H-h)*Math.sin(a)/s,ny=(r-R)/s,nz=(H-h)*Math.cos(a)/s
+   if(nz*.925+ny*.38<0)continue
+   let light=Math.max(0,-.55*nx+.73*ny+.4*nz),shine=Math.pow(Math.max(0,-.36*nx+.58*ny+.73*nz),18)
+   let color=[47,117,82].map((v,k)=>Math.min(255,Math.round(v+[112,99,58][k]*light+shine*78+(j<4?9:0))))
+   let points=[vertex(profile[j-1],i),vertex(profile[j-1],i+1),vertex(profile[j],i+1),vertex(profile[j],i)]
+   let d=points.map(p=>p[0].toFixed(2)+','+p[1].toFixed(2)).join(' ')
+   faces.push([points.reduce((sum,p)=>sum+p[2],0),'<polygon points="'+d+'" fill="rgb('+color+')" stroke="rgb('+color+')" stroke-width=".55" stroke-linejoin="round"/>'])
+  }
+ }
+ pawnMesh=faces.sort((a,b)=>a[0]-b[0]).map(f=>f[1]).join('')
+ return pawnMesh
+}
 function landmark(k,scene){
-const marks=[
-'<path d="M-54 26L-33-20L-11 26M-23 26L5-41L34 26M23 26L40-8L56 26Z"/><path d="M-33 17v18M5 12v23M40 19v16" stroke="currentColor" stroke-width="3"/>',
-'<path d="M-60 30L-39 8L-33-18L-8-18L-2 9L8 7L14-36L32-36L44 10L60 30ZM-53 34H54V37H-53Z"/>',
-'<path d="M-67 30L-28-26L-9 1L13-44L64 30Z"/><path d="M-41-7L-28-26L-15-7L-26-12L-32-6ZM-3-12L13-44L34-13L15-22L10-14L6-19Z" fill="#fff" opacity=".75"/>',
-'<path d="M-52 17Q-28-3 0 13T54 14V24H-52Z"/><path d="M-50 31H-4M7 31H44M-29 39H28" fill="none" stroke="currentColor" stroke-width="3"/><path d="M-6 8V-42L26-2H-2V8ZM-11-29L-34-2H-11Z"/>',
-'<path d="M-60 31L-31-9L-14 6L13-27L55 31Z"/><path d="M-21-47A19 19 0 1 0-6-21A20 20 0 0 1-21-47ZM36-44l2 7 7 2-7 2-2 7-2-7-7-2 7-2Z"/>'
-]
-let x=scene%2?290:70
-let icon=scene%3===1?'<g transform="translate(-26 -30) scale(1.1)" stroke="currentColor" stroke-width="2"><path d="'+figures[['r','n','b','q','r'][k]]+'"/><path d="M11 35H37L41 42H7Z"/></g>':marks[k]
-let rings=[0,1,2].map(i=>'<ellipse rx="'+(59+i*12)+'" ry="'+(46+i*10)+'" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".2"/>').join('')
-return '<g class="contours" transform="translate('+x+' 92) rotate('+(scene%2?15:-15)+')" color="#fff9e6">'+rings+'</g><g transform="translate('+x+' 92) scale(.85)" color="#fff9e6" fill="currentColor" opacity=".36">'+icon+'</g>'
+ let board='',hours=''
+ for(let i=0;i<64;i++)board+='<rect x="'+i%8*7+'" y="'+Math.floor(i/8)*7+'" width="7.2" height="7.2" fill="'+((i+Math.floor(i/8))%2?'#427568':'#ffe3a6')+'"/>'
+ for(let i=0;i<12;i++)hours+='<path transform="rotate('+i*30+')" d="M0 -16v3" stroke="#614325" stroke-width="1.6"/>'
+ let clock=x=>'<g transform="translate('+x+' 0)"><circle r="19" fill="#fff2ca" stroke="#b77740" stroke-width="3"/>'+hours+'<path class="hands" d="M-8 -6L0 0V-11" fill="none" stroke="#433b35" stroke-linecap="round" stroke-width="2.8"/><circle r="2" fill="#a14a31"/></g>'
+ let art=[
+ ['Splash in the pond','<path fill="#b7cc85" d="M-51 6Q-50-18-14-22T50-6Q62 9 33 21T-20 22Q-49 23-51 6"/> <path fill="#56b9b2" d="M-48 4Q-47-16-14-19T47-5Q57 8 31 17T-20 19Q-44 20-48 4"/><ellipse cx="5" cy="4" rx="28" ry="10" fill="none" stroke="#c5f5d6" stroke-width="1.6" class="ripples"/><g class="toy"><path fill="#fff2c4" d="M-16-6Q-5-2 2-6Q6-14 12-9L13 0Q8 12-8 6Z"/><circle cx="8" cy="-10" r="7" fill="#ffdf8b"/><circle cx="10" cy="-11" r="1.2"/><path d="M14-11L22-8L14-6Z" fill="#ff883a"/></g><path d="M-34 0v-27m5 26v-21" stroke="#bed986" stroke-width="2"/><path d="M-34-20v-10m5 14v-8" stroke="#ffb15d" stroke-linecap="round" stroke-width="4"/><ellipse cx="31" cy="8" rx="9" ry="4" fill="#96d278"/><path d="M27 5l4-7 2 6 5-1-7 6Z" fill="#ffb6ae"/>'],
+ ['Flip the park chessboard','<path d="M-29 4v17m58-17v17M0 5v29" stroke="#895231" stroke-width="7"/><path d="M-48 0L0 30 48 0V6L0 36-48 6Z" fill="#dc9657"/><g class="flipToy"><path fill="#ffd389" d="M0-30L48 0 0 30-48 0Z"/><g transform="matrix(.74 .45 -.74 .45 0 -25.2)">'+board+'</g><g transform="translate(1 -5) scale(.45)"><path d="M-14 8Q0-7-8-17H8Q1-8 14 8Z" fill="#252b2c"/><circle cy="-22" r="9" fill="#252b2c"/></g></g>'],
+ ['Wind the chess clocks','<g transform="rotate(12)"><path d="M-24-24v-8m48 8v-8m-55 0h14m34 0h14" stroke="#ffde8d" stroke-width="5" stroke-linecap="round"/><rect x="-50" y="-24" width="100" height="54" rx="9" fill="#935430"/><rect x="-50" y="-24" width="100" height="47" rx="9" fill="#e4a441"/>'+clock(-23)+clock(23)+'</g>'],
+ ['Wake the knight portrait','<g transform="rotate(-12)"><rect x="-30" y="-37" width="60" height="76" rx="4" fill="#9d633b" stroke="#f0be69" stroke-width="5"/><rect x="-24" y="-31" width="48" height="62" fill="#89b8ac"/><circle cx="10" cy="-19" r="8" fill="#fff2bd"/><path d="M-24 6L-8-6 24 14V31H-24Z" fill="#387468"/><g class="toy"><path transform="translate(-21 -19) scale(.86)" d="'+figures.n+'" fill="#f9ebc9" stroke="#513c32" stroke-width="2"/><path d="M-16 12H14L18 18H-19Z" fill="#eed3a1"/></g></g>']
+ ]
+ let i=scene*2%4
+ return [0,1].map(side=>{
+  let [title,body]=art[i+side]
+  let x=side?57:303,y=side?76:207
+  return '<g class="curio" tabindex="0" role="button" aria-label="'+title+'" data-toy="'+(i+side)+'" transform="translate('+x+' '+y+')"><title>'+title+'</title><ellipse cy="18" rx="48" ry="18" fill="#071f23" opacity=".24"/><g class="trinket">'+body+'</g></g>'
+ }).join('')
+}
+function ground(k,scene){
+ let out=''
+ for(let i=0;i<5;i++)for(let j=0;j<5;j++){
+  let x=i*84+(j%2)*42,y=j*72
+  out+='<path d="M'+x+' '+y+'l42 36-42 36-42-36Z" fill="#fff5c2" opacity=".034"/>'
+ }
+ let flora=['#7db675','#e79b5f','#a4d6ef','#e48cc7','#9d98ea'][k]
+ for(let [x,y] of [[36,167],[63,190],[307,99],[337,75],[321,260],[33,30]]){
+  out+='<g transform="translate('+x+' '+y+')"><ellipse rx="12" ry="5" fill="#081919" opacity=".22"/><path d="M0 0v-16" stroke="#a27143" stroke-width="4"/><path d="M-13-10L0-45 13-10Z" fill="'+flora+'"/><path d="M0-45V-10H13Z" fill="#162424" opacity=".24"/></g>'
+ }
+ return out
 }
 function worldScene(scene,total,shown=pStats.level){
 let index=Math.floor(scene/scenesPerWorld),part=scene%scenesPerWorld,k=index%worlds.length
@@ -2944,24 +3138,27 @@ let [x,y]=pathPoint(first-1+i)
 return [x,y+288*scene]
 }
 let svg='<svg viewBox="0 0 360 288" aria-hidden="true"'
-let art=svg+'>'+landmark(k,scene)+'</svg>'+svg+' class="mapTrail">'
-let tiles='',buttons=''
+let art=svg+'>'+ground(k,scene)+landmark(k,scene)+'</svg>'+svg+' class="mapTrail">'
+let tiles='',buttons='',token=''
 for(let i=0;i<tilesPerScene;i++){
 let level=first+i,done=level<shown,active=level===shown
 let [x,y]=point(i)
 if(scene!==total-1||i!==tilesPerScene-1){
 let [prev]=point(i-1),[next,ny]=point(i+1),[after]=point(i+2)
-let d=`M${x} ${y} C${x+(next-prev)/6} ${y-34} ${next-(after-x)/6} ${ny+34} ${next} ${ny}`
+let d=`M${x} ${y} C${x+(next-prev)/6} ${y-16} ${next-(after-x)/6} ${ny+16} ${next} ${ny}`
 art+=`<path data-link="${level}" d="${d}" fill="none" stroke="#faf5de" opacity="${done?1:.68}" stroke-width="3" stroke-dasharray="${done?'none':'2 8'}" stroke-linecap="round"/>`
 }
-let tile='M-31 -6L-7 -24Q0 -29 7 -24L31 -6Q39 0 31 6L7 24Q0 29 -7 24L-31 6Q-39 0 -31 -6Z'
-let mark=active?'<g transform="translate(-16 -17) scale(.67)" fill="#21493e" stroke="#21493e" stroke-width="2"><path d="'+figures.p+'"/><path d="M11 35H37L41 42H7Z"/></g>':done?'<path d="M-10 0l7 7 14-15" stroke="'+deep+'" fill="none" stroke-linecap="round" stroke-width="3.5"/>':'<text text-anchor="middle" y="6" font-family="system-ui" font-size="17" font-weight="600" fill="#fff9e7">'+level+'</text>'
+let tile='M-30 -5L-6 -20Q0 -24 6 -20L30 -5Q37 0 30 5L6 20Q0 24 -6 20L-30 5Q-37 0-30-5Z'
+let mark=active?'':done?'<path d="M-9 -1l6 6 13-13" stroke="#f3ffe4" fill="none" stroke-linecap="round" stroke-width="4"/>':'<text text-anchor="middle" y="5" font-family="system-ui" font-size="16" font-weight="700" fill="#fff5d1">'+level+'</text>'
 tiles+=`<g data-level="${level}" transform="translate(${x} ${y})">
-${active?'<path class="beacon" d="'+tile+'" transform="scale(1.19)" fill="'+base+'" stroke="#f7dea0" stroke-width="1.4"/>':''}
-<path d="${tile}" fill="${active?'#f7dea0':done?'#b7debf':deep}" stroke="${active?'#f7dea0':done?'#b7debf':'#e7debc'}" stroke-width="1.6"/>${mark}</g>`
+<path d="${tile}" transform="translate(0 9)" fill="#0f1b22" opacity=".32"/>
+<path d="${tile}" transform="translate(0 5)" fill="${done?'#337454':'#ac763e'}" stroke="${done?'#256443':'#845531'}" stroke-width="2"/>
+<path d="${tile}" fill="${active?'#ffce77':done?'#68af75':deep}" stroke="${done?'#bce39d':'#f1cb84'}" stroke-width="2"/>
+<path d="${tile}" transform="scale(.84)" fill="none" stroke="#ffe7ac" opacity=".28"/>${mark}</g>`
+if(active)token=`<g class="pawnObject" transform="translate(${x} ${y})"><ellipse class="shadow" rx="19" ry="8" cy="1" opacity=".36" fill="#292720"/><g class="model">${turnedPawn()}</g></g>`
 if(active&&by('puzzlePanel').hidden)buttons+='<button class="mapHit" aria-label="Play level '+level+'" style="left:'+x/3.6+'%;top:'+y/2.88+'%"></button>'
 }
-return `<div class="worldScene" style="--base:${base};--north-edge:${part===scenesPerWorld-1?worldEdge(index+1):base};--south-edge:${part?base:worldEdge(index)}" aria-label="World ${index+1} · ${title} · Levels ${first}–${first+tilesPerScene-1}"><div class="worldArt">${art}</svg>${svg} class="levelTiles">${tiles}</svg>${buttons}</div></div>`
+return `<div class="worldScene" style="--base:${base};--north-edge:${part===scenesPerWorld-1?worldEdge(index+1):base};--south-edge:${part?base:worldEdge(index)}" aria-label="World ${index+1} · ${title} · Levels ${first}–${first+tilesPerScene-1}"><div class="worldArt">${art}</svg>${svg} class="levelTiles">${tiles}${token}</svg>${buttons}</div></div>`
 }
 function showWorld(index){
 let [base,light,deep]=worldColors[index%worlds.length],card=by('worldCard'),title=worlds[index%worlds.length][0]
@@ -2983,10 +3180,29 @@ terrain.scrollTop=levelScroll(terrain,level)
 showWorld(index)
 terrain.querySelector('.mapHit')?.addEventListener('click',()=>by('startPuzzles').click())
 }
+function windToy(e){
+ let toy=e.target.closest?.('.curio')
+ if(!toy||replaying)return
+ if(e.type==='keydown'&&!['Enter',' '].includes(e.key))return
+ e.preventDefault()
+ if(toy.classList.contains('playing'))return
+ toy.classList.add('playing')
+ setTimeout(()=>toy.classList.remove('playing'),1150)
+ if(!audioReady())return
+ let t=ctx.currentTime
+ switch(+toy.dataset.toy){
+ case 0:ring(t,580,310,.14,.16);ring(t+.16,630,340,.14,.15);break
+ case 1:knock(t,490,.66);knock(t+.42,675,.75);break
+ case 2:for(let i=0;i<6;i++)knock(t+.13*i,480+i%2*180,.42);break
+ case 3:ring(t,340,730,.27,.10);ring(t+.18,712,275,.32,.09);break
+ }
+}
+by('terrain').addEventListener('click',windToy)
+by('terrain').addEventListener('keydown',windToy)
 function levelScroll(t,level){
  // Keep the pawn just below center as each step enters the viewport.
  let scene=sceneFor(level),y=pathPoint(level-1)[1]+288*scene
- let distance=(t.childElementCount-1-scene+(y-162)/288)*worldStep(t)
+ let distance=(t.childElementCount-1-scene+(y-152)/288)*worldStep(t)
  return Math.min(t.scrollHeight-t.clientHeight,Math.max(0,distance))
 }
 function worldStep(t){return (t.scrollHeight-t.clientHeight)/(t.childElementCount-1)}
@@ -3128,7 +3344,7 @@ by('advancedPuzzles').setAttribute('aria-pressed',String(advanced))
 by('worldCard').hidden=advanced
 by('themeChoice').hidden=by('practiceHeader').hidden=!advanced
 if(advanced)by('startPuzzles').textContent='Start practice →'
-else {scenery(mapIndex);recapJourney()}
+else if(pStats.trip)recapJourney();else scenery(mapIndex)
 configurePuzzles();showStats()
 }
 function showMapScreen(advanced=false){
@@ -3174,11 +3390,11 @@ function recapJourney(){
  function finish(){
   stopTravel()
   mapIndex=region(pStats.level)
-  scenery(mapIndex)
+  showWorld(mapIndex)
   by('levelHelp').textContent=(start.level<pStats.level?'Level '+pStats.level+' reached! ':'')+start.solved+' puzzle'+(start.solved===1?'':'s')+' solved'+(start.hard?' · Challenge bonus':'')+(start.streak?' · Streak bonus':'')+'.'
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches)celebrateTile(t)
  }
- if(matchMedia('(prefers-reduced-motion: reduce)').matches)return finish()
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){scenery(region(pStats.level));return finish()}
  replaying=true;t.classList.add('replaying')
  by('levelHelp').textContent='Your journey'
  by('startPuzzles').textContent='Solve puzzles'
@@ -3190,8 +3406,8 @@ function recapJourney(){
    recapTimer=setTimeout(()=>{
     if(l===pStats.level)return finish()
     moveUp(l,()=>{l++;step()},Math.min(2.8,1+(pStats.level-start.level-1)*.25))
-   },520)
-  },100)
+   },340)
+  },70)
  }
  step()
 }
@@ -3204,36 +3420,38 @@ function celebrateTile(t){
   let star=document.createElementNS('http://www.w3.org/2000/svg','path')
   star.setAttribute('d','M0 -5L1 -1L4 0L1 1L0 5L-1 1L-4 0L-1 -1Z')
   star.setAttribute('class','trailSpark')
-  tile.append(star)
+  let model=t.querySelector('.pawnObject');(model||tile).append(star)
   let a=i*Math.PI/7,r=46+i%3*11
   let burst=star.animate([{transform:'translate(0,0) scale(.2)',opacity:0},{opacity:1,offset:.25},{transform:'translate('+Math.cos(a)*r+'px,'+Math.sin(a)*r+'px) rotate(90deg)',opacity:0}],{duration:740,delay:i%4*40,easing:'ease-out',fill:'both'})
   burst.onfinish=()=>star.remove()
  }
 }
 function moveUp(level,settle,speed=1){
- let t=by('terrain'),link=t.querySelector('[data-link="'+level+'"]'),pawn=t.querySelector('[data-level="'+level+'"]')
- let reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
- if(reduced||!link||!pawn)return settle()
- link.parentNode.querySelector('.partialTrail')?.remove()
+ let t=by('terrain'),link=t.querySelector('[data-link="'+level+'"]'),pawn=t.querySelector('.pawnObject')
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches||!link||!pawn)return settle()
  let light=link.cloneNode(false),length=link.getTotalLength()
+ link.parentNode.querySelector('.partialTrail')?.remove()
  light.setAttribute('stroke','#ffe19d')
- light.setAttribute('stroke-width','4')
+ light.setAttribute('stroke-width','5')
  light.setAttribute('stroke-dasharray',length+' '+length)
  light.setAttribute('stroke-dashoffset',length)
- light.setAttribute('opacity','1')
  light.classList.add('lit')
  link.after(light)
  pawn.ownerSVGElement.classList.add('moving')
- pawn.parentNode.append(pawn)
- let start=performance.now(),from=levelScroll(t,level),to=levelScroll(t,level+1)
- let ease=n=>{n=Math.min(1,Math.max(0,n));return n*n*(3-2*n)}
+ let model=pawn.querySelector('.model'),shade=pawn.querySelector('.shadow')
+ let start=performance.now(),from=t.scrollTop,to=levelScroll(t,level+1)
  function frame(now){
   let ms=(now-start)*speed
-  if(ms>=1490)return settle()
-  let pos=link.getPointAtLength(length*ease((ms-500)/890))
-  light.setAttribute('stroke-dashoffset',length*(1-ease((ms-160)/790)))
+  if(ms>=910)return settle()
+  let p=Math.min(1,Math.max(0,(ms-130)/610)),h=4*p*(1-p)
+  let pos=link.getPointAtLength(length*p)
+  let squash=ms<130?Math.sin(ms/130*Math.PI)*.15:ms>740?Math.sin((ms-740)/170*Math.PI)*.18:0
+  light.setAttribute('stroke-dashoffset',length*(1-Math.min(1,p*1.5)))
   pawn.setAttribute('transform','translate('+pos.x+' '+pos.y+')')
-  t.scrollTop=from+(to-from)*ease((ms-660)/830)
+  model.setAttribute('transform','translate(0 '+(-43*h)+') scale('+(1+squash)+' '+(1-squash)+')')
+  shade.setAttribute('transform','scale('+(1-.45*h)+')')
+  shade.setAttribute('opacity',.36-.22*h)
+  t.scrollTop=from+(to-from)*p*p*(3-2*p)
   travelFrame=requestAnimationFrame(frame)
  }
  travelFrame=requestAnimationFrame(frame)
