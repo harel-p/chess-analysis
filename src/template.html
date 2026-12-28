@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>chess analysis.</title>
+<link id="siteIcon" rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2036%2040%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2240%22%20height%3D%2240%22%20fill%3D%22%23195840%22%3E%3Cpath%20d%3D%22M2%2035h32v4H2zM4%2033v-5l10-9-6%203-6-4L13%205V0l7%204C30%206%2034%2016%2032%2033H20c3-12%202-17-1-20%201%208-1%2014-6%2020z%22%2F%3E%3Ccircle%20cx%3D%2213%22%20cy%3D%2211%22%20r%3D%221.8%22%20fill%3D%22%23f7f5ed%22%2F%3E%3C%2Fsvg%3E">
+<meta name="description" content="Review a Chess.com or Lichess game and try your own lines with Stockfish in your browser.">
+<script>/* THEME */</script>
+<style>/* STYLES */</style>
+<header><a class="brand" href="./" title="Reset to the starting position"><svg viewBox="0 0 36 40" aria-hidden="true"><path d="M2 35h32v4H2zM4 33v-5l10-9-6 3-6-4L13 5V0l7 4C30 6 34 16 32 33H20c3-12 2-17-1-20 1 8-1 14-6 20z"/><circle cx="13" cy="11" r="1.8" fill="#f7f5ed"/></svg><span>chess analysis<span class="period">.</span></span></a><div class="grow"></div>
+<nav class="sections" aria-label="Sections"><a href="./" id="analysisLink">Analysis</a><a id="puzzleLink" href="?puzzles"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h6a3 3 0 1 1 6 0h5v6a3 3 0 1 1 0 6v4h-6a3 3 0 1 0-6 0H3v-6a3 3 0 1 0 0-6Z"/></svg>Puzzles</a></nav>
+<form id="search"><select id="platform" aria-label="Chess platform"><option>Chess.com</option><option>Lichess</option></select><input id="user" role="combobox" autocomplete="off" aria-autocomplete="list" aria-controls="recentMenu" aria-expanded="false" required maxlength="50" placeholder="Username" aria-label="Username" autocapitalize="none" spellcheck="false"><button>Find games</button><div hidden id="recentMenu" role="listbox" aria-label="Recent players"></div></form><button id="paste">Import PGN</button>
+<button id="historyBtn" title="Review history" aria-label="Review history"><svg viewBox="0 0 24 24" aria-hidden="true" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2"/></svg><span>History</span></button>
+<button id="themeToggle" type="button" aria-label="Dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M21 13A9 9 0 1 1 11 3a7.5 7.5 0 0 0 10 10Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g></svg></button></header>
+<main>
+<div class="layout"><div hidden id="opening"><div class="row"><small class="grow" id="eco">Opening</small><button id="closeNotes" aria-label="Close opening notes">×</button></div><b id="opname"></b><div id="reading"></div></div><section><div class="player dark" id="topP"></div><div class="position"><div id="meter" role="img" aria-label="Waiting for evaluation"><div id="whiteFill"></div><b id="score">…</b></div><div class="stage"><div class="board" id="board" aria-label="Chessboard. Right-drag and release to draw an arrow. Right-click to highlight a square red. Left-click to clear."></div><div id="flight" aria-hidden="true"></div><svg id="annotations" viewBox="0 0 800 800" aria-hidden="true"></svg><div id="promotion" hidden><div id="promoteList" role="group" aria-label="Choose promotion piece"></div></div></div></div><div class="player" id="bottomP"></div>
+<div class="controls"><button title="Flip board" aria-label="Flip board" id="flip"><svg viewBox="0 0 24 24"><path d="M4 9a8 8 0 0114-3l2 3m0-6v6h-6M20 15a8 8 0 01-14 3l-2-3m0 6v-6h6"/></svg></button><button title="Beginning of game (↓)" aria-keyshortcuts="ArrowDown" aria-label="First" data-nav="first"><svg viewBox="0 0 24 24"><path d="M6 5v14M18 5l-7 7 7 7"/></svg></button><button title="Previous" aria-label="Previous" data-nav="prev"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button title="Next" aria-label="Next" data-nav="next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button title="End of game (↑)" aria-keyshortcuts="ArrowUp" aria-label="Last" data-nav="last"><svg viewBox="0 0 24 24"><path d="M18 5v14M6 5l7 7-7 7"/></svg></button><small id="count"></small><button id="sound" title="Mute sound" aria-label="Mute sound"></button></div></section>
+<aside id="reviewSide" class="home">
+<div id="homePanel">
+<div id="journey" hidden>
+<div class="modePick" id="modePick" role="group" aria-label="Puzzle mode">
+<button id="worldMode" aria-pressed="true">Puzzle worlds</button>
+<button id="advancedPuzzles" aria-pressed="false">Advanced options</button>
+</div>
+<small id="saveWarning" role="status" hidden>Puzzle progress couldn’t be saved. Check browser storage before closing this page.</small>
+<div id="worldCard">
+<button id="returnLevel" type="button" hidden title="Back to my level" aria-label="Back to my level"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></button>
+<div id="landscape"><div id="terrain" tabindex="0" role="region" aria-label="Puzzle map. Scroll up for later levels, down for earlier levels."></div></div>
+<div id="levelBlock">
+<div id="levelStatus"><b id="levelTitle"></b><span id="mapProgress"></span></div>
+<div id="levelBars"></div>
+</div>
+<p id="levelHelp"></p>
+</div>
+<div id="practiceHeader" hidden><h2>Practice</h2><p id="practiceCopy">Choose a theme to practice. Your world level and streak stay unchanged.</p></div>
+<div id="setup">
+<div id="themeChoice" hidden>
+<label for="pTheme">Puzzle type</label>
+<select id="pTheme" aria-label="Puzzle theme"><option value="mix">Mixed tactics</option><option value="daily">Daily puzzle</option><option value="mateIn1">Mate in one</option><option value="mateIn2">Mate in two</option><option value="fork">Forks</option><option value="pin">Pins</option><option value="endgame">Endgames</option><option value="practice">Practice set</option></select>
+</div>
+<label for="pDifficulty">Difficulty</label>
+<select id="pDifficulty"><option value="easiest">Beginner · ~900 Elo</option><option value="easier" selected>~1200 Elo</option><option value="normal">~1500 Elo</option><option value="harder">~1800 Elo</option><option value="hardest">~2100 Elo</option></select>
+<small id="eloNote"></small>
+<button class="go" id="startPuzzles" disabled>Start puzzles →</button>
+</div>
+<div id="puzzlePanel" hidden>
+<div class="pHeading"><button id="mapBack">‹ Puzzle settings</button><a id="pSource" target="_blank" rel="noopener">Lichess ↗</a></div>
+<div id="pRun" hidden><span id="pRunLevel"></span><div id="pRunTrack" aria-hidden="true"><div id="pRunFill"></div></div><span id="pHeat" aria-live="polite"></span></div>
+<div id="pMeta"></div>
+<div id="pFeedback" aria-live="polite"><strong id="pTurn">Loading puzzle…</strong><p id="pMessage"></p></div>
+<div id="pCoach" hidden><div id="pAdvice" aria-live="polite"></div></div>
+<div id="pMoves"></div>
+<div class="pActions"><button class="outline" id="pHint" hidden>Hint</button><button class="outline" id="pRetry" hidden>Try again</button></div>
+<button class="go" id="pNext" hidden>Next puzzle →</button>
+<button class="outline" id="pAnalyze" hidden>Analyze game ↗</button>
+<div id="pReplay" class="pReplay" hidden><button id="pPrev" aria-label="Previous puzzle move">←</button><span id="pFrame"></span><button id="pForward" aria-label="Next puzzle move">→</button></div>
+</div>
+<details id="skillBox"><summary>Puzzle Elo</summary>
+<strong id="myRating"></strong><span id="myCalibration"></span>
+<div class="pTotals"><span><b id="pSolved">0</b>Solved</span><span><b id="pBest">0</b>Best streak</span></div>
+First attempts guide your difficulty. You’ll revisit familiar tactics at different strengths, with easier rounds mixed in. Misses affect your rating more than hints. Each new world puzzle counts once. Practice is unrated.
+</details>
+</div>
+<div id="intro">
+<h2>Review a game</h2>
+<p>Find a player on Chess.com or Lichess to choose a game.</p>
+<button class="go" id="findPlayer">Enter username →</button>
+<div class="divider"></div>
+<h2>Analyze a position</h2>
+<p>Move a piece to start, or load a position from FEN.</p>
+<button class="outline" id="beginPosition" disabled>Analyze position →</button>
+<button id="clearLine" hidden>Reset saved position</button>
+</div>
+<div hidden id="livePosition">
+<button id="positionHome">‹ Back to start</button>
+<small id="turnLabel"></small>
+<h2>Live analysis</h2>
+<div id="searchInfo"></div><div id="choices" aria-label="Engine candidates"></div>
+<button id="suggest" class="go" disabled>Thinking…</button>
+<p id="pvLine"></p>
+<div id="playedLine"></div>
+<button class="outline" id="resetPosition">Reset board</button>
+</div>
+<details id="fenBox"><summary>Paste FEN</summary><input aria-label="Position FEN" id="fen" autocomplete="off" spellcheck="false" placeholder="Position in FEN notation"><button class="outline" id="loadFen" disabled>Load position</button><small id="fenError" role="alert"></small></details>
+</div>
+<div id="loading"><output id="percent" aria-live="off">0%</output><progress id="analysisProgress" aria-label="Analyzing game" max="100" value="0"></progress></div>
+<nav class="tabs" aria-label="Review view"><button class="on" id="st">Summary</button><button id="mt">Moves</button></nav>
+<div id="stats">
+<div id="cards"></div>
+<div id="graph" role="slider" tabindex="0" aria-label="Evaluation by move. Press Enter to review." aria-valuemin="0"></div>
+<div id="graphInfo"></div>
+<div id="breakdown"></div>
+<div id="rating"></div>
+<details id="advanced"><summary>Advanced stats</summary><div id="metrics"></div><small>Centipawn loss excludes mate scores. Select a drop to see that move.</small></details>
+</div>
+<div id="mistakeBar" hidden><select id="mistakeSide" aria-label="Player to practice"></select><button id="solveMistakes"></button></div>
+<button class="go" id="start" disabled>Start review →</button>
+<div hidden id="focus"><div class="headline"><div id="detail" class="grow"></div><button id="best" title="Play Stockfish’s best line" disabled>★ Best</button></div>
+<div id="demoLine" hidden><div id="sequence"></div><div class="row"><button id="playLine">Pause</button><button id="returnLine">↩ Back to move</button></div></div><div id="coach"><div class="mascot"><img src="data:image/png;base64,{{PORTRAIT}}" alt="Barack Obama"><span>Obama</span></div><p id="idea" aria-live="polite"></p></div>
+<div id="variation" hidden></div>
+<div class="row" id="lineNav" hidden><button id="undo">↶ Undo</button><button id="back">Return to game</button></div></div>
+<div id="list" hidden></div>
+<button hidden class="go" id="keyNext" title="Jump to the next key moment">Next key moment →</button>
+<div id="transport" role="group" aria-label="Game playback" hidden>
+<button id="previousPly" aria-label="Previous move">‹ Previous</button>
+<button id="autoplay">▶ Play</button>
+<button id="nextPly" aria-label="Next move">Next ›</button>
+</div>
+<button hidden id="notes" aria-controls="opening" aria-expanded="false"><span class="grow" id="openingName"></span><span>⌄</span></button>
+<div class="track"><div id="progress"></div></div>
+<div class="tools"><b id="engine" class="grow">Stockfish 19 Lite</b><select id="depth" aria-label="Engine depth"><option value="10">Quick · 10</option><option selected value="13">Standard · 13</option><option value="16">Deep · 16</option></select><button id="run">Analyze game</button></div><small id="status" role="status"></small>
+</aside></div>
+<footer><div class="credit"><span>made by <a href="https://github.com/harel-p">visualzombie</a></span><a id="sendFeedback" href="https://github.com/harel-p/chess-analysis/issues/new" target="_blank" rel="noopener noreferrer">feedback ↗</a><a href="https://github.com/harel-p/chess-analysis">view source ↗</a></div><details><summary>Analysis method &amp; sources</summary><p>Chess Analysis uses independent estimates. Stockfish scores appear from White’s perspective. For each move, we estimate expected points from the player’s perspective with a logistic curve adjusted for their rating (1500 if unknown). Losing 2, 5, 10 or 20 percentage points crosses into Good, Inaccuracy, Mistake or Blunder. Engine choices lose zero. A missed win or forced mate can earn Miss. Brilliant recognizes a strong sacrifice and Great a best move with a much weaker alternative. Book uses a short list of opening lines. Accuracy combines arithmetic (75%) and geometric (25%) averages of 100 × exp(−4.5 × points lost), giving less weight to book moves and settled positions and excluding forced moves. The estimated game rating compares accuracy to a heuristic baseline of 61 + 0.012 × starting rating, capped at 95%. Short games get smaller adjustments. Estimates are rounded to 50 points and can vary with depth.</p>
+<p><a href="https://commons.wikimedia.org/wiki/File:President_Barack_Obama_(cropped)_4.jpg" target="_blank" rel="noopener">Barack Obama portrait</a> by Pete Souza. The site generates the chess commentary.</p>
+<p>Piece sounds adapted from <a href="https://pixabay.com/sound-effects/film-special-effects-chess-pieces-60890/" target="_blank" rel="noopener">Chess Pieces by simone_ds (Freesound) on Pixabay</a>.</p>
+When the game includes clock readings, the clocks show time remaining after each move. Move times use recorded elapsed time when present. Otherwise they are estimates based on successive readings and the increment, and can be affected by rounding, lag, time bonuses or first-move rules. Clocks are hidden during variations.<br>Right-drag and release to draw an arrow. Right-click to highlight a square red. Hold Shift for red, Ctrl for green or Alt for blue. Repeat to remove one mark. Left-click or press Escape to clear.<br>Puzzles from the <a href="https://database.lichess.org/#puzzles">Lichess open database (CC0)</a> · <a href="https://github.com/nmrugg/stockfish.js">Stockfish.js (GPLv3)</a> · <a href="https://github.com/jhlywa/chess.js">chess.js</a> · Openings via <a href="https://github.com/lichess-org/chess-openings">Lichess</a> · Public games via Chess.com and Lichess</details>
+<details id="usageInfo" hidden><summary>Usage analytics</summary>
+<p>GoatCounter counts visits, searches by platform, analysis outcomes and time ranges, puzzle activity, errors and feedback clicks. Like any web request, it receives your IP address and browser information. We send no usernames, game records, puzzle IDs or page query strings to analytics.</p>
+<label><input type="checkbox" id="usageToggle"> Share usage statistics</label> · <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener noreferrer">Privacy policy ↗</a>
+<span id="usageStatus" role="status"></span></details></footer></main>
+<dialog id="modal"><div class="row"><strong class="grow" id="heading"></strong><button id="refreshGames" hidden title="Check for newly finished games" aria-label="Refresh games"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4v6h-6M3 20v-6h6M21 10a9.2 9.2 0 0 0-16.6-3M3 14a9.2 9.2 0 0 0 16.6 3"/></svg><span>Refresh</span></button><button id="closeDialog">Close</button></div><div id="content"></div><p id="error" role="alert"></p></dialog>
+<script>/* APP */</script>
+</html>
