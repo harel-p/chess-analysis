@@ -28,7 +28,7 @@ body{background:var(--paper);color:var(--ink);margin:0;font:clamp(14px,1vw,16px)
 header,form,.row,.controls,.player,.tabs,.game,.pair button,.tools,.brand{display:flex;align-items:center;gap:12px}.grow{flex:1;min-width:0}
 header{padding:0 clamp(18px,4vw,80px);height:80px;border-bottom:1px solid var(--rule);gap:24px}.brand{font:normal clamp(26px,2.25vw,38px)/1 var(--serif);letter-spacing:-.055em;gap:10px;white-space:nowrap}.brand svg{width:32px;height:36px;fill:var(--green)}.brand em{color:var(--green)}form{border:1px solid #a6b3a6;gap:0}form input{padding:0 14px;width:clamp(128px,16vw,240px);height:38px}select{padding:6px 8px}form select{border-right:1px solid var(--rule);font-weight:600}form button,.go{background:var(--green);color:white;padding:0 18px}form button{height:40px}form button:hover,.go:hover,.go:focus-visible{background:#123a2c}#paste{padding:0 4px;border-bottom:1px solid currentColor;min-height:26px}
 main{width:min(calc(100% - 64px),calc(var(--board) + var(--gap) + 384px));margin:clamp(16px,3vh,44px) auto 32px}.layout{display:grid;grid-template-columns:minmax(0,var(--board)) minmax(310px,1fr);gap:var(--gap)}section,aside{min-width:0}.player{height:40px;font-weight:650}.player:before,.token{content:'';width:13px;height:13px;background:#fffef7;border:1px solid var(--ink);flex:none}.dark:before,.token.dark{background:var(--ink)}.name{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.pill{font:italic 1rem var(--serif)}
-.board{display:grid;grid-template:repeat(8,1fr)/repeat(8,1fr);aspect-ratio:1;position:relative;overflow:hidden;background:#e6e4cd;touch-action:none;user-select:none;cursor:pointer}.sq{position:relative;display:grid;place-items:center;color:#446b58;font-weight:bold;font-size:clamp(10px,.9vw,14px)}.odd{background:#739584;color:#fcf8e6}.sq.last{background:#e5d47d}.odd.last{background:#b9b958}.sq svg{position:absolute;width:92%;height:92%;filter:drop-shadow(0 1px 1px #11261d30)}.sq i,.sq u{position:absolute;left:5%;top:1%;font-style:normal}.sq u{inset:auto 5% 1% auto;text-decoration:none}.board>b{position:absolute;z-index:2;width:5%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:clamp(11px,1.4vw,18px);box-shadow:0 1px 4px #0004}.board>b,.sq>*{pointer-events:none}.sq.pick{outline:4px solid #f9dc66;outline-offset:-4px}.sq.target:after{content:'';position:absolute;width:30%;height:30%;border-radius:50%;background:#0f312868}.sq.target:has(svg):after{width:86%;height:86%;border:5px solid #14322975;background:none}
+.board{display:grid;grid-template:repeat(8,1fr)/repeat(8,1fr);aspect-ratio:1;position:relative;overflow:hidden;background:#e6e4cd;touch-action:none;user-select:none;cursor:pointer}.sq{position:relative;display:grid;place-items:center;color:#446b58;font-weight:bold;font-size:clamp(10px,.9vw,14px)}.odd{background:#739584;color:#fcf8e6}.sq.last{background:#f5f39d}.odd.last{background:#bdca68}.sq svg{position:absolute;width:92%;height:92%;filter:drop-shadow(0 1px 1px #11261d30)}.sq i,.sq u{position:absolute;left:5%;top:1%;font-style:normal}.sq u{inset:auto 5% 1% auto;text-decoration:none}.board>b{position:absolute;z-index:2;width:5%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:clamp(11px,1.4vw,18px);box-shadow:0 1px 4px #0004}.board>b,.sq>*{pointer-events:none}.sq.pick{outline:4px solid #f9dc66;outline-offset:-4px}.sq.target:after{content:'';position:absolute;width:30%;height:30%;border-radius:50%;background:#0f312868}.sq.target:has(svg):after{width:86%;height:86%;border:5px solid #14322975;background:none}
 .controls{justify-content:center;gap:4px;position:relative}.controls button{display:grid;place-items:center;height:40px;width:50px}.controls svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}#flip{position:absolute;left:0}#count{position:absolute;right:0;font-size:.76rem}
 aside{display:flex;flex-direction:column;height:calc(var(--board) + 80px);padding-bottom:12px}.tabs{gap:clamp(16px,2vw,36px);border-bottom:1px solid var(--rule)}.tabs button{color:var(--muted);height:40px;padding:0 1px;border-bottom:2px solid transparent}.tabs .on{color:var(--ink);border-color:var(--green)}#detail{padding:clamp(18px,3vh,36px) 0 12px}#detail .row{gap:8px;flex-wrap:wrap}#detail b.grow{font:normal clamp(28px,3vw,46px)/1.15 var(--serif);letter-spacing:-.045em;min-width:max-content}#detail b[style]{color:var(--ink)!important}#detail small{display:block;margin-top:10px;font-size:.925rem}#detail>br{display:none}#variation{padding:10px 0;max-height:88px;overflow:auto}
 #list,#opening{flex:1;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#b4bcae transparent;overscroll-behavior:contain}#list{margin:10px 0}.pair{display:grid;grid-template-columns:14% 43% 43%;align-items:center}.pair button{font:normal 1.2rem var(--serif);gap:8px;min-height:38px;text-align:left}.pair button small{display:none}.pair>small{padding-left:6px}.pair button.active{background:var(--green);color:#fff}.badge{display:inline-grid;place-items:center;width:21px;height:21px;border-radius:50%;font:700 .8rem system-ui}.pair button .badge{margin-left:auto;width:18px;height:18px;font-size:.72rem}.pair button .badge[title=Book],.pair button .badge[title=Good],.pair button .badge[title=Excellent],.pair button .badge[title=Forced]{display:none}
@@ -511,6 +511,23 @@ header{gap:14px;padding-inline:2.5vw}
 @keyframes rewardIn{from{opacity:0;transform:translateY(4px)}}
 }
 @media(prefers-reduced-motion:reduce){#journey.campaign #levelBars i.earned{transition:none}}
+/* Keep only the current decision next to the board. */
+.puzzling:not(.onMap) #journey :is(.pTotals,#skillBox,#worldCard){display:none!important}
+#journey #puzzlePanel .pHeading{margin-bottom:18px}
+#journey #puzzlePanel #pTurn{font:normal 1.85rem/1.2 var(--serif)}
+#journey #puzzlePanel #pMessage:empty,#pMeta:empty{display:none}
+#journey #puzzlePanel .pActions button{width:100%;min-height:42px}
+#pCoach{display:flex;align-items:start;gap:10px;margin:14px 0}
+#pAdvice{flex:1;padding:12px 14px;font-size:.96rem;line-height:1.55;background:color-mix(in srgb,var(--green) 10%,transparent);border-radius:4px 14px 14px}
+#terrain.replaying{pointer-events:none}
+@media(prefers-reduced-motion:no-preference){#terrain .partialTrail{transition:stroke-dashoffset .55s ease}}
+#board .sq.pRight{background:#8bd87a;box-shadow:inset 0 0 0 3px #329856}
+#board .pRight svg{filter:drop-shadow(0 0 4px #27ae51) drop-shadow(0 0 2px #fff)}
+#board .pRight:after{content:'✓';position:absolute;right:1%;top:1%;z-index:3;width:34%;aspect-ratio:1;background:#14733b;color:white;display:grid;place-items:center;border-radius:50%;font:800 clamp(12px,1.3vw,19px) system-ui;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+#board .pRight:after{animation:tickIn .32s .08s both}
+@keyframes tickIn{from{scale:0}70%{scale:1.2}to{scale:1}}
+}
 </style>
 <header><a class="brand" href="./" title="Reset to the starting position"><svg viewBox="0 0 36 40" aria-hidden="true"><path d="M2 35h32v4H2zM4 33v-5l10-9-6 3-6-4L13 5V0l7 4C30 6 34 16 32 33H20c3-12 2-17-1-20 1 8-1 14-6 20z"/><circle cx="13" cy="11" r="1.8" fill="#f7f5ed"/></svg><span>chess analysis<span class="period">.</span></span></a><div class="grow"></div>
 <nav class="sections" aria-label="Sections"><a href="./" id="analysisLink">Analysis</a><a id="puzzleLink" href="?puzzles"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h6a3 3 0 1 1 6 0h5v6a3 3 0 1 1 0 6v4h-6a3 3 0 1 0-6 0H3v-6a3 3 0 1 0 0-6Z"/></svg>Puzzles</a></nav>
@@ -551,15 +568,15 @@ header{gap:14px;padding-inline:2.5vw}
 <div class="pHeading"><button id="mapBack">‹ Puzzle settings</button><a id="pSource" target="_blank" rel="noopener">Lichess ↗</a></div>
 <div id="pMeta"></div>
 <div id="pFeedback" aria-live="polite"><strong id="pTurn">Loading puzzle…</strong><p id="pMessage"></p></div>
-<div id="pReward" aria-live="polite"></div>
+<div id="pCoach" hidden><div id="pAdvice" aria-live="polite"></div></div>
 <div id="pMoves"></div>
-<div class="pActions"><button class="outline" id="pHint">Hint</button><button class="outline" id="pShow">Show solution</button></div>
-<button class="go" id="pNext">Skip puzzle →</button>
+<div class="pActions"><button class="outline" id="pHint" hidden>Hint</button><button class="outline" id="pRetry" hidden>Try again</button></div>
+<button class="go" id="pNext" hidden>Next puzzle →</button>
 </div>
 <div class="pTotals"><span><b id="pSolved">0</b>Solved</span><span><b id="pStreak">0</b>First-try streak</span><span><b id="pBest">0</b>Best streak</span></div>
 <details id="skillBox"><summary>My puzzle rating</summary>
 <strong id="myRating"></strong><span id="myCalibration"></span>
-First attempts guide your difficulty. You’ll revisit familiar tactics at different strengths, with easier rounds mixed in. A miss, hint, solution or skip counts once. Practice and retries do not affect it.
+First attempts guide your difficulty. You’ll revisit familiar tactics at different strengths, with easier rounds mixed in. Misses affect your rating more than hints. Each new world puzzle counts once. Practice is unrated.
 </details>
 </div>
 <div id="intro">
@@ -758,7 +775,7 @@ function finalFlag(){return timedOut&&!preview&&!branch&&at===moves.length}
 function board(force=false){
 syncMarks()
 if(flight&&(force||flight.fen!==currentFen()||flight.flipped!==!!flip||selected))endFlight()
-let cells=currentFen().split(' ')[0].replaceAll('/','').replace(/\d/g,n=>'.'.repeat(+n)),m=preview||branch?pathMoves().at(-1):moves[at-1],html='',pos
+let cells=currentFen().split(' ')[0].replaceAll('/','').replace(/\d/g,n=>'.'.repeat(+n)),m=puzzleMode&&puzzle?.introducing?null:preview||branch?pathMoves().at(-1):moves[at-1]||(puzzleMode?puzzle?.intro:null),html='',pos
 let finalWinner=!branch&&!preview&&at===moves.length?(result==='1-0'?0:result==='0-1'?1:-1):-1
 let drawn=!branch&&!preview&&(home||at===moves.length)&&drawReason
 if((branch||preview)&&m){
@@ -771,7 +788,7 @@ for(let j=0;j<64;j++){let i=flip?63-j:j,x=i%8,y=i>>3,s=files[x]+(8-y)
 if(m?.to===s)pos=j
 let royal=ended&&cells[i].toLowerCase()==='k',won=royal&&cells[i]===(win?'k':'K')
 html+='<div data-square="'+s+'" class="sq '+(royal?(drawn?'drawn ':won?'victor ':'defeated '):'')+(selected===s?'pick ':'')+(targets.includes(s)?'target ':'')+((x+y)%2?'odd ':'')+([m?.from,m?.to].includes(s)?'last':'')+'">'+(j%8?'':'<i>'+s[1]+'</i>')+(j<56?'':'<u>'+s[0]+'</u>')+(cells[i]==='.'?'':piece(cells[i]))+(royal?'<span class="seal" aria-label="'+(drawn?'Draw · '+drawn:won?'Winner':flag?'Out of time':'Checkmate')+'">'+(drawn?'½':won?crown:flag?flagClock:'#')+'</span>':'')+'</div>'}
-let g=preview?(preview.index===1?2:null):branch?response?.rating.rank:grades[at-1]?.rank
+let g=puzzleMode?null:preview?(preview.index===1?2:null):branch?response?.rating.rank:grades[at-1]?.rank
 let brilliant=!!(g===0&&m&&pos!=null)
 let badgeHTML=g!=null&&!ended?'<b style="left:'+Math.min(94.7,pos%8*12.5+9)+'%;top:'+Math.max(.3,(pos>>3)*12.5-1)+'%;color:#151515;background:'+colors[g]+'">'+symbols[g]+'</b>':''
 let grid=by('board')
@@ -1362,7 +1379,16 @@ if(!moves.length)return
 at=0;reviewAt(0)
 
 }
-by('flip').onclick=()=>{flip=!flip;render();if(summary)advanceSummary()}
+by('flip').onclick=()=>{
+ flip=!flip
+ if(puzzleMode){
+  board(true)
+  if(puzzle?.wrong)markAnswer(puzzle.wrong,false)
+  else if(puzzle?.done&&!puzzle.revealing&&at)markAnswer(moves[at-1],true)
+  return
+ }
+ render();if(summary)advanceSummary()
+}
 const graphRatings=new Set(['Great','Miss','Mistake','Blunder','Brilliant'])
 let graphIndex=0
 function drawGraph(){
@@ -2337,6 +2363,7 @@ const practiceSet=[
 ['00sJb','Q1b2r1k/p2np2p/5bp1/q7/5P2/4B3/PPP3PP/2KR1B1R w - - 1 17','d1d7 a5e1 d7d1 e1e3 c1b1 e3b6',2235,'Fork'],
 ['00sJ9','r3r1k1/p4ppp/2p2n2/1p6/3P1qb1/2NQR3/PPB2PP1/R1B3K1 w - - 5 18','e3g3 e8e1 g1h2 e1c1 a1c1 f4h6 h2g1 h6c1',2671,'Attraction and fork']
 ]
+by('pCoach').prepend(by('coach').querySelector('.mascot').cloneNode(true))
 let puzzle=null,practiceIndex=0,pRequest=0,pTimer,pBusy=true,pAbort,rateLimit=0
 const progressKey='chess-analysis:puzzles:1'
 let pStats={level:1,points:0,solved:0,streak:0,best:0,recent:[]}
@@ -2351,7 +2378,7 @@ for(let u of [root.best,...(root.pv?.[0]===root.best?root.pv.slice(1,5):[])]){
 try{let m=c.move(u);if(!m)break;line.push(m)}catch{break}
 }
 if(!line.length)return []
-return [{id:'review-'+i,fen:played.before,solution:[root.best],lineSAN:line.map(m=>m.san).join(' '),
+return [{id:'review-'+i,fen:played.before,intro:moves[i-1],solution:[root.best],lineSAN:line.map(m=>m.san).join(' '),
 label:'Move '+(Math.floor(i/2)+1)+' · '+labels[g.rank],played,i,line}]
 })
 }
@@ -2386,7 +2413,7 @@ clearTimeout(pTimer)
 let {items,index,name}=training,item=items[index]
 setupPuzzle({...item,label:(index+1)+' of '+items.length+' · '+item.label})
 by('pSource').hidden=true
-feedback((flip?'Black':'White')+' to move','Find Stockfish’s best move for '+name+'.')
+
 }
 function backToGame(reviewLine=false){
 let {saved:r,side,items,index,flip:wasFlipped}=training
@@ -2395,14 +2422,10 @@ flip=wasFlipped;by('mistakeSide').value=String(side)
 if(reviewLine){reviewAt(items[index].i+1);startBest()}else render()
 }
 function finishMistake(){
-pBusy=false;puzzle.done=true
-let item=training.items[training.index],answer=moves.at(-1),same=answer.lan===puzzle.solution[0]
 if(!puzzle.revealing)training.solved.add(training.index)
-feedback(puzzle.revealing?'Solution · '+answer.san:'Correct · '+answer.san,'In the game, '+training.name+' played '+puzzle.played.san+'.')
+feedback(puzzle.revealing?'Solution':'Correct!','','ok')
 puzzleButtons()
-by('pReward').textContent=(same?puzzle.idea+(item.line.length>1?'\nStockfish line · '+puzzle.lineSAN:''):'You found another checkmate.')+'\n\n'+training.solved.size+' of '+training.items.length+' solved'
 }
-
 pStats.practice??={solved:0,streak:0,best:0,recent:[]}
 // Local Elo estimate against the published puzzle rating, one result per puzzle.
 pStats.skill??={value:1200,count:0,seen:[]}
@@ -2415,20 +2438,21 @@ let learner=pStats.skill
 learner.patterns??={}
 learner.form??=[]
 function rateWorld(won){
-if(practiceMode||!puzzle||puzzle.done||puzzle.assisted||!Number.isFinite(puzzle.rating))return
+if(practiceMode||!puzzle||puzzle.previouslyRated||!Number.isFinite(puzzle.rating))return
 let skill=pStats.skill
 if(skill.seen.includes(puzzle.id))return
 let expected=1/(1+10**((puzzle.rating-skill.value)/400))
 puzzle.difference=puzzle.rating-skill.value
 let motif=motifOf(puzzle)
-skill.form=[...skill.form,Number(won)].slice(-6)
+let independent=Number(won&&!puzzle.hints)
+skill.form=[...skill.form,independent].slice(-6)
 if(motif){
  let track=skill.patterns[motif]??={recent:[],last:0}
- track.recent=[...track.recent,Number(won)].slice(-5)
+ track.recent=[...track.recent,independent].slice(-5)
  track.last=skill.count+1
 }
 let k=skill.count<8?115:skill.count<25?64:36
-skill.value=Math.max(100,Math.min(3500,skill.value+k*(Number(won)-expected)))
+skill.value=Math.max(100,Math.min(3500,skill.value+k*(won?(puzzle.hints?-0.22*expected:1-expected):-expected)))
 skill.count++
 skill.seen.push(puzzle.id)
 savePuzzleStats()
@@ -2473,47 +2497,58 @@ function savePuzzleStats(){
 showStats()
 try{localStorage.setItem(progressKey,JSON.stringify(pStats))}catch{}
 }
-function loseStreak(rated=true){
-if(training){if(puzzle)puzzle.assisted=true;return}
-if(rated)rateWorld(false)
-if(puzzle&&!puzzle.assisted&&!puzzle.done){
-puzzle.assisted=true;sessionStats().streak=0;savePuzzleStats()
-}
-}
 function feedback(title,message,tone=''){
 by('pTurn').textContent=title;by('pTurn').dataset.tone=tone
 by('pMessage').textContent=message
 }
 function puzzleButtons(){
-let done=puzzle?.done
-by('pHint').textContent=done?'Retry':'Hint'
-by('pShow').textContent=done?'Analyze position':'Show solution'
-drawProgress()
-by('pNext').textContent=practiceMode&&by('pTheme').value==='daily'?'Back to practice →':done?'Next puzzle →':'Skip puzzle →'
-if(training){
-if(done)by('pShow').textContent='Review line'
-let last=training.index===training.items.length-1
-by('pNext').textContent=last?(done?'Finish · Back to game':'Skip and finish'):done?'Next mistake →':'Skip position →'
+ let done=!!puzzle?.done
+ by('pSource').hidden=!done||!!training
+ by('pHint').hidden=!puzzle||done||pBusy
+ by('pHint').disabled=pBusy||puzzle?.hint>=2
+ by('pNext').hidden=!done
+ by('pNext').textContent=training?(training.index+1===training.items.length?'Back to game':'Next mistake →'):practiceMode&&by('pTheme').value==='daily'?'Back to practice':'Next puzzle →'
+ by('pRetry').hidden=!puzzle?.wrong||puzzle.errors>=3
+ by('pCoach').hidden=!puzzle?.wrong
+ by('pMoves').textContent=done&&puzzle.revealing?puzzle.line.map(m=>m.san).join('  '):''
 }
-by('pHint').disabled=by('pShow').disabled=pBusy
-by('pNext').disabled=!puzzle
-by('pMoves').textContent=moves.map((m,i)=>(m.color==='w'?m.before.split(' ')[5]+'. ':i===0?m.before.split(' ')[5]+'… ':'')+m.san).join(' ')
+function pendingKey(){return practiceMode?'practice:'+by('pTheme').value:'world'}
+function saveAttempt(){
+ if(training||!puzzle||puzzle.done)return
+ pStats.pending??={}
+ pStats.pending[pendingKey()]={data:puzzle.source,errors:puzzle.errors,hints:puzzle.hints,step:puzzle.step}
+ savePuzzleStats()
 }
-function setupPuzzle(data){
-let c=new Chess(data.fen),line=data.solution.map(u=>c.move(u))
-if(!line.length||line.length%2!==1)throw Error('Invalid puzzle')
-puzzle={...data,line,done:false,previouslyRated:!practiceMode&&pStats.skill.seen.includes(data.id),assisted:sessionStats().recent.includes(data.id)||(!practiceMode&&pStats.skill.seen.includes(data.id)),hint:0}
-restartPuzzle()
+function setupPuzzle(data,resume={}){
+ let c=new Chess(data.fen),line=data.solution.map(u=>c.move(u))
+ if(!line.length||line.length%2!==1)throw Error('Invalid puzzle')
+ let errors=resume.errors||0,hints=resume.hints||0,step=resume.step||0
+ let repeat=!training&&(sessionStats().recent.includes(data.id)||!practiceMode&&pStats.skill.seen.includes(data.id))
+ puzzle={...data,source:data,line,step,errors,hints,done:false,previouslyRated:repeat,assisted:!!(errors||hints||repeat),hint:0}
+ saveAttempt()
+ clearTimeout(pTimer);clearMarks();endFlight()
+ selected='';targets=[];drag=null;flip=data.fen.split(' ')[1]==='b'
+ by('pSource').href='https://lichess.org/training/'+encodeURIComponent(data.id)
+ by('pSource').hidden=!!training
+ by('pMeta').textContent=training?data.label:data.label.startsWith('Practice')?data.label:''
+ moves=line.slice(0,step);positions=[data.fen,...moves.map(m=>m.after)];at=step
+ let intro=step?line[step-1]:data.intro
+ if(errors>=3)return showAnswer()
+ if(!intro)return readyToSolve()
+ pBusy=true;puzzle.introducing=true
+ positions[at]=intro.before
+ feedback((intro.color==='w'?'White':'Black')+' to move','')
+ board(true);puzzleButtons()
+ pTimer=setTimeout(()=>{
+  puzzle.introducing=false;positions[at]=intro.after
+  board(true);slide(intro);moveSound(intro,null,false,true)
+  pTimer=setTimeout(readyToSolve,SLIDE_MS+30)
+ },380)
 }
-function restartPuzzle(){
-clearTimeout(pTimer);clearMarks();endFlight()
-puzzle.done=false;puzzle.revealing=false;puzzle.hint=0;pBusy=false
-positions=[puzzle.fen];moves=[];at=0;selected='';targets=[];drag=null;flip=puzzle.fen.split(' ')[1]==='b'
-by('pMeta').textContent=training?puzzle.label:(practiceMode&&puzzle.label.startsWith('Puzzle #')?by('pTheme').selectedOptions[0].textContent:puzzle.label)+(practiceMode?' · '+puzzle.rating+' Elo':'')
-by('pSource').href='https://lichess.org/training/'+encodeURIComponent(puzzle.id)
-by('pSource').hidden=!!training
-feedback((flip?'Black':'White')+' to move','Find the best move.')
-board(true);puzzleButtons()
+function readyToSolve(){
+ pBusy=false
+ feedback((puzzle.fen.split(' ')[1]==='b'?'Black':'White')+' to move','Find the best move.')
+ board(true);puzzleButtons()
 }
 function usePractice(fallback){
 let pool=practiceSet
@@ -2524,12 +2559,11 @@ if(!practiceMode){
 }
 let [id,fen,seq,rating,theme]=pool[practiceIndex++%pool.length]
 let c=new Chess(fen),solution=seq.split(' ')
-c.move(solution.shift())
-setupPuzzle({id,fen:c.fen(),solution,rating,theme,themes:[theme.toLowerCase().replace("discovered attack","discoveredAttack").replace("mate in two","mateIn2")],label:fallback?'Practice · Lichess unavailable':'Practice set'})
+let intro=c.move(solution.shift())
+setupPuzzle({id,intro,fen:c.fen(),solution,rating,theme,themes:[theme.toLowerCase().replace("discovered attack","discoveredAttack").replace("mate in two","mateIn2")],label:fallback?'Practice · Lichess unavailable':'Practice set'})
 }
 async function nextPuzzle(){
 stopTravel()
-lastReward=null
 let id=++pRequest
 clearTimeout(pTimer);pAbort?.abort();clearMarks();endFlight()
 pBusy=true;puzzle=null;drag=null;selected='';targets=[];moves=[];positions=[initialFen];at=0
@@ -2538,6 +2572,8 @@ by('pSource').hidden=true;by('pMeta').textContent=''
 feedback('Loading puzzle…','')
 let theme=practiceMode?by('pTheme').value:'mix',daily=theme==='daily',practice=theme==='practice'
 by('pDifficulty').disabled=daily||practice
+let resume=pStats.pending?.[pendingKey()]
+if(resume)return setupPuzzle(resume.data,resume)
 if(practice||Date.now()<rateLimit)return usePractice(!practice)
 let ctrl=pAbort=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),8500)
 try{
@@ -2557,10 +2593,11 @@ for(let attempt=0;attempt<2;attempt++){
  if(id!==pRequest)return
  if(practiceMode||!pStats.skill.seen.includes(p.id))break
 }
-let c=new Chess()
-for(let san of (Array.isArray(game.pgn)?game.pgn:game.pgn.trim().split(/\s+/)))c.move(san)
+let c=new Chess(),intro
+for(let san of (Array.isArray(game.pgn)?game.pgn:game.pgn.trim().split(/\s+/)))intro=c.move(san)
+if(!intro)throw Error('Missing preceding move')
 let themeText=(p.themes||[]).filter(t=>!['short','long','veryLong','oneMove','crushing','advantage','equality','master','masterVsMaster'].includes(t)).map(t=>t.replace(/([A-Z0-9])/g,' $1').toLowerCase()).slice(0,3).join(' · ')
-setupPuzzle({id:p.id,fen:c.fen(),solution:p.solution,rating:p.rating,themes:p.themes,theme:themeText,label:daily?'Daily puzzle':'Puzzle #'+p.id})
+setupPuzzle({id:p.id,intro,fen:c.fen(),solution:p.solution,rating:p.rating,themes:p.themes,theme:themeText,label:daily?'Daily puzzle':'Puzzle #'+p.id})
 }catch{if(id===pRequest)usePractice(true)}finally{clearTimeout(timeout)}
 }
 function puzzlePly(m,dropped=false){
@@ -2569,66 +2606,119 @@ moves.push(m);positions.push(m.after);at++
 board(true);if(!dropped)slide(m);moveSound(m,null,false,!dropped)
 }
 function finishPuzzle(){
-if(training)return finishMistake()
-let stats=sessionStats()
-if(!puzzle.revealing)rateWorld(true)
-pBusy=false;puzzle.done=true
-let shown=puzzle.revealing,repeat=stats.recent.includes(puzzle.id)||puzzle.previouslyRated
-if(!shown&&!repeat){
-stats.recent=[puzzle.id,...stats.recent].slice(0,1000);stats.solved++
-if(!puzzle.assisted)stats.streak++
-stats.best=Math.max(stats.best,stats.streak);if(!practiceMode)earnPoints();savePuzzleStats()
+ if(puzzle.done)return
+ pBusy=false;puzzle.done=true
+ let shown=puzzle.revealing
+ if(training)return finishMistake()
+ let stats=sessionStats(),repeat=puzzle.previouslyRated||stats.recent.includes(puzzle.id)
+ if(pStats.pending)delete pStats.pending[pendingKey()]
+ if(!repeat){
+  rateWorld(!shown&&!puzzle.errors)
+  if(!shown){
+   stats.recent=[puzzle.id,...stats.recent].slice(0,1000)
+   stats.solved++
+   if(!puzzle.assisted)stats.streak++
+   stats.best=Math.max(stats.best,stats.streak)
+   if(!practiceMode)earnPoints()
+  }
+ }
+ savePuzzleStats()
+ feedback(shown?'Solution': 'Correct!',shown?'Watch for this pattern next time.':'','ok')
+ puzzleButtons()
 }
-feedback(shown?'Solution shown':repeat?'Review complete':puzzle.assisted?'Solved':'Solved on the first try!',puzzle.theme||'Review the line or try another puzzle.','ok')
-puzzleButtons()
+function markAnswer(m,right){
+ let square=by('board').querySelector('[data-square="'+m.to+'"]')
+ square?.classList.add(right?'pRight':'pWrong')
+}
+function explainReply(m,reply,tail=[]){
+ let prefix='After '+m.san+', '+(reply.color==='w'?'White':'Black')+' can play '+reply.san+'. '
+ if(reply.san.endsWith('#'))return prefix+'That’s checkmate. Your king has no escape.'
+ if(reply.to===m.to&&reply.captured&&!reply.flags?.includes('e'))prefix+='Your '+word[m.piece]+' on '+m.to+' can be taken'+(reply.san.endsWith('+')?' with check.':'.')
+ else prefix+=moveIdea(reply,m)
+ if(tail.length)prefix+=' One possible line is '+[reply,...tail].map(t=>t.san).join(' ')+'.'
+ return prefix
+}
+async function explainMiss(m){
+ let box=by('pAdvice'),active=()=>puzzle?.wrong===m
+ let c=new Chess(m.after)
+ if(c.isDraw()){box.textContent=m.san+(c.isStalemate()?' leaves the king with no legal move and no check. That’s stalemate.':' ends the game in a draw.');return}
+ let score=r=>r.san.endsWith('#')?100:(value[r.captured]||0)+(r.san.endsWith('+')?2:0)+(r.promotion?8:0)
+ let reply=c.moves({verbose:true}).sort((a,b)=>score(b)-score(a))[0]
+ box.textContent=reply?explainReply(m,reply):'Look for another move.'
+ if(!reply||reply.san.endsWith('#'))return
+ let engine
+ try{
+  engine=idleEngine;idleEngine=null
+  engine??=await startEngine()
+  if(!active())return
+  let result=await ask(engine.w,['position fen '+m.after,'go depth 11'],'bestmove')
+  if(!active())return
+  let line=(result.pv?.length?result.pv:[result.best]).slice(0,3).map(u=>c.move(u))
+  box.textContent=explainReply(m,line[0],line.slice(1))
+ }catch{engine?.w.terminate();engine=null}
+ finally{if(engine){if(!idleEngine&&puzzleMode)idleEngine=engine;else engine.w.terminate()}}
 }
 function puzzleAttempt(m,dropped){
-if(pBusy||!puzzle||puzzle.done)return
-let expected=puzzle.line[at]
-if(m.lan!==expected.lan&&!m.san.endsWith('#')){
-loseStreak();selected='';targets=[];board(true)
-by('board').querySelector('[data-square="'+m.to+'"]').classList.add('pWrong')
-feedback('Try again',m.san+' misses the solution. Look for another move.','bad')
-clearTimeout(pTimer);pTimer=setTimeout(()=>by('board').querySelector('.pWrong')?.classList.remove('pWrong'),650)
-return
+ if(pBusy||!puzzle||puzzle.done)return
+ clearTimeout(pTimer)
+ let expected=puzzle.line[at]
+ pBusy=true
+ if(m.lan!==expected.lan&&!m.san.endsWith('#')){
+  puzzle.errors++;puzzle.wrong=m;puzzle.assisted=true
+  if(!training&&!puzzle.previouslyRated)sessionStats().streak=0
+  saveAttempt()
+  puzzlePly(m,dropped);markAnswer(m,false)
+  feedback('Not quite',puzzle.errors>=3?'Let’s see the solution in a moment.':'','bad')
+  puzzleButtons();explainMiss(m)
+  if(puzzle.errors>=3)pTimer=setTimeout(showAnswer,5200)
+  return
+ }
+ puzzlePly(m,dropped);markAnswer(m,true)
+ if(at===puzzle.line.length||m.san.endsWith('#'))return finishPuzzle()
+ feedback('Correct!','','ok');puzzleButtons()
+ pTimer=setTimeout(()=>{
+  puzzlePly(puzzle.line[at])
+  puzzle.step=at;saveAttempt()
+  pTimer=setTimeout(readyToSolve,SLIDE_MS+20)
+ },850)
 }
-clearTimeout(pTimer);pBusy=true;puzzlePly(m,dropped)
-if(at===puzzle.line.length||m.san.endsWith('#'))return finishPuzzle()
-feedback('Correct','Opponent is moving…','ok');puzzleButtons()
-pTimer=setTimeout(()=>{
-puzzlePly(puzzle.line[at]);pBusy=false;puzzleButtons()
-feedback('Your move','Find the next move in the line.','ok')
-},540)
+by('pRetry').onclick=()=>{
+ if(!puzzle?.wrong||puzzle.errors>=3)return
+ let m=puzzle.wrong
+ puzzle.wrong=null;moves.pop();positions.pop();at--
+ clearMarks();readyToSolve();slide(m,true)
 }
 by('pHint').onclick=()=>{
-if(puzzle.done){stopTravel();lastReward=null;puzzle.assisted=true;restartPuzzle();return}
-loseStreak();puzzle.hint++;selected='';targets=[];board(true)
-let m=puzzle.line[at]
-for(let square of puzzle.hint>1?[m.from,m.to]:[m.from])by('board').querySelector('[data-square="'+square+'"]').classList.add('pHint')
-feedback('Hint',puzzle.hint===1?'Try moving the piece on '+m.from+'.':'Look at '+m.from+' to '+m.to+'.')
+ if(pBusy||!puzzle||puzzle.done||puzzle.hint>=2)return
+ puzzle.assisted=true;puzzle.hints++;puzzle.hint++
+ if(!training&&!puzzle.previouslyRated)sessionStats().streak=0
+ saveAttempt();selected='';targets=[];board(true)
+ let m=puzzle.line[at]
+ for(let square of puzzle.hint>1?[m.from,m.to]:[m.from])by('board').querySelector('[data-square="'+square+'"]').classList.add('pHint')
+ feedback('Hint',puzzle.hint===1?'Try moving the piece on '+m.from+'.':'Look at '+m.from+' to '+m.to+'.')
+ puzzleButtons()
 }
-by('pShow').onclick=()=>{
-if(training&&puzzle.done)return backToGame(true)
-if(puzzle.done){let fen=puzzle.fen;switchSection(false);temporaryLine=true;setPosition(fen);return}
-loseStreak();clearTimeout(pTimer);pBusy=true;puzzle.revealing=true
-if(!practiceMode)puzzle.previouslyRated=true
-feedback('Solution','Watch the continuation.')
-function showNext(){
-puzzlePly(puzzle.line[at]);puzzleButtons()
-if(at===puzzle.line.length)return finishPuzzle()
-pTimer=setTimeout(showNext,850)
-}
-showNext()
+function showAnswer(){
+ clearTimeout(pTimer);clearMarks();endFlight()
+ puzzle.wrong=null;puzzle.revealing=true;pBusy=true
+ moves=[];at=0;positions=[puzzle.fen]
+ feedback('Solution','Watch the continuation.')
+ board(true);puzzleButtons()
+ function play(){
+  puzzlePly(puzzle.line[at])
+  if(at===puzzle.line.length)return finishPuzzle()
+  pTimer=setTimeout(play,900)
+ }
+ pTimer=setTimeout(play,620)
 }
 by('pNext').onclick=()=>{
-if(training){
-if(training.index+1===training.items.length)return backToGame()
-training.index++;return openMistake()
-}
-
-loseStreak()
-if(practiceMode&&by('pTheme').value==='daily'){by('mapBack').click();return}
-nextPuzzle()
+ if(!puzzle?.done)return
+ if(training){
+  if(training.index+1===training.items.length)return backToGame()
+  training.index++;return openMistake()
+ }
+ if(practiceMode&&by('pTheme').value==='daily'){by('mapBack').click();return}
+ nextPuzzle()
 }
 const worlds=[
 ['Clover Valley','#98dbe8','#fff7c9','#a3d5ac','#6bb690','#89c665','#4c9b62','#267254','#154d41'],
@@ -2645,7 +2735,7 @@ if(!pStats.trailVersion){
  pStats.trailVersion=2
 }
 const region=l=>Math.floor((l-1)/perWorld)
-let mapIndex=0,lastReward=null
+let mapIndex=0
 const worldColors=[
 
 
@@ -2677,7 +2767,7 @@ let icon=scene%3===1?'<g transform="translate(-26 -30) scale(1.1)" stroke="curre
 let rings=[0,1,2].map(i=>'<ellipse rx="'+(59+i*12)+'" ry="'+(46+i*10)+'" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".2"/>').join('')
 return '<g class="contours" transform="translate('+x+' 92) rotate('+(scene%2?15:-15)+')" color="#fff9e6">'+rings+'</g><g transform="translate('+x+' 92) scale(.85)" color="#fff9e6" fill="currentColor" opacity=".36">'+icon+'</g>'
 }
-function worldScene(scene,total){
+function worldScene(scene,total,shown=pStats.level){
 let index=Math.floor(scene/scenesPerWorld),part=scene%scenesPerWorld,k=index%worlds.length
 let [base,light,deep]=worldColors[k],title=worlds[k][0],first=scene*tilesPerScene+1
 function point(i){
@@ -2688,7 +2778,7 @@ let svg='<svg viewBox="0 0 360 288" aria-hidden="true"'
 let art=svg+'>'+landmark(k,scene)+'</svg>'+svg+' class="mapTrail">'
 let tiles='',buttons=''
 for(let i=0;i<tilesPerScene;i++){
-let level=first+i,done=level<pStats.level,active=level===pStats.level
+let level=first+i,done=level<shown,active=level===shown
 let [x,y]=point(i)
 if(scene!==total-1||i!==tilesPerScene-1){
 let [prev]=point(i-1),[next,ny]=point(i+1),[after]=point(i+2)
@@ -2712,13 +2802,13 @@ by('worldNumber').textContent='World '+(index+1)+' · Levels '+(index*perWorld+1
 by('terrain').dataset.world=index
 
 
-if(by('puzzlePanel').hidden)refreshMap()
+if(by('puzzlePanel').hidden&&!replaying)refreshMap()
 }
 function scenery(index,level=pStats.level){
 let terrain=by('terrain'),count=Math.max(worlds.length,region(pStats.level)+2)
 terrain.style.setProperty("--north",worldEdge(count));terrain.style.setProperty("--south",worldEdge(0))
 let total=count*scenesPerWorld
-terrain.innerHTML=Array.from({length:total},(_,i)=>worldScene(total-1-i,total)).join('')
+terrain.innerHTML=Array.from({length:total},(_,i)=>worldScene(total-1-i,total,level)).join('')
 terrain.dataset.level=level
 terrain.scrollTop=levelScroll(terrain,level)
 showWorld(index)
@@ -2733,7 +2823,7 @@ function levelScroll(t,level){
 function worldStep(t){return (t.scrollHeight-t.clientHeight)/(t.childElementCount-1)}
 by('terrain').addEventListener('scroll',e=>{
 let t=e.currentTarget
-if(!t.clientHeight||!t.childElementCount)return
+if(replaying||!t.clientHeight||!t.childElementCount)return
 let last=t.childElementCount-1
 let scene=Math.max(0,Math.min(last,last-Math.round(t.scrollTop/worldStep(t))))
 let index=Math.floor(scene/scenesPerWorld)
@@ -2742,7 +2832,7 @@ if(Number(t.dataset.world)!==index)showWorld(index)
 },{passive:true})
 window.addEventListener('resize',()=>{
  let t=by('terrain')
- if(!travelFrame&&t.clientHeight&&t.childElementCount&&Number(t.dataset.world)===region(pStats.level))t.scrollTop=levelScroll(t,pStats.level)
+ if(!replaying&&!travelFrame&&t.clientHeight&&t.childElementCount&&Number(t.dataset.world)===region(pStats.level))t.scrollTop=levelScroll(t,pStats.level)
 })
 function returnToLevel(){
 let t=by('terrain')
@@ -2785,7 +2875,7 @@ by(isPuzzle?'puzzleLink':'analysisLink').setAttribute('aria-current','page')
 function stopPuzzles(){
 stopTravel()
 pRequest++;pAbort?.abort();clearTimeout(pTimer);pBusy=true
-if(puzzle&&!puzzle.done)loseStreak(false)
+
 if(training){training=null;practiceMode=false;by('journey').classList.remove('training')}
 puzzle=null
 }
@@ -2810,6 +2900,20 @@ by('positionHome').onclick=()=>switchSection(false)
 by('clearLine').onclick=()=>{eraseLine();render()}
 window.addEventListener('popstate',()=>switchSection(new URLSearchParams(location.search).has('puzzles'),false))
 function paintLevel(l,points){
+let link=by('terrain').querySelector('[data-link="'+l+'"]')
+if(link){
+ let trace=link.parentNode.querySelector('.partialTrail')
+ if(!trace){
+  trace=link.cloneNode(false);trace.removeAttribute('data-link')
+  trace.classList.add('partialTrail')
+  trace.setAttribute('stroke','#ffe4a2');trace.setAttribute('stroke-width','4')
+  trace.setAttribute('opacity','1');trace.setAttribute('pathLength','100')
+  trace.setAttribute('stroke-dasharray','100 100')
+  trace.style.strokeDashoffset='100'
+  link.after(trace)
+ }
+ trace.style.strokeDashoffset=String(points?78-56*points/goal(l):100)
+}
 by('levelTitle').textContent='Level '+l
 by('mapProgress').textContent=pStats.streak>=2?pStats.streak+' in a row':''
 let bars=by('levelBars')
@@ -2833,7 +2937,7 @@ by('mapProgress').textContent=locked?'After level '+mapIndex*perWorld:perWorld+'
 by('levelBars').replaceChildren()
 }
 by('levelHelp').textContent=here?'Scroll up to explore. Tough solves and first-try streaks move you further.':'Your current level is in '+worlds[region(l)%worlds.length][0]+'.'
-by('startPuzzles').textContent=here?'Solve puzzles':'Return to level '+l+''
+by('startPuzzles').textContent=here?(pStats.pending?.world?'Resume puzzle':'Solve puzzles'):'Return to level '+l+''
 }
 function configurePuzzles(){
 let fixed=practiceMode&&['daily','practice'].includes(by('pTheme').value)
@@ -2841,6 +2945,7 @@ by('pDifficulty').disabled=fixed
 by('eloNote').textContent=fixed?'This set has fixed ratings.':'Elo targets are approximate.'
 }
 function chooseMode(advanced){
+stopTravel()
 practiceMode=advanced
 by('journey').classList.toggle('campaign',!advanced)
 by('skillBox').hidden=advanced;by('skillBox').open=false
@@ -2853,11 +2958,11 @@ by('advancedPuzzles').setAttribute('aria-pressed',String(advanced))
 by('worldCard').hidden=advanced
 by('themeChoice').hidden=by('practiceHeader').hidden=!advanced
 if(advanced)by('startPuzzles').textContent='Start practice →'
-else scenery(mapIndex)
+else {scenery(mapIndex);recapJourney()}
 configurePuzzles();showStats()
 }
 function showMapScreen(advanced=false){
-stopPuzzles();lastReward=null
+stopPuzzles();clearMarks();endFlight();selected='';targets=[];drag=null;flip=false;moves=[];positions=[initialFen];at=0;board(true)
 document.body.classList.add('onMap')
 by('journey').hidden=by('setup').hidden=by('modePick').hidden=false
 by('puzzlePanel').hidden=true
@@ -2873,6 +2978,7 @@ by('advancedPuzzles').onclick=()=>chooseMode(true)
 by('pTheme').onchange=configurePuzzles
 by('mapBack').onclick=()=>{if(training)return backToGame();showMapScreen(practiceMode);window.scrollTo(0,0)}
 by('startPuzzles').onclick=()=>{
+if(replaying){stopTravel();mapIndex=region(pStats.level)}
 if(!practiceMode&&mapIndex!==region(pStats.level)){returnToLevel();return}
 pStats.difficulty=by('pDifficulty').value;savePuzzleStats()
 document.body.classList.remove('onMap')
@@ -2880,14 +2986,44 @@ by('startPuzzles').hidden=by('modePick').hidden=by('setup').hidden=by('levelHelp
 by('skillBox').open=false
 by('puzzlePanel').hidden=false
 by('practiceHeader').hidden=true
-by('mapBack').textContent=practiceMode?'‹ Practice settings':'‹ Puzzle settings'
-if(!practiceMode)scenery(mapIndex)
+by('mapBack').textContent=practiceMode?'‹ Practice settings':'‹ Back to map'
+by('worldCard').hidden=true
 nextPuzzle();window.scrollTo(0,0)
 }
-let travelFrame=0
+let travelFrame=0,recapTimer=0,replaying=false
 function stopTravel(){
- cancelAnimationFrame(travelFrame)
- travelFrame=0
+ cancelAnimationFrame(travelFrame);clearTimeout(recapTimer)
+ travelFrame=0;replaying=false
+ by('terrain').classList.remove('replaying')
+}
+function recapJourney(){
+ let start=pStats.trip
+ if(!start||practiceMode)return
+ delete pStats.trip;savePuzzleStats()
+ let t=by('terrain'),l=start.level
+ function finish(){
+  stopTravel()
+  mapIndex=region(pStats.level)
+  scenery(mapIndex)
+  by('levelHelp').textContent=(start.level<pStats.level?'Level '+pStats.level+' reached! ':'')+start.solved+' puzzle'+(start.solved===1?'':'s')+' solved'+(start.hard?' · Challenge bonus':'')+(start.streak?' · Streak bonus':'')+'.'
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)celebrateTile(t)
+ }
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return finish()
+ replaying=true;t.classList.add('replaying')
+ by('levelHelp').textContent='Your journey'
+ by('startPuzzles').textContent='Solve puzzles'
+ function step(){
+  scenery(region(l),l)
+  paintLevel(l,l===start.level?start.points:0)
+  recapTimer=setTimeout(()=>{
+   paintLevel(l,l===pStats.level?pStats.points:goal(l))
+   recapTimer=setTimeout(()=>{
+    if(l===pStats.level)return finish()
+    moveUp(l,()=>{l++;step()},Math.min(2.8,1+(pStats.level-start.level-1)*.25))
+   },520)
+  },100)
+ }
+ step()
 }
 function celebrateTile(t){
  let tile=t.querySelector('[data-level="'+pStats.level+'"]')
@@ -2904,17 +3040,11 @@ function celebrateTile(t){
   burst.onfinish=()=>star.remove()
  }
 }
-function moveUp(level){
+function moveUp(level,settle,speed=1){
  let t=by('terrain'),link=t.querySelector('[data-link="'+level+'"]'),pawn=t.querySelector('[data-level="'+level+'"]')
  let reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
- function settle(){
-  travelFrame=0
-  mapIndex=region(pStats.level)
-  scenery(mapIndex)
-  paintLevel(pStats.level,pStats.points)
-  if(!reduced)celebrateTile(t)
- }
  if(reduced||!link||!pawn)return settle()
+ link.parentNode.querySelector('.partialTrail')?.remove()
  let light=link.cloneNode(false),length=link.getTotalLength()
  light.setAttribute('stroke','#ffe19d')
  light.setAttribute('stroke-width','4')
@@ -2928,7 +3058,7 @@ function moveUp(level){
  let start=performance.now(),from=levelScroll(t,level),to=levelScroll(t,level+1)
  let ease=n=>{n=Math.min(1,Math.max(0,n));return n*n*(3-2*n)}
  function frame(now){
-  let ms=now-start
+  let ms=(now-start)*speed
   if(ms>=1490)return settle()
   let pos=link.getPointAtLength(length*ease((ms-500)/890))
   light.setAttribute('stroke-dashoffset',length*(1-ease((ms-160)/790)))
@@ -2938,40 +3068,19 @@ function moveUp(level){
  }
  travelFrame=requestAnimationFrame(frame)
 }
-function drawProgress(){
- if(practiceMode){by('pReward').textContent='';return}
- let reward=lastReward,l=reward?.cleared&&!reward.started?reward.level:pStats.level
- if(travelFrame)return
- if(Number(by('terrain').dataset.level)!==l){mapIndex=region(l);scenery(mapIndex,l)}
- paintLevel(l,l!==pStats.level?goal(l):pStats.points)
- by('pReward').textContent=reward?.message||''
- if(reward?.cleared&&!reward.started){
-  reward.started=true
-  moveUp(l)
- }else if(reward&&!reward.started){
-  reward.started=true
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-   let tile=by('terrain').querySelector('[data-level="'+l+'"]')
-   tile?.classList.add('arrival')
-   tile?.addEventListener('animationend',()=>tile.classList.remove('arrival'),{once:true})
-  }
- }
-}
 function earnPoints(){
  let level=pStats.level,clean=!puzzle.assisted
  let gap=puzzle.difference??0
  let tough=clean&&gap>=125
  let bonus=clean?Math.min(75,Math.max(0,pStats.streak-1)*15):0
- let gain=clean?100+bonus+(gap>=300?90:tough?45:0):35
+ let gain=clean?100+bonus+(gap>=300?90:tough?45:0):puzzle.errors?Math.max(15,35-5*puzzle.hints):Math.max(50,80-10*puzzle.hints)
+ let trip=pStats.trip??={level,points:pStats.points,solved:0,hard:false,streak:false}
+ trip.solved++
+ trip.hard||=tough;trip.streak||=bonus>0
  pStats.points+=gain
  let cleared=pStats.points>=goal(level)
  if(cleared){pStats.points-=goal(level);pStats.level++}
- let tags=[]
- if(cleared)tags.push(level%perWorld===0?'World complete!':'Level '+level+' complete!')
- if(tough)tags.push(gap>=300?'Expert bonus':'Challenge bonus')
- if(bonus)tags.push('Streak bonus')
- if(!clean&&!cleared)tags.push('Partial progress')
- lastReward={level,gain,cleared,message:tags.join(' · ')}
+
 }
 
 setSection(puzzleMode)
