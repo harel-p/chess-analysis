@@ -60,6 +60,31 @@ try {
   await click('#start')
   await click('[data-nav="next"]')
   await click('[data-nav="last"]')
+  for (const [result, winner, loser] of [
+    ['1-0', 'e1', 'e8'],
+    ['0-1', 'e8', 'e1'],
+  ]) {
+    await click('#paste')
+    await page.fill(
+      '#pgn',
+      `[Result "${result}"]\n[Termination "Won by resignation"]\n\n1. e4 e5 ${result}`,
+    )
+    await click('#import')
+    await page.waitForSelector('#start:enabled', { timeout: 30000 })
+    const win = page.locator(`#board [data-square="${winner}"].victor [aria-label="Winner"] svg`)
+    const loss = page.locator(
+      `#board [data-square="${loser}"].defeated [aria-label="Resigned"] svg`,
+    )
+    assert((await win.isVisible()) && (await loss.isVisible()))
+    await click('#flip')
+    assert((await win.isVisible()) && (await loss.isVisible()))
+    await click('#start')
+    assert.equal(await page.locator('#board .seal').count(), 0)
+    await click('[data-nav="last"]')
+    await loss.waitFor({ state: 'visible' })
+    await click('[data-nav="prev"]')
+    assert.equal(await page.locator('#board .seal').count(), 0)
+  }
   await click('#puzzleLink')
   await page.waitForSelector('#terrain .mapHit')
   await page.locator('#terrain').evaluate((el) => (el.scrollTop -= 780))
