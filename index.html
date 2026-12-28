@@ -8048,6 +8048,7 @@ POSSIBILITY OF SUCH DAMAGE.
     } else if (m.promotion) ring(t + 0.062, 710, 1350, 0.32, 0.11);
   }
   var crown = '<svg viewBox="0 0 28 24" aria-hidden="true"><path fill="currentColor" d="m2 5 7 6 5-10 5 10 7-6-3 13H5zm3 15h18v3H5z"/></svg>';
+  var resignationFlag = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M5 3a1 1 0 0 0-2 .3v17.4a1 1 0 0 0 2 0V3zM7 4c5-4 8 3 14-1v11c-6 4-9-3-14 1z"/></svg>';
   var lastBoard = "";
   var flagClock = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></svg>';
   var timedOut = false;
@@ -8093,12 +8094,12 @@ POSSIBILITY OF SUCH DAMAGE.
         (f) => f.split(" ").slice(0, 4).join(" ") === id
       ).length >= 3 ? "Repetition" : "");
     }
-    let mate = !!m?.san.endsWith("#") || !!(home && Chess && !m && new Chess(currentFen()).isCheckmate()), flag = !mate && finalFlag(), ended = drawn || mate || flag, win = mate ? currentFen().split(" ")[1] === "b" ? 0 : 1 : finalWinner;
+    let mate = !!m?.san.endsWith("#") || !!(home && Chess && !m && new Chess(currentFen()).isCheckmate()), flag = !mate && finalFlag(), resignation = !home && !puzzleMode && !mate && !flag && finalWinner !== -1 && currentReview?.resigned, ended = drawn || mate || flag || resignation, defeatLabel = flag ? "Out of time" : mate ? "Checkmate" : resignation ? "Resigned" : "Lost", defeatIcon = flag ? flagClock : resignation ? resignationFlag : "#", win = mate ? currentFen().split(" ")[1] === "b" ? 0 : 1 : finalWinner;
     for (let j = 0; j < 64; j++) {
       let i = flip ? 63 - j : j, x = i % 8, y = i >> 3, s = files[x] + (8 - y);
       if (m?.to === s) pos = j;
       let royal = ended && cells[i].toLowerCase() === "k", won = royal && cells[i] === (win ? "k" : "K");
-      html += '<div data-square="' + s + '" class="sq ' + (royal ? drawn ? "drawn " : won ? "victor " : "defeated " : "") + (selected === s ? "pick " : "") + (targets.includes(s) ? "target " : "") + ((x + y) % 2 ? "odd " : "") + ([m?.from, m?.to].includes(s) ? "last" : "") + '">' + (j % 8 ? "" : "<i>" + s[1] + "</i>") + (j < 56 ? "" : "<u>" + s[0] + "</u>") + (cells[i] === "." ? "" : piece(cells[i])) + (royal ? '<span class="seal" aria-label="' + (drawn ? "Draw · " + drawn : won ? "Winner" : flag ? "Out of time" : "Checkmate") + '">' + (drawn ? "½" : won ? crown : flag ? flagClock : "#") + "</span>" : "") + "</div>";
+      html += '<div data-square="' + s + '" class="sq ' + (royal ? drawn ? "drawn " : won ? "victor " : "defeated " : "") + (selected === s ? "pick " : "") + (targets.includes(s) ? "target " : "") + ((x + y) % 2 ? "odd " : "") + ([m?.from, m?.to].includes(s) ? "last" : "") + '">' + (j % 8 ? "" : "<i>" + s[1] + "</i>") + (j < 56 ? "" : "<u>" + s[0] + "</u>") + (cells[i] === "." ? "" : piece(cells[i])) + (royal ? '<span class="seal" aria-label="' + (drawn ? "Draw · " + drawn : won ? "Winner" : defeatLabel) + '">' + (drawn ? "½" : won ? crown : defeatIcon) + "</span>" : "") + "</div>";
     }
     let g = puzzleMode ? null : preview ? preview.index === 1 ? 2 : null : branch ? response?.rating.rank : grades[at - 1]?.rank;
     let brilliant = !!(m && (g === 0 || puzzleMode && puzzle?.awards?.includes(m.after) || home && !puzzleMode && liveAward === m.after));
@@ -8136,7 +8137,7 @@ POSSIBILITY OF SUCH DAMAGE.
     ["bottomP", "topP"].forEach((id, j) => {
       let i = j ^ flip;
       by(id).className = "player " + (i ? "dark" : "");
-      let markup = (home ? "" : portrait(i)) + '<span class="grow name">' + profileLink(source, users[i], names[i]) + "</span>" + (drawn ? '<small class="verdict split">½ ' + (j ? "Draw" : drawn) + "</small>" : win !== -1 ? i === win ? '<small class="verdict">' + crown + "Winner</small>" : '<small class="verdict defeat">' + (flag ? "Out of time" : mate ? "Checkmate" : "Lost") + "</small>" : j ? "" : "<small>" + esc(result) + "</small>") + clockHTML(i);
+      let markup = (home ? "" : portrait(i)) + '<span class="grow name">' + profileLink(source, users[i], names[i]) + "</span>" + (drawn ? '<small class="verdict split">½ ' + (j ? "Draw" : drawn) + "</small>" : win !== -1 ? i === win ? '<small class="verdict">' + crown + "Winner</small>" : '<small class="verdict defeat">' + defeatLabel + "</small>" : j ? "" : "<small>" + esc(result) + "</small>") + clockHTML(i);
       if (by(id)._player !== markup) {
         by(id).innerHTML = markup;
         by(id)._player = markup;
@@ -9318,6 +9319,9 @@ POSSIBILITY OF SUCH DAMAGE.
     let sides = game ? [game.white, game.black].map(({ username, rating, result: result2 }) => ({ username, rating, result: result2 })) : null;
     currentReview = sample ? null : {
       pgn: pgn2,
+      resigned: [game?.white.result, game?.black.result, game?.status].some(
+        (cause) => /^(resign|resigned|resignation)$/i.test(cause)
+      ) || /\bresign(?:s|ed|ation)?\b/i.test(h.Termination || ""),
       players,
       black,
       origin: source,
