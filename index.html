@@ -485,6 +485,32 @@ header{gap:14px;padding-inline:2.5vw}
 #refreshNote{display:block;color:var(--muted);font-size:.82rem;line-height:1.4;margin:6px 0}
 #month{flex:none}
 @media(max-width:490px){#refreshGames span{display:none}#modal>.row{gap:5px}}
+/* Keep decisions above the trail, including on narrow screens. */
+.puzzling:not(.onMap) #journey.campaign #puzzlePanel{order:-3}
+.puzzling:not(.onMap) #journey.campaign .pTotals{order:-2;margin:4px 0}
+.puzzling:not(.onMap) #journey.campaign #skillBox{order:-1}
+#journey.campaign #levelBars .levelTrack{height:6px;border-radius:9px;background:#fff3;overflow:hidden}
+#journey.campaign #levelBars i.earned{height:100%;flex:none;width:100%;transform-origin:left;transition:transform .55s cubic-bezier(.2,.7,.2,1);background:#a7e1b7}
+#journey.campaign #mapProgress{font-size:.78rem;color:#c1e9ce}
+#journey.campaign #pReward{font-size:.89rem}
+#journey.campaign #pFeedback{display:flex;flex-direction:column;gap:2px}
+#journey.campaign #pMessage{margin:0}
+.puzzling:not(.onMap) #journey.campaign #pMeta{font-size:.78rem;color:var(--muted)}
+#terrain .moving{z-index:3}
+#terrain .lit{filter:drop-shadow(0 0 4px #ffd472)}
+#terrain .trailSpark{fill:#fff0ad;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+#terrain .beacon{animation:mapPulse 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+#terrain .arrival{animation:arrive .85s ease-out;transform-box:fill-box;transform-origin:center}
+#terrain .contours{animation:mapBreathe 7s ease-in-out infinite alternate}
+#terrain .worldScene:nth-child(even) .contours{animation-delay:-4s}
+#journey.campaign #pReward:not(:empty){animation:rewardIn .35s ease-out}
+@keyframes mapPulse{0%,100%{opacity:.85;transform:scale(1.13)}50%{opacity:.35;transform:scale(1.32)}}
+@keyframes mapBreathe{from{opacity:.45}to{opacity:1}}
+@keyframes arrive{0%{scale:.86;filter:drop-shadow(0 0 12px #ffe391)}32%{scale:1.13;filter:drop-shadow(0 0 6px #ffde85)}100%{scale:1}}
+@keyframes rewardIn{from{opacity:0;transform:translateY(4px)}}
+}
+@media(prefers-reduced-motion:reduce){#journey.campaign #levelBars i.earned{transition:none}}
 </style>
 <header><a class="brand" href="./" title="Reset to the starting position"><svg viewBox="0 0 36 40" aria-hidden="true"><path d="M2 35h32v4H2zM4 33v-5l10-9-6 3-6-4L13 5V0l7 4C30 6 34 16 32 33H20c3-12 2-17-1-20 1 8-1 14-6 20z"/><circle cx="13" cy="11" r="1.8" fill="#f7f5ed"/></svg><span>chess analysis<span class="period">.</span></span></a><div class="grow"></div>
 <nav class="sections" aria-label="Sections"><a href="./" id="analysisLink">Analysis</a><a id="puzzleLink" href="?puzzles"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h6a3 3 0 1 1 6 0h5v6a3 3 0 1 1 0 6v4h-6a3 3 0 1 0-6 0H3v-6a3 3 0 1 0 0-6Z"/></svg>Puzzles</a></nav>
@@ -533,7 +559,7 @@ header{gap:14px;padding-inline:2.5vw}
 <div class="pTotals"><span><b id="pSolved">0</b>Solved</span><span><b id="pStreak">0</b>First-try streak</span><span><b id="pBest">0</b>Best streak</span></div>
 <details id="skillBox"><summary>My puzzle rating</summary>
 <strong id="myRating"></strong><span id="myCalibration"></span>
-This browser estimates your Elo from your first attempt at each new world puzzle. A miss, hint, solution or skip counts once. Practice and retries do not affect it.
+First attempts guide your difficulty. You’ll revisit familiar tactics at different strengths, with easier rounds mixed in. A miss, hint, solution or skip counts once. Practice and retries do not affect it.
 </details>
 </div>
 <div id="intro">
@@ -2380,20 +2406,55 @@ by('pReward').textContent=(same?puzzle.idea+(item.line.length>1?'\nStockfish lin
 pStats.practice??={solved:0,streak:0,best:0,recent:[]}
 // Local Elo estimate against the published puzzle rating, one result per puzzle.
 pStats.skill??={value:1200,count:0,seen:[]}
+// Track a short rolling history for each motif separately from overall Elo.
+const motifs=['fork','pin','skewer','discoveredAttack','attraction','deflection','backRankMate','hangingPiece','doubleCheck','sacrifice','mateIn1','mateIn2','endgame']
+function motifOf(p){
+ return motifs.find(m=>p.themes?.includes(m))||''
+}
+let learner=pStats.skill
+learner.patterns??={}
+learner.form??=[]
 function rateWorld(won){
 if(practiceMode||!puzzle||puzzle.done||puzzle.assisted||!Number.isFinite(puzzle.rating))return
 let skill=pStats.skill
 if(skill.seen.includes(puzzle.id))return
 let expected=1/(1+10**((puzzle.rating-skill.value)/400))
-let k=skill.count<8?192:skill.count<25?72:36
+puzzle.difference=puzzle.rating-skill.value
+let motif=motifOf(puzzle)
+skill.form=[...skill.form,Number(won)].slice(-6)
+if(motif){
+ let track=skill.patterns[motif]??={recent:[],last:0}
+ track.recent=[...track.recent,Number(won)].slice(-5)
+ track.last=skill.count+1
+}
+let k=skill.count<8?115:skill.count<25?64:36
 skill.value=Math.max(100,Math.min(3500,skill.value+k*(Number(won)-expected)))
 skill.count++
 skill.seen.push(puzzle.id)
 savePuzzleStats()
 }
-function worldDifficulty(){
-let index=Math.max(0,Math.min(4,Math.round((pStats.skill.value-900)/300)))
-return ['easiest','easier','normal','harder','hardest'][index]
+function worldPlan(){
+ let {value,count,patterns,form}=pStats.skill
+ let miss=form.slice(-2).join('')==='00'
+ let recovery=miss||form.length>=4&&form.slice(-4).reduce((a,b)=>a+b,0)<=1
+ let check=count>=4&&count%5===4
+ let streak=pStats.streak
+ let theme='mix',bias=0
+ // Revisit a tactic after intervening puzzles. A single lucky solve never promotes it.
+ let options=Object.entries(patterns).filter(([key,t])=>motifs.includes(key)&&count-t.last>=1&&count-t.last<=14)
+ let proven=options.filter(([,t])=>t.recent.length>=2&&t.recent.slice(-2).every(Boolean))
+ if(proven.length&&!check&&!recovery&&count%2===0)options=proven
+ if(options.length&&(check||count%3===2||recovery||(proven.length&&count%2===0))){
+   let [key,t]=options.sort((a,b)=>a[1].last-b[1].last)[0]
+   theme=key
+   let recent=t.recent.slice(-2)
+   if(recent.length>=2&&recent.every(Boolean))bias=170
+   else if(!recent.at(-1))bias=-140
+ }
+ let offset=recovery?-260:check?-180:Math.min(280,bias+Math.min(210,Math.max(0,streak-1)*60))
+ let target=value+offset
+ let bucket=Math.min(4,Math.max(0,Math.round((target-900)/300)))
+ return {theme,difficulty:['easiest','easier','normal','harder','hardest'][bucket],target}
 }
 function displaySkill(){
 let skill=pStats.skill
@@ -2428,7 +2489,7 @@ let done=puzzle?.done
 by('pHint').textContent=done?'Retry':'Hint'
 by('pShow').textContent=done?'Analyze position':'Show solution'
 drawProgress()
-by('pNext').textContent=lastReward?.cleared?'Continue to map →':practiceMode&&by('pTheme').value==='daily'?'Back to practice →':done?'Next puzzle →':'Skip puzzle →'
+by('pNext').textContent=practiceMode&&by('pTheme').value==='daily'?'Back to practice →':done?'Next puzzle →':'Skip puzzle →'
 if(training){
 if(done)by('pShow').textContent='Review line'
 let last=training.index===training.items.length-1
@@ -2441,7 +2502,7 @@ by('pMoves').textContent=moves.map((m,i)=>(m.color==='w'?m.before.split(' ')[5]+
 function setupPuzzle(data){
 let c=new Chess(data.fen),line=data.solution.map(u=>c.move(u))
 if(!line.length||line.length%2!==1)throw Error('Invalid puzzle')
-puzzle={...data,line,done:false,assisted:sessionStats().recent.includes(data.id),hint:0}
+puzzle={...data,line,done:false,previouslyRated:!practiceMode&&pStats.skill.seen.includes(data.id),assisted:sessionStats().recent.includes(data.id)||(!practiceMode&&pStats.skill.seen.includes(data.id)),hint:0}
 restartPuzzle()
 }
 function restartPuzzle(){
@@ -2455,12 +2516,19 @@ feedback((flip?'Black':'White')+' to move','Find the best move.')
 board(true);puzzleButtons()
 }
 function usePractice(fallback){
-let [id,fen,seq,rating,theme]=practiceSet[practiceIndex++%practiceSet.length]
+let pool=practiceSet
+if(!practiceMode){
+ let fresh=pool.filter(([key])=>!pStats.skill.seen.includes(key))
+ let target=worldPlan().target
+ if(fresh.length)pool=fresh.sort((a,b)=>Math.abs(a[3]-target)-Math.abs(b[3]-target)).slice(0,1)
+}
+let [id,fen,seq,rating,theme]=pool[practiceIndex++%pool.length]
 let c=new Chess(fen),solution=seq.split(' ')
 c.move(solution.shift())
-setupPuzzle({id,fen:c.fen(),solution,rating,theme,label:fallback?'Practice · Lichess unavailable':'Practice set'})
+setupPuzzle({id,fen:c.fen(),solution,rating,theme,themes:[theme.toLowerCase().replace("discovered attack","discoveredAttack").replace("mate in two","mateIn2")],label:fallback?'Practice · Lichess unavailable':'Practice set'})
 }
 async function nextPuzzle(){
+stopTravel()
 lastReward=null
 let id=++pRequest
 clearTimeout(pTimer);pAbort?.abort();clearMarks();endFlight()
@@ -2473,16 +2541,26 @@ by('pDifficulty').disabled=daily||practice
 if(practice||Date.now()<rateLimit)return usePractice(!practice)
 let ctrl=pAbort=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),8500)
 try{
-let endpoint=daily?'daily':'next?'+new URLSearchParams({angle:theme,difficulty:practiceMode?by('pDifficulty').value:worldDifficulty()})
-let r=await fetch('https://lichess.org/api/puzzle/'+endpoint,{signal:ctrl.signal,cache:'no-store',headers:{Accept:'application/json'}})
-if(r.status===429)rateLimit=Date.now()+61000
-if(!r.ok)throw Error()
-let {game,puzzle:p}=await r.json()
-if(id!==pRequest)return
+let plan=practiceMode?{theme,difficulty:by('pDifficulty').value}:worldPlan()
+let game,p
+// Allow one replacement for a repeat or unavailable theme. Respect API cooldowns.
+for(let attempt=0;attempt<2;attempt++){
+ let endpoint=daily?'daily':'next?'+new URLSearchParams({angle:attempt?'mix':plan.theme,difficulty:plan.difficulty})
+ let r=await fetch('https://lichess.org/api/puzzle/'+endpoint,{signal:ctrl.signal,cache:'no-store',headers:{Accept:'application/json'}})
+ if(id!==pRequest)return
+ if(r.status===429){rateLimit=Date.now()+61000;throw Error()}
+ if(!r.ok){
+   if(!attempt&&!practiceMode&&plan.theme!=='mix'&&[400,404,422].includes(r.status))continue
+   throw Error()
+ }
+ ;({game,puzzle:p}=await r.json())
+ if(id!==pRequest)return
+ if(practiceMode||!pStats.skill.seen.includes(p.id))break
+}
 let c=new Chess()
 for(let san of (Array.isArray(game.pgn)?game.pgn:game.pgn.trim().split(/\s+/)))c.move(san)
 let themeText=(p.themes||[]).filter(t=>!['short','long','veryLong','oneMove','crushing','advantage','equality','master','masterVsMaster'].includes(t)).map(t=>t.replace(/([A-Z0-9])/g,' $1').toLowerCase()).slice(0,3).join(' · ')
-setupPuzzle({id:p.id,fen:c.fen(),solution:p.solution,rating:p.rating,theme:themeText,label:daily?'Daily puzzle':'Puzzle #'+p.id})
+setupPuzzle({id:p.id,fen:c.fen(),solution:p.solution,rating:p.rating,themes:p.themes,theme:themeText,label:daily?'Daily puzzle':'Puzzle #'+p.id})
 }catch{if(id===pRequest)usePractice(true)}finally{clearTimeout(timeout)}
 }
 function puzzlePly(m,dropped=false){
@@ -2495,13 +2573,13 @@ if(training)return finishMistake()
 let stats=sessionStats()
 if(!puzzle.revealing)rateWorld(true)
 pBusy=false;puzzle.done=true
-let shown=puzzle.revealing,repeat=stats.recent.includes(puzzle.id)
+let shown=puzzle.revealing,repeat=stats.recent.includes(puzzle.id)||puzzle.previouslyRated
 if(!shown&&!repeat){
 stats.recent=[puzzle.id,...stats.recent].slice(0,1000);stats.solved++
 if(!puzzle.assisted)stats.streak++
 stats.best=Math.max(stats.best,stats.streak);if(!practiceMode)earnPoints();savePuzzleStats()
 }
-feedback(shown?'Solution shown':repeat?'Solved again':puzzle.assisted?'Solved':'Solved on the first try!',puzzle.theme||'Review the line or try another puzzle.','ok')
+feedback(shown?'Solution shown':repeat?'Review complete':puzzle.assisted?'Solved':'Solved on the first try!',puzzle.theme||'Review the line or try another puzzle.','ok')
 puzzleButtons()
 }
 function puzzleAttempt(m,dropped){
@@ -2523,7 +2601,7 @@ feedback('Your move','Find the next move in the line.','ok')
 },540)
 }
 by('pHint').onclick=()=>{
-if(puzzle.done){lastReward=null;puzzle.assisted=true;restartPuzzle();return}
+if(puzzle.done){stopTravel();lastReward=null;puzzle.assisted=true;restartPuzzle();return}
 loseStreak();puzzle.hint++;selected='';targets=[];board(true)
 let m=puzzle.line[at]
 for(let square of puzzle.hint>1?[m.from,m.to]:[m.from])by('board').querySelector('[data-square="'+square+'"]').classList.add('pHint')
@@ -2533,6 +2611,7 @@ by('pShow').onclick=()=>{
 if(training&&puzzle.done)return backToGame(true)
 if(puzzle.done){let fen=puzzle.fen;switchSection(false);temporaryLine=true;setPosition(fen);return}
 loseStreak();clearTimeout(pTimer);pBusy=true;puzzle.revealing=true
+if(!practiceMode)puzzle.previouslyRated=true
 feedback('Solution','Watch the continuation.')
 function showNext(){
 puzzlePly(puzzle.line[at]);puzzleButtons()
@@ -2546,7 +2625,7 @@ if(training){
 if(training.index+1===training.items.length)return backToGame()
 training.index++;return openMistake()
 }
-if(lastReward?.cleared){by('mapBack').click();return}
+
 loseStreak()
 if(practiceMode&&by('pTheme').value==='daily'){by('mapBack').click();return}
 nextPuzzle()
@@ -2560,7 +2639,11 @@ const worlds=[
 ]
 const tilesPerScene=3,scenesPerWorld=6,perWorld=tilesPerScene*scenesPerWorld
 const sceneFor=l=>Math.floor((l-1)/tilesPerScene)
-const goal=l=>3+(l-1)%6
+const goal=l=>320+Math.round(390*(1-Math.exp(-(l-1)/18)))+((l-1)%6)*21
+if(!pStats.trailVersion){
+ pStats.points=Math.floor(goal(pStats.level)*pStats.points/(3+(pStats.level-1)%6))
+ pStats.trailVersion=2
+}
 const region=l=>Math.floor((l-1)/perWorld)
 let mapIndex=0,lastReward=null
 const worldColors=[
@@ -2592,7 +2675,7 @@ const marks=[
 let x=scene%2?290:70
 let icon=scene%3===1?'<g transform="translate(-26 -30) scale(1.1)" stroke="currentColor" stroke-width="2"><path d="'+figures[['r','n','b','q','r'][k]]+'"/><path d="M11 35H37L41 42H7Z"/></g>':marks[k]
 let rings=[0,1,2].map(i=>'<ellipse rx="'+(59+i*12)+'" ry="'+(46+i*10)+'" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".2"/>').join('')
-return '<g transform="translate('+x+' 92) rotate('+(scene%2?15:-15)+')" color="#fff9e6">'+rings+'</g><g transform="translate('+x+' 92) scale(.85)" color="#fff9e6" fill="currentColor" opacity=".36">'+icon+'</g>'
+return '<g class="contours" transform="translate('+x+' 92) rotate('+(scene%2?15:-15)+')" color="#fff9e6">'+rings+'</g><g transform="translate('+x+' 92) scale(.85)" color="#fff9e6" fill="currentColor" opacity=".36">'+icon+'</g>'
 }
 function worldScene(scene,total){
 let index=Math.floor(scene/scenesPerWorld),part=scene%scenesPerWorld,k=index%worlds.length
@@ -2610,12 +2693,12 @@ let [x,y]=point(i)
 if(scene!==total-1||i!==tilesPerScene-1){
 let [prev]=point(i-1),[next,ny]=point(i+1),[after]=point(i+2)
 let d=`M${x} ${y} C${x+(next-prev)/6} ${y-34} ${next-(after-x)/6} ${ny+34} ${next} ${ny}`
-art+=`<path d="${d}" fill="none" stroke="#faf5de" opacity="${done?1:.68}" stroke-width="3" stroke-dasharray="${done?'none':'2 8'}" stroke-linecap="round"/>`
+art+=`<path data-link="${level}" d="${d}" fill="none" stroke="#faf5de" opacity="${done?1:.68}" stroke-width="3" stroke-dasharray="${done?'none':'2 8'}" stroke-linecap="round"/>`
 }
 let tile='M-31 -6L-7 -24Q0 -29 7 -24L31 -6Q39 0 31 6L7 24Q0 29 -7 24L-31 6Q-39 0 -31 -6Z'
 let mark=active?'<g transform="translate(-16 -17) scale(.67)" fill="#21493e" stroke="#21493e" stroke-width="2"><path d="'+figures.p+'"/><path d="M11 35H37L41 42H7Z"/></g>':done?'<path d="M-10 0l7 7 14-15" stroke="'+deep+'" fill="none" stroke-linecap="round" stroke-width="3.5"/>':'<text text-anchor="middle" y="6" font-family="system-ui" font-size="17" font-weight="600" fill="#fff9e7">'+level+'</text>'
-tiles+=`<g transform="translate(${x} ${y})">
-${active?'<path d="'+tile+'" transform="scale(1.19)" fill="'+base+'" stroke="#f7dea0" stroke-width="1.4"/>':''}
+tiles+=`<g data-level="${level}" transform="translate(${x} ${y})">
+${active?'<path class="beacon" d="'+tile+'" transform="scale(1.19)" fill="'+base+'" stroke="#f7dea0" stroke-width="1.4"/>':''}
 <path d="${tile}" fill="${active?'#f7dea0':done?'#b7debf':deep}" stroke="${active?'#f7dea0':done?'#b7debf':'#e7debc'}" stroke-width="1.6"/>${mark}</g>`
 if(active&&by('puzzlePanel').hidden)buttons+='<button class="mapHit" aria-label="Play level '+level+'" style="left:'+x/3.6+'%;top:'+y/2.88+'%"></button>'
 }
@@ -2637,9 +2720,15 @@ terrain.style.setProperty("--north",worldEdge(count));terrain.style.setProperty(
 let total=count*scenesPerWorld
 terrain.innerHTML=Array.from({length:total},(_,i)=>worldScene(total-1-i,total)).join('')
 terrain.dataset.level=level
-terrain.scrollTop=(total-1-sceneFor(level))*worldStep(terrain)
+terrain.scrollTop=levelScroll(terrain,level)
 showWorld(index)
 terrain.querySelector('.mapHit')?.addEventListener('click',()=>by('startPuzzles').click())
+}
+function levelScroll(t,level){
+ // Keep the pawn just below center as each step enters the viewport.
+ let scene=sceneFor(level),y=pathPoint(level-1)[1]+288*scene
+ let distance=(t.childElementCount-1-scene+(y-162)/288)*worldStep(t)
+ return Math.min(t.scrollHeight-t.clientHeight,Math.max(0,distance))
 }
 function worldStep(t){return (t.scrollHeight-t.clientHeight)/(t.childElementCount-1)}
 by('terrain').addEventListener('scroll',e=>{
@@ -2651,9 +2740,13 @@ let index=Math.floor(scene/scenesPerWorld)
 if(by('puzzlePanel').hidden)mapIndex=index
 if(Number(t.dataset.world)!==index)showWorld(index)
 },{passive:true})
+window.addEventListener('resize',()=>{
+ let t=by('terrain')
+ if(!travelFrame&&t.clientHeight&&t.childElementCount&&Number(t.dataset.world)===region(pStats.level))t.scrollTop=levelScroll(t,pStats.level)
+})
 function returnToLevel(){
 let t=by('terrain')
-t.scrollTo({top:(t.childElementCount-1-sceneFor(pStats.level))*worldStep(t),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+t.scrollTo({top:levelScroll(t,pStats.level),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
 }
 
 const liveKey='chess-analysis:live:1'
@@ -2690,6 +2783,7 @@ by('analysisLink').removeAttribute('aria-current');by('puzzleLink').removeAttrib
 by(isPuzzle?'puzzleLink':'analysisLink').setAttribute('aria-current','page')
 }
 function stopPuzzles(){
+stopTravel()
 pRequest++;pAbort?.abort();clearTimeout(pTimer);pBusy=true
 if(puzzle&&!puzzle.done)loseStreak(false)
 if(training){training=null;practiceMode=false;by('journey').classList.remove('training')}
@@ -2715,10 +2809,19 @@ linkSection('analysisLink',false);linkSection('puzzleLink',true)
 by('positionHome').onclick=()=>switchSection(false)
 by('clearLine').onclick=()=>{eraseLine();render()}
 window.addEventListener('popstate',()=>switchSection(new URLSearchParams(location.search).has('puzzles'),false))
-function paintLevel(l,points,caption=''){
+function paintLevel(l,points){
 by('levelTitle').textContent='Level '+l
-by('mapProgress').textContent=caption||points+' / '+goal(l)+' points'
-by('levelBars').innerHTML='<div class="levelTrack" aria-hidden="true">'+Array.from({length:goal(l)},(_,i)=>'<i class="'+(i<points?'earned':'')+'"></i>').join('')+'</div>'
+by('mapProgress').textContent=pStats.streak>=2?pStats.streak+' in a row':''
+let bars=by('levelBars')
+if(!bars.firstElementChild)bars.innerHTML='<div class="levelTrack" aria-hidden="true"><i class="earned"></i></div>'
+let fill=bars.querySelector('i'),fraction=Math.min(1,points/goal(l))
+if(bars.dataset.level!==String(l)){
+ fill.style.transition='none'
+ fill.style.transform='scaleX('+fraction+')'
+ void fill.offsetWidth
+ fill.style.transition=''
+ bars.dataset.level=l
+}else fill.style.transform='scaleX('+fraction+')'
 }
 function refreshMap(){
 let l=pStats.level,here=region(l)===mapIndex,locked=mapIndex>region(l)
@@ -2729,7 +2832,7 @@ by('levelTitle').textContent=locked?'Locked':'Complete'
 by('mapProgress').textContent=locked?'After level '+mapIndex*perWorld:perWorld+' / '+perWorld+' levels'
 by('levelBars').replaceChildren()
 }
-by('levelHelp').textContent=here?'Scroll up to explore. Three in a row earns double points.':'Your current level is in '+worlds[region(l)%worlds.length][0]+'.'
+by('levelHelp').textContent=here?'Scroll up to explore. Tough solves and first-try streaks move you further.':'Your current level is in '+worlds[region(l)%worlds.length][0]+'.'
 by('startPuzzles').textContent=here?'Solve puzzles':'Return to level '+l+''
 }
 function configurePuzzles(){
@@ -2781,19 +2884,94 @@ by('mapBack').textContent=practiceMode?'‹ Practice settings':'‹ Puzzle setti
 if(!practiceMode)scenery(mapIndex)
 nextPuzzle();window.scrollTo(0,0)
 }
+let travelFrame=0
+function stopTravel(){
+ cancelAnimationFrame(travelFrame)
+ travelFrame=0
+}
+function celebrateTile(t){
+ let tile=t.querySelector('[data-level="'+pStats.level+'"]')
+ if(!tile)return
+ tile.classList.add('arrival')
+ tile.addEventListener('animationend',()=>tile.classList.remove('arrival'),{once:true})
+ for(let i=0;i<14;i++){
+  let star=document.createElementNS('http://www.w3.org/2000/svg','path')
+  star.setAttribute('d','M0 -5L1 -1L4 0L1 1L0 5L-1 1L-4 0L-1 -1Z')
+  star.setAttribute('class','trailSpark')
+  tile.append(star)
+  let a=i*Math.PI/7,r=46+i%3*11
+  let burst=star.animate([{transform:'translate(0,0) scale(.2)',opacity:0},{opacity:1,offset:.25},{transform:'translate('+Math.cos(a)*r+'px,'+Math.sin(a)*r+'px) rotate(90deg)',opacity:0}],{duration:740,delay:i%4*40,easing:'ease-out',fill:'both'})
+  burst.onfinish=()=>star.remove()
+ }
+}
+function moveUp(level){
+ let t=by('terrain'),link=t.querySelector('[data-link="'+level+'"]'),pawn=t.querySelector('[data-level="'+level+'"]')
+ let reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+ function settle(){
+  travelFrame=0
+  mapIndex=region(pStats.level)
+  scenery(mapIndex)
+  paintLevel(pStats.level,pStats.points)
+  if(!reduced)celebrateTile(t)
+ }
+ if(reduced||!link||!pawn)return settle()
+ let light=link.cloneNode(false),length=link.getTotalLength()
+ light.setAttribute('stroke','#ffe19d')
+ light.setAttribute('stroke-width','4')
+ light.setAttribute('stroke-dasharray',length+' '+length)
+ light.setAttribute('stroke-dashoffset',length)
+ light.setAttribute('opacity','1')
+ light.classList.add('lit')
+ link.after(light)
+ pawn.ownerSVGElement.classList.add('moving')
+ pawn.parentNode.append(pawn)
+ let start=performance.now(),from=levelScroll(t,level),to=levelScroll(t,level+1)
+ let ease=n=>{n=Math.min(1,Math.max(0,n));return n*n*(3-2*n)}
+ function frame(now){
+  let ms=now-start
+  if(ms>=1490)return settle()
+  let pos=link.getPointAtLength(length*ease((ms-500)/890))
+  light.setAttribute('stroke-dashoffset',length*(1-ease((ms-160)/790)))
+  pawn.setAttribute('transform','translate('+pos.x+' '+pos.y+')')
+  t.scrollTop=from+(to-from)*ease((ms-660)/830)
+  travelFrame=requestAnimationFrame(frame)
+ }
+ travelFrame=requestAnimationFrame(frame)
+}
 function drawProgress(){
-if(practiceMode){by('pReward').textContent='';return}
-let l=lastReward?.level||pStats.level
-if(Number(by('terrain').dataset.level)!==l){mapIndex=region(l);scenery(mapIndex,l)}
-paintLevel(l,lastReward?.cleared?goal(l):pStats.points)
-by('pReward').textContent=!lastReward?'':(lastReward.cleared?(l%perWorld===0?'World complete! ':'Level complete! '):'')+(lastReward.gain===2?'+2 points · Streak bonus':'+1 point')
+ if(practiceMode){by('pReward').textContent='';return}
+ let reward=lastReward,l=reward?.cleared&&!reward.started?reward.level:pStats.level
+ if(travelFrame)return
+ if(Number(by('terrain').dataset.level)!==l){mapIndex=region(l);scenery(mapIndex,l)}
+ paintLevel(l,l!==pStats.level?goal(l):pStats.points)
+ by('pReward').textContent=reward?.message||''
+ if(reward?.cleared&&!reward.started){
+  reward.started=true
+  moveUp(l)
+ }else if(reward&&!reward.started){
+  reward.started=true
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   let tile=by('terrain').querySelector('[data-level="'+l+'"]')
+   tile?.classList.add('arrival')
+   tile?.addEventListener('animationend',()=>tile.classList.remove('arrival'),{once:true})
+  }
+ }
 }
 function earnPoints(){
-let level=pStats.level,gain=pStats.streak>=3&&!puzzle.assisted?2:1
-pStats.points+=gain
-let cleared=pStats.points>=goal(level)
-if(cleared){pStats.points-=goal(level);pStats.level++}
-lastReward={level,gain,cleared}
+ let level=pStats.level,clean=!puzzle.assisted
+ let gap=puzzle.difference??0
+ let tough=clean&&gap>=125
+ let bonus=clean?Math.min(75,Math.max(0,pStats.streak-1)*15):0
+ let gain=clean?100+bonus+(gap>=300?90:tough?45:0):35
+ pStats.points+=gain
+ let cleared=pStats.points>=goal(level)
+ if(cleared){pStats.points-=goal(level);pStats.level++}
+ let tags=[]
+ if(cleared)tags.push(level%perWorld===0?'World complete!':'Level '+level+' complete!')
+ if(tough)tags.push(gap>=300?'Expert bonus':'Challenge bonus')
+ if(bonus)tags.push('Streak bonus')
+ if(!clean&&!cleared)tags.push('Partial progress')
+ lastReward={level,gain,cleared,message:tags.join(' · ')}
 }
 
 setSection(puzzleMode)
