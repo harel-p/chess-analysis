@@ -1,0 +1,108 @@
+import { chromium } from 'playwright'
+import assert from 'node:assert/strict'
+
+const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined })
+try {
+  const page = await browser.newPage({
+    viewport: { width: 1280, height: 900 },
+    reducedMotion: 'reduce',
+  })
+  const errors = []
+  page.on('pageerror', (e) => {
+    errors.push(e.message)
+    console.error(e)
+  })
+  page.on('console', (m) => {
+    if (m.type() === 'warning') console.warn(m.text().slice(0, 180))
+  })
+  page.setDefaultTimeout(7000)
+  const root = 'http://localhost:4173/chess-analysis/'
+  await page.route('**/*', (route) => {
+    const url = route.request().url()
+    if (url.startsWith(root)) return route.fulfill({ path: 'index.html', contentType: 'text/html' })
+    const headers = { 'access-control-allow-origin': '*' }
+
+    const sf = url.match(/\/(stockfish-19-lite-single\.(js|wasm))$/)
+    if (sf)
+      return route.fulfill({
+        headers,
+        path: 'node_modules/stockfish/bin/' + sf[1],
+        contentType: sf[2] === 'js' ? 'application/javascript' : 'application/wasm',
+      })
+    return route.fulfill({ headers, status: 404, body: '' })
+  })
+  await page.goto(root)
+  const click = (s) => page.locator(s).click()
+  await page.waitForSelector('#beginPosition:enabled')
+  assert.equal(await page.locator('#board [data-square]').count(), 64)
+  await click('#beginPosition')
+  await page.waitForSelector('#choices button:nth-child(3):visible', { timeout: 20000 })
+  await click('#suggest')
+  await page.waitForSelector('#playedLine button')
+  await click('#positionHome')
+  await click('#paste')
+  await page.fill('#pgn', '[White "Ada"]\n[Black "Ben"]\n[Result "0-1"]\n\n1. f3 e5 2. g4 Qh4# 0-1')
+  const start = performance.now()
+  await click('#import')
+  await page.waitForSelector('#start:enabled', { timeout: 30000 })
+  console.log(
+    'Review ready in',
+    Math.round(performance.now() - start),
+    'ms',
+    await page.textContent('#engine'),
+  )
+  assert.match(await page.textContent('#acc0'), /%/)
+  const cached = await page.evaluate(() =>
+    JSON.parse(localStorage.getItem('chess-analysis:reviews:1')),
+  )
+  assert.equal(cached[0].scores.length, 5)
+  assert.equal(cached[0].scores.at(-1).mate, 0)
+  await click('#start')
+  await click('[data-nav="next"]')
+  await click('[data-nav="last"]')
+  await click('#puzzleLink')
+  await page.waitForSelector('#terrain .mapHit')
+  await page.locator('#terrain').evaluate((el) => (el.scrollTop -= 780))
+  await page.waitForSelector('#returnLevel')
+  assert(await page.isVisible('#startPuzzles'))
+  const arrow = await page.locator('#returnLevel').boundingBox()
+  const glyph = await page.locator('#returnLevel svg').boundingBox()
+  for (const [axis, size] of [
+    ['x', 'width'],
+    ['y', 'height'],
+  ])
+    assert(Math.abs(arrow[axis] + arrow[size] / 2 - glyph[axis] - glyph[size] / 2) < 1)
+  await click('#returnLevel')
+  await page.waitForSelector('#returnLevel', { state: 'hidden' })
+  await click('#startPuzzles')
+  await page.waitForSelector('#pHint:enabled')
+  await click('#pHint')
+  for (const width of [1280, 390]) {
+    await page.setViewportSize({ width, height: 844 })
+    const board = await page.locator('#board').boundingBox()
+    assert(board.x >= 0 && board.x + board.width <= width + 1)
+    for (const id of ['flip', 'sound']) {
+      const rect = await page.locator('#' + id).boundingBox()
+      assert(rect.y + rect.height <= board.y + 1)
+    }
+  }
+  const progress = () =>
+    page.evaluate(() => JSON.parse(localStorage.getItem('chess-analysis:puzzles:1')))
+  const attempt = (await progress()).pending.world
+  assert.equal(attempt.hints, 1)
+  await page.reload()
+  await click('#startPuzzles:enabled')
+  await page.waitForSelector('#pHint:enabled')
+  assert.equal((await progress()).pending.world.data.id, attempt.data.id)
+  for (const move of attempt.data.solution.filter((_, i) => i % 2 === 0)) {
+    await page.waitForSelector('#pHint:enabled')
+    for (const sq of [move.slice(0, 2), move.slice(2, 4)])
+      await click('#board [data-square="' + sq + '"]')
+  }
+  await page.waitForSelector('#pNext')
+  assert.equal((await progress()).solved, 1)
+  assert.deepEqual(errors, [])
+  console.log('Passed review, navigation, map, fallback puzzle, hint and responsive controls')
+} finally {
+  await browser.close()
+}
