@@ -598,12 +598,11 @@ header{gap:14px;padding-inline:2.5vw}
 .onMap #journey.campaign #worldCard{height:clamp(500px,calc(100svh - 206px),900px)}
 @media(max-width:820px){.onMap #journey.campaign #worldCard{height:clamp(470px,calc(100svh - 122px),780px)}}
 #journey.campaign #levelHelp:empty{display:none}
-#journey.campaign #worldCard.browsing:before,#journey.campaign #worldCard.browsing:after,
-#journey.campaign #worldCard.browsing :is(#levelBlock,#levelHelp,#startPuzzles){display:none}
-#returnLevel{position:absolute;bottom:14px;right:14px;z-index:5;display:grid;place-items:center;
+#journey.campaign #worldCard.browsing #levelHelp{display:none}
+#journey.campaign #worldCard #returnLevel{position:absolute;bottom:143px;right:16px;z-index:5;display:flex;justify-content:center;align-items:center;padding:0;margin:0;box-sizing:border-box;line-height:0;
 width:42px;height:42px;border-radius:50%;background:#102620ec;color:#d3f6dd;border:1px solid #cff4da91;box-shadow:0 2px 8px #09161542}
 #returnLevel:is(:hover,:focus-visible){color:#102620;background:#bceace}
-#returnLevel svg{width:21px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#returnLevel svg{display:block;flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 #returnLevel.above svg{transform:rotate(180deg)}
 #journey #skillBox summary{cursor:pointer;padding:6px}
 #journey #skillBox .pTotals{padding:10px 0 5px;border-top:1px solid var(--rule)}
@@ -3467,7 +3466,6 @@ by('pTheme').onchange=configurePuzzles
 by('mapBack').onclick=()=>{if(training)return backToGame();showMapScreen(practiceMode);window.scrollTo(0,0)}
 by('startPuzzles').onclick=()=>{
 if(replaying){stopTravel();mapIndex=region(pStats.level)}
-if(!practiceMode&&!by('returnLevel').hidden){returnToLevel();return}
 pStats.difficulty=by('pDifficulty').value;savePuzzleStats()
 document.body.classList.remove('onMap')
 by('startPuzzles').hidden=by('modePick').hidden=by('setup').hidden=by('levelHelp').hidden=true
