@@ -407,7 +407,7 @@ header{gap:14px;padding-inline:2.5vw}
 #journey.campaign #worldCard{height:clamp(485px,var(--board),658px);flex:none;display:flex;position:relative;isolation:isolate;flex-direction:column;border-radius:12px;background:var(--deep);color:#fff9e7;overflow:hidden}
 
 #journey.campaign #landscape{position:absolute;inset:0;overflow:hidden;border-radius:0}
-#journey.campaign #terrain{width:100%;height:100%;aspect-ratio:auto;overflow:hidden auto;overscroll-behavior-y:contain;scrollbar-width:none;overflow-anchor:none;--step:min(90cqw,100% - 205px);--offset:40px}
+#journey.campaign #terrain{width:100%;height:100%;aspect-ratio:auto;overflow:hidden auto;overscroll-behavior-y:contain;scrollbar-width:none;overflow-anchor:none;--step:min(80cqw,100% - 200px);--offset:32px}
 #terrain::-webkit-scrollbar{display:none}
 #terrain:before,#terrain:after{content:"";display:block;height:calc(50% - var(--step)/2 - var(--offset));background:var(--north)}
 #terrain:after{height:calc(50% - var(--step)/2 + var(--offset));background:var(--south)}
@@ -415,7 +415,7 @@ header{gap:14px;padding-inline:2.5vw}
 .worldArt{position:relative;height:100%;aspect-ratio:360/288;flex:none}
 #journey.campaign #levelBlock,#journey.campaign #levelHelp{pointer-events:none;text-shadow:none;position:relative;z-index:4}
 #journey.campaign #levelBlock{margin-top:auto}
-#journey.campaign #worldCard:before{content:"";position:absolute;inset:auto 0 0;height:212px;background:linear-gradient(transparent,#10221fe6 32%,#10221ff2);z-index:3;pointer-events:none}
+#journey.campaign #worldCard:before{content:"";position:absolute;inset:auto 0 0;height:163px;background:linear-gradient(transparent,#10221fe6 32%,#10221ff2);z-index:3;pointer-events:none}
 #journey.campaign #worldCard #startPuzzles{position:relative;z-index:4;flex:none}
 #journey.campaign #worldCard .levelTrack i:not(.earned){background:#ffffff42}
 #terrain:focus-visible{outline:2px solid #ffdd94;outline-offset:-2px}
@@ -594,6 +594,25 @@ header{gap:14px;padding-inline:2.5vw}
 #terrain .curio [data-act="croak"],#terrain .curio [data-act="bounce"]{transform-origin:center bottom}
 #terrain .curio:focus-visible>ellipse{stroke:#fff4bb;stroke-width:2}
 #journey.campaign #worldCard:after{content:"";inset:0 0 auto;height:26px;position:absolute;background:linear-gradient(#041d282e,transparent);pointer-events:none;z-index:3}
+
+.onMap #journey.campaign #worldCard{height:clamp(500px,calc(100svh - 206px),900px)}
+@media(max-width:820px){.onMap #journey.campaign #worldCard{height:clamp(470px,calc(100svh - 122px),780px)}}
+#journey.campaign #levelHelp:empty{display:none}
+#journey.campaign #worldCard.browsing:before,#journey.campaign #worldCard.browsing:after,
+#journey.campaign #worldCard.browsing :is(#levelBlock,#levelHelp,#startPuzzles){display:none}
+#returnLevel{position:absolute;bottom:14px;right:14px;z-index:5;display:grid;place-items:center;
+width:42px;height:42px;border-radius:50%;background:#102620ec;color:#d3f6dd;border:1px solid #cff4da91;box-shadow:0 2px 8px #09161542}
+#returnLevel:is(:hover,:focus-visible){color:#102620;background:#bceace}
+#returnLevel svg{width:21px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#returnLevel.above svg{transform:rotate(180deg)}
+#journey #skillBox summary{cursor:pointer;padding:6px}
+#journey #skillBox .pTotals{padding:10px 0 5px;border-top:1px solid var(--rule)}
+.puzzling .layout>section{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;align-items:center}
+.puzzling #topP{grid-area:1/1;min-width:0}
+.puzzling .controls{grid-area:1/2;height:42px;gap:2px;margin:0}
+.puzzling .controls :is(#flip,#sound){position:static;width:40px;height:40px;padding:0}
+.puzzling section>.position{grid-area:2/1/3/-1;min-width:0}
+.puzzling #bottomP{grid-area:3/1/4/-1}
 </style>
 <header><a class="brand" href="./" title="Reset to the starting position"><svg viewBox="0 0 36 40" aria-hidden="true"><path d="M2 35h32v4H2zM4 33v-5l10-9-6 3-6-4L13 5V0l7 4C30 6 34 16 32 33H20c3-12 2-17-1-20 1 8-1 14-6 20z"/><circle cx="13" cy="11" r="1.8" fill="#f7f5ed"/></svg><span>chess analysis<span class="period">.</span></span></a><div class="grow"></div>
 <nav class="sections" aria-label="Sections"><a href="./" id="analysisLink">Analysis</a><a id="puzzleLink" href="?puzzles"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h6a3 3 0 1 1 6 0h5v6a3 3 0 1 1 0 6v4h-6a3 3 0 1 0-6 0H3v-6a3 3 0 1 0 0-6Z"/></svg>Puzzles</a></nav>
@@ -611,6 +630,7 @@ header{gap:14px;padding-inline:2.5vw}
 <button id="advancedPuzzles" aria-pressed="false">Advanced options</button>
 </div>
 <div id="worldCard">
+<button id="returnLevel" type="button" hidden title="Back to my level" aria-label="Back to my level"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></button>
 <div id="landscape"><div id="terrain" tabindex="0" role="region" aria-label="Puzzle map. Scroll up for later levels, down for earlier levels."></div></div>
 <div id="levelBlock">
 <div id="levelStatus"><b id="levelTitle"></b><span id="mapProgress"></span></div>
@@ -641,9 +661,9 @@ header{gap:14px;padding-inline:2.5vw}
 <button class="outline" id="pAnalyze" hidden>Analyze game ↗</button>
 <div id="pReplay" class="pReplay" hidden><button id="pPrev" aria-label="Previous puzzle move">←</button><span id="pFrame"></span><button id="pForward" aria-label="Next puzzle move">→</button></div>
 </div>
-<div class="pTotals"><span><b id="pSolved">0</b>Solved</span><span><b id="pStreak">0</b>First-try streak</span><span><b id="pBest">0</b>Best streak</span></div>
-<details id="skillBox"><summary>My puzzle rating</summary>
+<details id="skillBox"><summary>Puzzle Elo</summary>
 <strong id="myRating"></strong><span id="myCalibration"></span>
+<div class="pTotals"><span><b id="pSolved">0</b>Solved</span><span><b id="pBest">0</b>Best streak</span></div>
 First attempts guide your difficulty. You’ll revisit familiar tactics at different strengths, with easier rounds mixed in. Misses affect your rating more than hints. Each new world puzzle counts once. Practice is unrated.
 </details>
 </div>
@@ -2733,7 +2753,6 @@ function showStats(){
 displaySkill()
 let stats=sessionStats()
 by('pSolved').textContent=stats.solved
-by('pStreak').textContent=stats.streak
 by('pBest').textContent=stats.best
 }
 function savePuzzleStats(){
@@ -2749,7 +2768,7 @@ function showHeat(el,n){
  if(!n){el.textContent='';return}
  let color=n>=20?'#b48aff':n>=10?'#48bfff':n>=6?'#ff4943':n>=3?'#ff8627':'#efa437'
  let size=Math.min(32,17+Math.sqrt(n)*3.4)
- el.innerHTML='<span class="heat" style="--fire:'+color+';--size:'+size+'px;--glowSize:'+Math.min(6,n*.4)+'px" title="First-try streak" aria-label="'+n+' in a row"><svg aria-hidden="true" viewBox="0 0 24 30"><path fill="currentColor" d="M10 1C18 5 19 11 17 14Q21 13 21 9C28 22 18 29 12 29C3 29-3 20 4 11Q4 16 7 16C6 9 13 8 10 1Z"/><path fill="#ffe39a" d="M12 11Q21 21 14 27Q6 29 6 19L9 21Q13 17 12 11Z"/><path fill="#fffbe3" d="M13 19Q18 27 12 28Q7 26 13 19Z"/></svg>'+n+'</span>'
+ el.innerHTML='<span class="heat" style="--fire:'+color+';--size:'+size+'px;--glowSize:'+Math.min(6,n*.4)+'px" title="Streak" aria-label="'+n+' in a row"><svg aria-hidden="true" viewBox="0 0 24 30"><path fill="currentColor" d="M10 1C18 5 19 11 17 14Q21 13 21 9C28 22 18 29 12 29C3 29-3 20 4 11Q4 16 7 16C6 9 13 8 10 1Z"/><path fill="#ffe39a" d="M12 11Q21 21 14 27Q6 29 6 19L9 21Q13 17 12 11Z"/><path fill="#fffbe3" d="M13 19Q18 27 12 28Q7 26 13 19Z"/></svg>'+n+'</span>'
 }
 function runStatus(){
  by('pRun').hidden=!!training
@@ -3287,11 +3306,25 @@ let scene=Math.max(0,Math.min(last,last-Math.round(t.scrollTop/worldStep(t))))
 let index=Math.floor(scene/scenesPerWorld)
 if(by('puzzlePanel').hidden)mapIndex=index
 if(Number(t.dataset.world)!==index)showWorld(index)
+else syncReturn()
 },{passive:true})
 window.addEventListener('resize',()=>{
  let t=by('terrain')
- if(!replaying&&!travelFrame&&t.clientHeight&&t.childElementCount&&Number(t.dataset.world)===region(pStats.level))t.scrollTop=levelScroll(t,pStats.level)
+ if(!replaying&&!travelFrame&&t.clientHeight&&t.childElementCount&&!practiceMode){
+  if(by('returnLevel').hidden)t.scrollTop=levelScroll(t,pStats.level)
+  syncReturn()
+ }
 })
+function syncReturn(){
+ const t=by('terrain'),button=by('returnLevel')
+ if(replaying||practiceMode||!t.clientHeight||t.childElementCount<2)return
+ const distance=levelScroll(t,pStats.level)-t.scrollTop
+ const away=Math.abs(distance)>Math.min(48,worldStep(t)*.15)
+ by('worldCard').classList.toggle('browsing',away)
+ button.hidden=!away
+ button.classList.toggle('above',distance<0)
+}
+by('returnLevel').onclick=returnToLevel
 function returnToLevel(){
 let t=by('terrain')
 t.scrollTo({top:levelScroll(t,pStats.level),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
@@ -3387,16 +3420,9 @@ if(bars.dataset.level!==String(l)){
 }else fill.style.transform='scaleX('+fraction+')'
 }
 function refreshMap(){
-let l=pStats.level,here=region(l)===mapIndex,locked=mapIndex>region(l)
-
-paintLevel(l,pStats.points)
-if(!here){
-by('levelTitle').textContent=locked?'Locked':'Complete'
-by('mapProgress').hidden=false;by('mapProgress').textContent=locked?'After level '+mapIndex*perWorld:perWorld+' / '+perWorld+' levels'
-by('levelBars').replaceChildren()
-}
-by('levelHelp').textContent=here?'Scroll up to explore. Tap the scenery along the way.':'You’re on level '+l+'.'
-by('startPuzzles').textContent=here?(pStats.pending?.world?'Resume puzzle':'Solve puzzles'):'Return to level '+l+''
+paintLevel(pStats.level,pStats.points)
+by('startPuzzles').textContent=pStats.pending?.world?'Resume puzzle':'Solve puzzles'
+syncReturn()
 }
 function configurePuzzles(){
 let fixed=practiceMode&&['daily','practice'].includes(by('pTheme').value)
@@ -3406,6 +3432,9 @@ by('eloNote').textContent=fixed?'This set has fixed ratings.':'Elo targets are a
 function chooseMode(advanced){
 stopTravel()
 practiceMode=advanced
+by('worldCard').classList.remove('browsing')
+by('returnLevel').hidden=true
+if(Chess)by('levelHelp').textContent=''
 by('journey').classList.toggle('campaign',!advanced)
 by('skillBox').hidden=advanced;by('skillBox').open=false
 by('setup').hidden=!advanced
@@ -3438,7 +3467,7 @@ by('pTheme').onchange=configurePuzzles
 by('mapBack').onclick=()=>{if(training)return backToGame();showMapScreen(practiceMode);window.scrollTo(0,0)}
 by('startPuzzles').onclick=()=>{
 if(replaying){stopTravel();mapIndex=region(pStats.level)}
-if(!practiceMode&&mapIndex!==region(pStats.level)){returnToLevel();return}
+if(!practiceMode&&!by('returnLevel').hidden){returnToLevel();return}
 pStats.difficulty=by('pDifficulty').value;savePuzzleStats()
 document.body.classList.remove('onMap')
 by('startPuzzles').hidden=by('modePick').hidden=by('setup').hidden=by('levelHelp').hidden=true
