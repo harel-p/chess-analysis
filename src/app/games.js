@@ -176,6 +176,10 @@ function load(
     ? null
     : {
         pgn,
+        resigned:
+          [game?.white.result, game?.black.result, game?.status].some((cause) =>
+            /^(resign|resigned|resignation)$/i.test(cause),
+          ) || /\bresign(?:s|ed|ation)?\b/i.test(h.Termination || ''),
         players,
         black,
         origin: source,

@@ -1,5 +1,7 @@
 const crown =
   '<svg viewBox="0 0 28 24" aria-hidden="true"><path fill="currentColor" d="m2 5 7 6 5-10 5 10 7-6-3 13H5zm3 15h18v3H5z"/></svg>'
+const resignationFlag =
+  '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M5 3a1 1 0 0 0-2 .3v17.4a1 1 0 0 0 2 0V3zM7 4c5-4 8 3 14-1v11c-6 4-9-3-14 1z"/></svg>'
 let lastBoard = ''
 const flagClock =
   '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></svg>'
@@ -78,7 +80,11 @@ function board(force = false) {
   let mate =
       !!m?.san.endsWith('#') || !!(home && Chess && !m && new Chess(currentFen()).isCheckmate()),
     flag = !mate && finalFlag(),
-    ended = drawn || mate || flag,
+    resignation =
+      !home && !puzzleMode && !mate && !flag && finalWinner !== -1 && currentReview?.resigned,
+    ended = drawn || mate || flag || resignation,
+    defeatLabel = flag ? 'Out of time' : mate ? 'Checkmate' : resignation ? 'Resigned' : 'Lost',
+    defeatIcon = flag ? flagClock : resignation ? resignationFlag : '#',
     win = mate ? (currentFen().split(' ')[1] === 'b' ? 0 : 1) : finalWinner
   for (let j = 0; j < 64; j++) {
     let i = flip ? 63 - j : j,
@@ -103,9 +109,9 @@ function board(force = false) {
       (cells[i] === '.' ? '' : piece(cells[i])) +
       (royal
         ? '<span class="seal" aria-label="' +
-          (drawn ? 'Draw · ' + drawn : won ? 'Winner' : flag ? 'Out of time' : 'Checkmate') +
+          (drawn ? 'Draw · ' + drawn : won ? 'Winner' : defeatLabel) +
           '">' +
-          (drawn ? '½' : won ? crown : flag ? flagClock : '#') +
+          (drawn ? '½' : won ? crown : defeatIcon) +
           '</span>'
         : '') +
       '</div>'
@@ -179,9 +185,7 @@ function board(force = false) {
         : win !== -1
           ? i === win
             ? '<small class="verdict">' + crown + 'Winner</small>'
-            : '<small class="verdict defeat">' +
-              (flag ? 'Out of time' : mate ? 'Checkmate' : 'Lost') +
-              '</small>'
+            : '<small class="verdict defeat">' + defeatLabel + '</small>'
           : j
             ? ''
             : '<small>' + esc(result) + '</small>') +
