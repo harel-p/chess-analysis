@@ -200,7 +200,7 @@ aside:not(.calculating) #loading{display:none}
 @media(max-width:365px){.brand svg{display:none}}
 .brand{font:650 clamp(20px,2.1vw,30px)/1 system-ui,sans-serif;letter-spacing:-.064em;gap:8px}
 .brand svg{width:1em;height:1.1em}.period{color:var(--green)}
-.credit{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+#usageInfo{margin-top:8px}#usageInfo label{display:inline-flex;gap:6px;align-items:center;cursor:pointer}#usageToggle{width:16px;height:16px;accent-color:var(--green)}#usageStatus{display:block}.credit{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
 .credit a{text-decoration:none;font-weight:600}.credit a:hover{text-decoration:underline}
 .rankRow{display:grid;grid-template-columns:46% 18% 18% 18%;align-items:center;text-align:center;width:100%;padding:0 5px;min-height:clamp(32px,4.25vh,40px);border-radius:5px;font-size:.93rem;font-weight:650;line-height:1.1}
 .rankRow>span:first-child{text-align:left}
@@ -715,12 +715,58 @@ First attempts guide your difficulty. You’ll revisit familiar tactics at diffe
 <div class="track"><div id="progress"></div></div>
 <div class="tools"><b id="engine" class="grow">Stockfish 19 Lite</b><select id="depth" aria-label="Engine depth"><option value="10">Quick · 10</option><option selected value="13">Standard · 13</option><option value="16">Deep · 16</option></select><button id="run">Analyze game</button></div><small id="status" role="status"></small>
 </aside></div>
-<footer><div class="credit"><span>made by <a href="https://github.com/harel-p">visualzombie</a></span><a href="https://github.com/harel-p/chess-analysis">view source ↗</a></div><details><summary>Analysis method &amp; sources</summary><p>Chess Analysis uses independent estimates. Stockfish scores appear from White’s perspective. For each move, we estimate expected points from the player’s perspective with a logistic curve adjusted for their rating (1500 if unknown). Losing 2, 5, 10 or 20 percentage points crosses into Good, Inaccuracy, Mistake or Blunder. Engine choices lose zero. A missed win or forced mate can earn Miss. Brilliant recognizes a strong sacrifice and Great a best move with a much weaker alternative. Book uses a short list of opening lines. Accuracy combines arithmetic (75%) and geometric (25%) averages of 100 × exp(−4.5 × points lost), giving less weight to book moves and settled positions and excluding forced moves. The estimated game rating compares accuracy to a heuristic baseline of 61 + 0.012 × starting rating, capped at 95%. Short games get smaller adjustments. Estimates are rounded to 50 points and can vary with depth.</p>
+<footer><div class="credit"><span>made by <a href="https://github.com/harel-p">visualzombie</a></span><a id="sendFeedback" href="https://github.com/harel-p/chess-analysis/issues/new" target="_blank" rel="noopener noreferrer">feedback ↗</a><a href="https://github.com/harel-p/chess-analysis">view source ↗</a></div><details><summary>Analysis method &amp; sources</summary><p>Chess Analysis uses independent estimates. Stockfish scores appear from White’s perspective. For each move, we estimate expected points from the player’s perspective with a logistic curve adjusted for their rating (1500 if unknown). Losing 2, 5, 10 or 20 percentage points crosses into Good, Inaccuracy, Mistake or Blunder. Engine choices lose zero. A missed win or forced mate can earn Miss. Brilliant recognizes a strong sacrifice and Great a best move with a much weaker alternative. Book uses a short list of opening lines. Accuracy combines arithmetic (75%) and geometric (25%) averages of 100 × exp(−4.5 × points lost), giving less weight to book moves and settled positions and excluding forced moves. The estimated game rating compares accuracy to a heuristic baseline of 61 + 0.012 × starting rating, capped at 95%. Short games get smaller adjustments. Estimates are rounded to 50 points and can vary with depth.</p>
 <p><a href="https://commons.wikimedia.org/wiki/File:President_Barack_Obama_(cropped)_4.jpg" target="_blank" rel="noopener">Barack Obama portrait</a> by Pete Souza. The site generates the chess commentary.</p>
 <p>Piece sounds adapted from <a href="https://pixabay.com/sound-effects/film-special-effects-chess-pieces-60890/" target="_blank" rel="noopener">Chess Pieces by simone_ds (Freesound) on Pixabay</a>.</p>
-When the game includes clock readings, the clocks show time remaining after each move. Move times use recorded elapsed time when present. Otherwise they are estimates based on successive readings and the increment, and can be affected by rounding, lag, time bonuses or first-move rules. Clocks are hidden during variations.<br>Right-drag and release to draw an arrow. Right-click to highlight a square red. Hold Shift for red, Ctrl for green or Alt for blue. Repeat to remove one mark. Left-click or press Escape to clear.<br>Puzzles from the <a href="https://database.lichess.org/#puzzles">Lichess open database (CC0)</a> · <a href="https://github.com/nmrugg/stockfish.js">Stockfish.js (GPLv3)</a> · <a href="https://github.com/jhlywa/chess.js">chess.js</a> · Openings via <a href="https://github.com/lichess-org/chess-openings">Lichess</a> · Public games via Chess.com and Lichess</details></footer></main>
+When the game includes clock readings, the clocks show time remaining after each move. Move times use recorded elapsed time when present. Otherwise they are estimates based on successive readings and the increment, and can be affected by rounding, lag, time bonuses or first-move rules. Clocks are hidden during variations.<br>Right-drag and release to draw an arrow. Right-click to highlight a square red. Hold Shift for red, Ctrl for green or Alt for blue. Repeat to remove one mark. Left-click or press Escape to clear.<br>Puzzles from the <a href="https://database.lichess.org/#puzzles">Lichess open database (CC0)</a> · <a href="https://github.com/nmrugg/stockfish.js">Stockfish.js (GPLv3)</a> · <a href="https://github.com/jhlywa/chess.js">chess.js</a> · Openings via <a href="https://github.com/lichess-org/chess-openings">Lichess</a> · Public games via Chess.com and Lichess</details>
+<details id="usageInfo" hidden><summary>Usage analytics</summary>
+<p>GoatCounter counts visits, searches by platform, analysis outcomes and time ranges, puzzle activity, errors and feedback clicks. Like any web request, it receives your IP address and browser information. We send no usernames, game records, puzzle IDs or page query strings to analytics.</p>
+<label><input type="checkbox" id="usageToggle"> Share usage statistics</label> · <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener noreferrer">Privacy policy ↗</a>
+<span id="usageStatus" role="status"></span></details></footer></main>
 <dialog id="modal"><div class="row"><strong class="grow" id="heading"></strong><button id="refreshGames" hidden title="Check for newly finished games" aria-label="Refresh games"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4v6h-6M3 20v-6h6M21 10a9.2 9.2 0 0 0-16.6-3M3 14a9.2 9.2 0 0 0 16.6 3"/></svg><span>Refresh</span></button><button onclick="by('modal').close()">Close</button></div><div id="content"></div><p id="error" role="alert"></p></dialog>
 <script>
+// Public GoatCounter account name only. Leave empty to disable reporting.
+const GOATCOUNTER_CODE = ''
+const usage = (() => {
+ const code=GOATCOUNTER_CODE.trim().toLowerCase()
+ const active=/^[a-z0-9][a-z0-9-]{0,61}[a-z0-9]$/.test(code)
+   && location.origin==='https://harel-p.github.io' && location.pathname.startsWith('/chess-analysis/')
+ const events=new Set(['visit','search-chesscom','search-lichess','search-error','analysis-start','analysis-complete','analysis-error','analysis-stopped','review-open','puzzle-start','puzzle-solved','puzzle-solution','puzzle-hint','puzzle-fallback','feedback-open','duration-under-10s','duration-10-29s','duration-30-59s','duration-60s-plus'])
+ const key='chess-analysis:metrics-off',toggle=document.getElementById('usageToggle')
+ const privacy=navigator.globalPrivacyControl===true||navigator.doNotTrack==='1'
+ let off=privacy, start=null
+ try{off=off||localStorage.getItem(key)==='1'}catch{off=true}
+ function send(name){
+  if(!active||off||!events.has(name))return
+  try{
+   const q=new URLSearchParams({p:name==='visit'?'/chess-analysis/':name,e:name==='visit'?'0':'1'})
+   fetch('https://'+code+'.goatcounter.com/count?'+q,{mode:'no-cors',referrerPolicy:'no-referrer',credentials:'omit',cache:'no-store',keepalive:true}).catch(()=>{})
+  }catch{}
+ }
+ if(active){
+  document.getElementById('usageInfo').hidden=false
+  toggle.checked=!off
+  toggle.disabled=privacy
+  if(privacy)document.getElementById('usageStatus').textContent='Disabled by browser privacy settings.'
+  toggle.onchange=()=>{
+   off=!toggle.checked
+   try{localStorage.setItem(key,off?'1':'0')}catch{document.getElementById('usageStatus').textContent='Preference applies to this page only.'}
+   if(!off)send('visit')
+  }
+  document.getElementById('sendFeedback').addEventListener('click',()=>send('feedback-open'))
+  send('visit')
+ }
+ function begin(){start=performance.now();send('analysis-start')}
+ function end(outcome='analysis-stopped'){
+  if(start===null)return
+  const seconds=(performance.now()-start)/1000
+  start=null
+  send(outcome)
+  if(outcome==='analysis-complete')send(seconds<10?'duration-under-10s':seconds<30?'duration-10-29s':seconds<60?'duration-30-59s':'duration-60s-plus')
+ }
+ return {send,begin,end}
+})()
+
 applyTheme()
 document.getElementById('themeToggle').onclick=()=>{
 savedTheme=document.documentElement.dataset.theme==='dark'?'light':'dark'
@@ -1513,6 +1559,7 @@ playTo(nextMoment(),true)
 }
 by('start').onclick=()=>{
 if(!moves.length)return
+usage.send('review-open')
 at=0;reviewAt(0)
 
 }
@@ -1594,7 +1641,7 @@ if(e.key==='ArrowRight'&&home&&exploring){
 if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}
 }
 const reviewWorkers=new Set()
-function stop(){serial++;for(let w of reviewWorkers)w.terminate();reviewWorkers.clear();busy=false;by('run').textContent='Analyze game';by('depth').disabled=false}
+function stop(){usage.end();serial++;for(let w of reviewWorkers)w.terminate();reviewWorkers.clear();busy=false;by('run').textContent='Analyze game';by('depth').disabled=false}
 let clocks=null,viewSide=null
 function readTiming(pgn,tc,moves,lichessTimes){
 let ctrl=String(tc||'').trim().match(/^(\d+)(?:\+(\d+))?$/),base=ctrl?Number(ctrl[1]):null,inc=ctrl?Number(ctrl[2]||0):null
@@ -1712,7 +1759,7 @@ by('percent').textContent=value+'%'
 by('analysisProgress').value=value
 }
 async function analyze(){
-stopPlayback();stop();gameDepth=+by('depth').value;let id=serial;busy=true;summary=true;notes(false);clearTrial();grades=[];scores=[];setPercent(0);render();by('depth').disabled=true;by('run').textContent='Stop'
+stopPlayback();stop();gameDepth=+by('depth').value;let id=serial;usage.begin();busy=true;summary=true;notes(false);clearTrial();grades=[];scores=[];setPercent(0);render();by('depth').disabled=true;by('run').textContent='Stop'
 const status=t=>by('status').textContent=t
 status('Loading Stockfish on this device…')
 try{
@@ -1792,10 +1839,11 @@ if(id!==serial)return
 await new Promise(resolve=>setTimeout(resolve,180))
 if(id!==serial)return
 if(!idleEngine){idleEngine=started;reviewWorkers.delete(started.w)}
+usage.end('analysis-complete')
 stop()
 if(summary&&!branch&&!preview){endFlight();clearMarks();selected='';targets=[];drag=null;at=moves.length}
 render();status(saveReview()?'':'Review complete · Browser storage unavailable');by('run').textContent='Reanalyze'
-}catch(e){if(id===serial){stop();render();status('Analysis interrupted. Check your connection and retry in Chrome or Edge.');console.warn(e)}}}
+}catch(e){if(id===serial){usage.end('analysis-error');stop();render();status('Analysis interrupted. Check your connection and retry in Chrome or Edge.');console.warn(e)}}}
 by('run').onclick=()=>{if(!Chess||!moves.length)return;if(!busy){if(preview)backToPlayed();if(summary){clearTimeout(awardPause);awardPause=0;endFlight();follow=false;at=0}analyze()}else{stop();render();by('status').textContent='Stopped · Partial review'}}
 by('depth').onchange=()=>{if(home)return positionAnalysis();if(preview)backToPlayed();if(branch?.line.length)rateTrial();by('run').textContent='Reanalyze'}
 const savedKey='chess-analysis:reviews:1'
@@ -2061,6 +2109,7 @@ more.hidden=batch.length<30||!until
 }
 if(!loaded.length)box.textContent='No completed standard games found.'
 }catch(e){if(fresh)throw e
+if(id===lookup)usage.send('search-error')
 if(id===lookup)by('error').textContent=e.name==='Error'?e.message:'Could not reach Lichess. Retry or import a PGN.'}
 finally{if(id===lookup){refresh.disabled=more.disabled=false;more.textContent=loaded.length?'Load older games':'Try again'}}
 }
@@ -2072,8 +2121,9 @@ hideRecent()
 e.preventDefault();let u=by('user').value.trim().toLowerCase()
 let platform=by('platform').value
 modal(platform+' · '+u,'<p>Finding game archives…</p>');let id=lookup
-function fail(e){if(id!==lookup)return;by('content').innerHTML='';by('error').textContent=(e.name==='Error'?e.message:'Could not reach Chess.com. Check your connection.')+' You can also import a PGN.'}
+function fail(e){if(id!==lookup)return;usage.send('search-error');by('content').innerHTML='';by('error').textContent=(e.name==='Error'?e.message:'Could not reach Chess.com. Check your connection.')+' You can also import a PGN.'}
 try{if(!/^[a-z0-9_-]+$/.test(u))throw Error('Enter a username only.')
+usage.send(platform==='Lichess'?'search-lichess':'search-chesscom')
 if(platform==='Lichess')return lichessArchive(u,id)
 by('content').innerHTML='<div class="archiveTools"><select id="month" aria-label="Game month" hidden></select><small id="refreshNote" role="status">Finding games…</small></div><div id="games"></div>'
 let month=by('month'),box=by('games')
@@ -2846,6 +2896,7 @@ function saveAttempt(){
 function setupPuzzle(data,resume={}){
  let c=new Chess(data.fen),line=data.solution.map(u=>c.move(u))
  if(!line.length||line.length%2!==1)throw Error('Invalid puzzle')
+ if(!training&&!resume.data)usage.send('puzzle-start')
  let errors=resume.errors||0,hints=resume.hints||0,step=resume.step||0
  let repeat=!training&&(sessionStats().recent.includes(data.id)||!practiceMode&&pStats.skill.seen.includes(data.id))
  puzzle={...data,source:data,line,step,errors,hints,done:false,previouslyRated:repeat,assisted:!!(errors||hints||repeat),hint:0}
@@ -2875,6 +2926,7 @@ function readyToSolve(){
  board(true);puzzleButtons()
 }
 function usePractice(fallback){
+if(fallback)usage.send('puzzle-fallback')
 let pool=practiceSet
 if(!practiceMode){
  let fresh=pool.filter(([key])=>!pStats.skill.seen.includes(key))
@@ -2935,6 +2987,7 @@ function finishPuzzle(){
  pBusy=false;puzzle.done=true
  let shown=puzzle.revealing
  if(training)return finishMistake()
+ usage.send(shown?'puzzle-solution':'puzzle-solved')
  let stats=sessionStats(),repeat=puzzle.previouslyRated||stats.recent.includes(puzzle.id)
  if(pStats.pending)delete pStats.pending[pendingKey()]
  if(!repeat){
@@ -3024,6 +3077,7 @@ function paintHint(){
 }
 by('pHint').onclick=()=>{
  if(pBusy||!puzzle||puzzle.done||puzzle.cursor!=null||puzzle.hint>=2)return
+ if(!training)usage.send('puzzle-hint')
  puzzle.assisted=true;puzzle.hints++;puzzle.hint++
  if(!training&&!puzzle.previouslyRated)sessionStats().streak=0
  saveAttempt();selected='';targets=[];board(true)
