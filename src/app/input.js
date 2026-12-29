@@ -168,23 +168,16 @@ function paintArrows() {
     hint =
       stageName === 'preview' && at === moves.length
         ? planArrow()
-        : !recall || reveal
+        : reveal
           ? lessonExpected()
           : null
   else if (puzzleMode) {
     if (puzzle?.wrong && puzzle.cursor == null) hint = puzzle.replyArrow
   } else if (home) {
-    if (exploring && positionMove?.before === currentFen())
-      hint = (typeof candidates !== 'undefined' && candidates[candidateHover]?.move) || positionMove
-  } else if (!summary) {
-    let best = preview
-      ? preview.line[preview.index]
-      : branch
-        ? response?.after?.best
-        : scores[at]?.best
-    if (typeof best === 'string' && /^[a-h][1-8][a-h][1-8]/.test(best))
-      hint = { from: best.slice(0, 2), to: best.slice(2, 4) }
-    else if (best?.from) hint = best
+    if (exploring && positionMove?.before === currentFen()) hint = candidates[candidateHover]?.move
+  } else if (!summary && preview) {
+    // A requested best line is the one place review should reveal the next move.
+    hint = preview.line[preview.index]
   }
   let arrow = hint ? markShape({ from: hint.from, to: hint.to, color: '#419af1' }) : ''
   by('annotations').innerHTML =

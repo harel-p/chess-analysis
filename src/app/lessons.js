@@ -7,34 +7,42 @@ const repertoire = [
     'e4 e5 Nf3 Nc6 Bc4',
     {
       ray: 'c4f7',
-      label: 'Pressure on f7',
-      text: 'Look along the bishop’s diagonal from c4. Only the black king guards f7. Moving your e-pawn cleared that diagonal, and developing the knight and bishop also cleared the way to castle. Keep the pressure on while you prepare d4.',
+      label: 'Attack early',
+      text: 'Great for an early attack. Your bishop comes out fast and aims at f7, a pawn only the king protects. You can castle soon, too.',
     },
     [
-      'Take the center and open the bishop’s diagonal.',
+      'Move a center pawn to give your king’s bishop room.',
       'Attack e5 and get closer to castling.',
       'Point the bishop at f7, the pawn only the king defends.',
     ],
     [
       'Bc5',
       'Giuoco Piano',
-      'Black mirrors your bishop and eyes f2.',
-      ['Quiet center', 'd3 Nf6 O-O', 'Support e4 with d3, then castle before opening the center.'],
+      'Black’s bishop is aiming at f2 near your king.',
+      [
+        'Quiet center',
+        'd3 Nf6 O-O',
+        'Protect your middle pawn with another pawn. Then castle to keep your king safe.',
+      ],
       [
         'Central break',
         'c3 Nf6 d4',
-        'Prepare d4 with c3. The pawn on d4 attacks the bishop on c5.',
+        'Get a pawn ready to support your next push. Then attack the bishop with your center pawn.',
       ],
     ],
     [
       'Nf6',
       'Two Knights Defense',
       'Black attacks e4 immediately.',
-      ['Steady development', 'd3 Bc5 O-O', 'Protect e4 with d3 and tuck your king away.'],
+      [
+        'Steady development',
+        'd3 Bc5 O-O',
+        'Protect your e-pawn with a pawn, then castle to safety.',
+      ],
       [
         'Attack f7',
         'Ng5 d5 exd5',
-        'Double up on f7. When Black blocks the bishop with d5, capture the blocking pawn.',
+        'Aim a second piece at f7. If a pawn blocks your bishop, take it with your pawn.',
       ],
     ],
   ],
@@ -43,34 +51,37 @@ const repertoire = [
     'London System',
     'd4 d5 Nf3 Nf6 Bf4',
     {
-      ray: 'f4c7',
-      label: 'Free your bishop',
-      text: 'Your bishop is already aiming at c7. If you had played e3 first, your own pawn would have blocked its way out. Now you can build a sturdy triangle with pawns on c3, d4 and e3 while the bishop stays active.',
+      label: 'Build a safe center',
+      text: 'Good if you like a steady start. Bring your bishop out early so your own pawns won’t block it. Then use your pawns to protect the middle.',
     },
     [
       'Claim space and control e5.',
-      'Support d4 and develop toward the kingside.',
-      'Bring the bishop outside the pawn chain before playing e3.',
+      'Bring a knight out to guard your middle pawn.',
+      'Get your queen’s bishop out before your pawns block it.',
     ],
     [
       'e6',
       'Solid setup',
       'Black frees the dark-square bishop.',
-      ['Pawn triangle', 'e3 c5 c3', 'Build a triangle around d4. Both c3 and e3 support it.'],
+      [
+        'Pawn triangle',
+        'e3 c5 c3',
+        'Build a triangle of pawns to hold the middle. Start with the pawn in front of your king.',
+      ],
       [
         'Active bishop',
         'e3 Bd6 Bg3',
-        'Open the f1 bishop’s path, then keep your active bishop by retreating to g3.',
+        'Make room for your second bishop. Then move the first one back to avoid a trade.',
       ],
     ],
     [
       'c5',
       'Early pressure',
-      'Black challenges d4 before completing development.',
+      'Black’s pawn attacks your center.',
       [
         'Hold the center',
         'c3 Nc6 e3',
-        'Back up d4 with c3 first. Use e3 to develop the other bishop.',
+        'Use your c-pawn to protect the middle. Then free your other bishop.',
       ],
       [
         'Recover with a pawn',
@@ -84,9 +95,8 @@ const repertoire = [
     'Queen’s Gambit',
     'd4 d5 c4',
     {
-      ray: 'c4d5',
-      label: 'Draw a pawn away',
-      text: 'Black’s d5 pawn controls e4. Offering your c-pawn tempts it away from the center. If Black takes, you can build a big pawn center with e4 and often win the pawn back with your bishop.',
+      label: 'Make room in the middle',
+      text: 'Offer a pawn to pull Black away from the center. That gives your other pawns room to move and helps your pieces get out.',
     },
     ['Occupy d4 and control e5.', 'Offer the c-pawn to draw Black’s d-pawn away from the center.'],
     [
@@ -101,7 +111,7 @@ const repertoire = [
       [
         'Exchange',
         'cxd5 exd5 Nc3',
-        'Fix the central pawn structure and attack d5 with your knight.',
+        'Trade pawns in the middle, then attack the new pawn with a knight.',
       ],
     ],
     [
@@ -111,12 +121,12 @@ const repertoire = [
       [
         'Recover the pawn',
         'Nf3 Nf6 e3 e6 Bxc4',
-        'Control e5, open the bishop with e3 and recover c4 while developing.',
+        'Bring out your king’s knight. Make room for the bishop so it can win your pawn back.',
       ],
       [
         'Broad center',
         'e4 e5 Nf3',
-        'Use the extra space to take e4. Develop with tempo against e5.',
+        'Put a second pawn in the middle. Then bring out a knight to attack Black’s pawn.',
       ],
     ],
   ],
@@ -126,19 +136,23 @@ const repertoire = [
     'e4 e5 Nf3 Nc6 Bb5',
     {
       ray: 'b5c6',
-      label: 'Attack the defender',
-      text: 'The knight on c6 protects e5, the pawn your knight attacks. Your bishop puts pressure on that defender. You can castle and strengthen your center before deciding whether to trade. Taking the knight right away doesn’t win a free pawn.',
+      label: 'Put pressure on the knight',
+      text: 'Good for a patient attack. Your bishop targets the knight guarding Black’s middle pawn. You can keep the pressure on while you get your king safe.',
     },
     [
       'Open the center and the f1 bishop’s path.',
-      'Attack e5 with a developing move.',
-      'Pressure the knight that protects e5. Taking it immediately might let Black regain the pawn.',
+      'Bring out a knight to attack Black’s center pawn.',
+      'Aim your bishop at the knight guarding Black’s center pawn.',
     ],
     [
       'a6',
       'Morphy Defense',
-      'Black asks your bishop to decide.',
-      ['Keep the bishop', 'Ba4 Nf6 O-O', 'Keep pressure on c6 from a4, then get the king safe.'],
+      'Black’s pawn attacks your bishop.',
+      [
+        'Keep the bishop',
+        'Ba4 Nf6 O-O',
+        'Move your bishop back so it still attacks the knight. Then castle.',
+      ],
       [
         'Exchange',
         'Bxc6 dxc6 O-O',
@@ -162,9 +176,8 @@ const repertoire = [
     'Caro-Kann Defense',
     'e4 c6 d4 d5',
     {
-      ray: 'c6d5',
-      label: 'Support the center',
-      text: 'Your c6 pawn backs up d5, so if White takes there you can recapture with a pawn. That leaves your e-pawn at home and the diagonal from c8 clear. Try to get that bishop out before playing e6.',
+      label: 'Defend and develop',
+      text: 'Good for a solid defense. The pawn on c6 helps you fight for the center while leaving a path for your bishop.',
     },
     [
       'Support a future d5 push while leaving the c8 bishop free.',
@@ -177,18 +190,18 @@ const repertoire = [
       [
         'Bishop first',
         'Bf5 Nf3 e6',
-        'Develop outside the pawn chain before using e6 to reinforce d5.',
+        'Bring out your bishop before you block it. Then protect your center with a pawn.',
       ],
       [
         'Immediate counterplay',
         'c5 dxc5 e6',
-        'Challenge the base on d4. Use e6 to open the diagonal toward c5.',
+        'Attack the pawn on d4. After the trade, free your bishop so it can take the pawn back.',
       ],
     ],
     [
       'exd5',
       'Exchange',
-      'White releases the central tension.',
+      'White takes your center pawn.',
       [
         'Natural development',
         'cxd5 Bd3 Nc6',
@@ -197,7 +210,7 @@ const repertoire = [
       [
         'Panov structure',
         'cxd5 c4 Nf6',
-        'Answer the c4 challenge by developing a knight that defends d5.',
+        'Take back with your c-pawn. Then bring out a knight to guard the pawn.',
       ],
     ],
   ],
@@ -206,15 +219,14 @@ const repertoire = [
     'French Defense',
     'e4 e6 d4 d5',
     {
-      ray: 'd5e4',
-      label: 'Challenge the pawn chain',
-      text: 'Your d5 pawn attacks e4 with support from e6. If White pushes to e5, go after the pawn that holds it up by playing c5 against d4. Your light-squared bishop is boxed in, so opening the center can help it find a way out.',
+      label: 'Push back in the center',
+      text: 'Let White take some space, then attack the pawns holding it together. This is a good choice if you like defending first and attacking later.',
     },
     ['Prepare d5 and free the f8 bishop.', 'Challenge White’s e4 pawn with support from e6.'],
     [
       'e5',
       'Advance',
-      'White locks the center and claims kingside space.',
+      'White pushes a pawn forward and blocks the middle.',
       ['Hit the base', 'c5 c3 Nc6', 'Target d4 with the c-pawn and add a knight to the attack.'],
       ['Queen pressure', 'c5 c3 Qb6', 'After c5, pressure both d4 and b2 with the queen.'],
     ],
@@ -227,7 +239,11 @@ const repertoire = [
         'Nf6 e5 Nfd7',
         'Attack e4 again and retreat the attacked knight to d7, ready to support c5.',
       ],
-      ['Winawer', 'Bb4 e5 c5', 'Pin the defender on c3. Meet the closed center by attacking d4.'],
+      [
+        'Winawer',
+        'Bb4 e5 c5',
+        'Use your bishop to trap the knight in front of its king. Then attack the pawn on d4.',
+      ],
     ],
   ],
   [
@@ -236,14 +252,14 @@ const repertoire = [
     'e4 c5',
     {
       ray: 'c5d4',
-      label: 'Fight for d4',
-      text: 'From c5 your pawn controls d4. If White pushes a pawn there, you can trade a flank pawn for a central one. That also clears the c-file on your side, giving a rook a useful route into the game.',
+      label: 'Play for a counterattack',
+      text: 'Good if you like sharp games. Your side pawn fights for the middle and can open a path for your rook when pawns trade.',
     },
-    ['Fight for d4 from the flank. A later exchange can open the c-file for your rook.'],
+    ['Use a side pawn to stop White from taking the whole center.'],
     [
       'Nf3',
       'Open Sicilian setups',
-      'White often plans a central d4 break.',
+      'White wants to push a second pawn into the middle.',
       [
         'Control e5',
         'd6 d4 cxd4 Nxd4 Nf6',
@@ -258,11 +274,11 @@ const repertoire = [
     [
       'c3',
       'Alapin',
-      'White wants two pawns abreast on e4 and d4.',
+      'White wants two pawns side by side in the center.',
       [
         'Immediate challenge',
         'd5 exd5 Qxd5',
-        'Strike at e4. With c3 occupied by a pawn, White cannot chase your queen with Nc3.',
+        'Attack the center pawn. After the trade, your queen can safely take back.',
       ],
       [
         'Knight pressure',
@@ -276,13 +292,12 @@ const repertoire = [
     'Queen’s Gambit Declined',
     'd4 d5 c4 e6',
     {
-      ray: 'e6d5',
-      label: 'Keep a foothold on d5',
-      text: 'White wants to lure your d5 pawn away with c4. By backing it up with e6, you can put another pawn on d5 if White captures. Your bishop on c8 has less room, so look for a chance to free it by challenging d4 with c5.',
+      label: 'Stand your ground',
+      text: 'Keep a pawn in the middle and protect it with another pawn. This gives your pieces a safe place to start, but one bishop will need help getting out.',
     },
     [
       'Claim central space and prevent an easy e4.',
-      'Support d5 with the e-pawn and open your dark-square bishop.',
+      'Protect your center pawn and make room for your bishop.',
     ],
     [
       'Nc3',
@@ -302,7 +317,7 @@ const repertoire = [
     [
       'Nf3',
       'Flexible development',
-      'White protects d4 and delays the queen’s knight.',
+      'White’s knight protects the center pawn.',
       ['Solid setup', 'Nf6 Nc3 Be7', 'Bring both kingside pieces out and prepare to castle.'],
       [
         'Tarrasch setup',
@@ -333,11 +348,22 @@ let mastered = new Set()
 try {
   mastered = new Set(JSON.parse(localStorage.getItem(lessonKey) || '[]'))
 } catch {}
+function saveMastery() {
+  try {
+    localStorage.setItem(lessonKey, JSON.stringify([...mastered]))
+  } catch {
+    lessonMessage = 'Progress is available for this session only.'
+  }
+}
 function lineKey(o, b, l) {
   return [o.base, b[0], l[1]].join(' ')
 }
 function lessonExpected() {
-  return studying && stageName === 'play' && moves[at]?.color === lessonSide ? moves[at] : null
+  return studying &&
+    (stageName === 'play' || stageName === 'quiz') &&
+    moves[at]?.color === lessonSide
+    ? moves[at]
+    : null
 }
 function resetStudy() {
   clearTimeout(lessonTimer)
@@ -359,6 +385,7 @@ function setLessonBoard(san = '', ply) {
   board(true)
 }
 function libraryView(side = lessonSide) {
+  practice = null
   lessonSide = side
   flip = side === 'b'
   stageName = 'catalog'
@@ -390,9 +417,168 @@ function previewOpening(o, replay = false) {
 }
 function planArrow() {
   const ray = course.plan.ray
+  if (!ray) return null
   return { from: ray.slice(0, 2), to: ray.slice(2) }
 }
-function learnBase(o) {
+
+// A round covers one line per reply. Keep the other lines available for the next round.
+let practice = null
+function shuffleStudy(items) {
+  const result = [...items]
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[result[i], result[j]] = [result[j], result[i]]
+  }
+  return result
+}
+function newPractice(o, previous = []) {
+  const replies = shuffleStudy(o.branches).map((b) => {
+    const lines = shuffleStudy(b.slice(3)).filter((l) => !previous.some((r) => r.line === l))
+    return { branch: b, line: lines.find((l) => !mastered.has(lineKey(o, b, l))) || lines[0] }
+  })
+  return { replies, index: -1, queue: [], cards: [], total: 0 }
+}
+function practiceReply() {
+  const r = practice.replies[++practice.index]
+  variation = r.branch
+  route = r.line
+  startStudy()
+  animateStudy(moves[course.base.split(' ').length])
+}
+function finishPart() {
+  const base = course.base.split(' ').length
+  const cards = []
+  for (let ply = route ? base + 1 : lessonSide === 'w' ? 0 : 1; ply < moves.length; ply += 2)
+    cards.push({
+      san: moves.map((m) => m.san).join(' '),
+      ply,
+      topic: route?.[0] || 'Setup',
+      idea: route?.[2],
+    })
+  practice.cards.push(...cards)
+  if (practice.index === 0) {
+    stageName = 'nextReply'
+    lessonPanel()
+    return
+  }
+  practice.queue = shuffleStudy(practice.cards)
+  if (practice.queue.length > 1 && practice.queue[0] === cards.at(-1))
+    practice.queue.push(practice.queue.shift())
+  practice.total = practice.queue.length
+  stageName = 'readyQuiz'
+  lessonPanel()
+}
+function nextCard() {
+  if (!practice.queue.length) {
+    if (practice.index >= 0) {
+      for (const r of practice.replies) mastered.add(lineKey(course, r.branch, r.line))
+      saveMastery()
+    }
+    stageName = practice.index < 0 ? 'readyReplies' : 'finished'
+    lessonPanel()
+    return
+  }
+  const card = practice.queue[0]
+  stageName = 'quiz'
+  assisted = false
+  setLessonBoard(card.san, card.ply)
+  lessonPanel()
+}
+function answerCard(dropped) {
+  const card = practice.queue.shift()
+  if (assisted) practice.queue.push(card)
+  const m = moves[at++]
+  stageName = 'answered'
+  resetStudy()
+  board(true)
+  animateStudy(m, dropped)
+  lessonPanel()
+}
+function practicePanel(button, sideName) {
+  const { index, queue, total, replies } = practice
+  const progress =
+    '<div class="studyKicker">' +
+    (index < 0 ? 'Setup' : index === 0 ? 'First reply' : 'Second reply') +
+    '</div>'
+  const action = (label, fn) => button(label, fn, 'go')
+  const compare = button('Explore lines', branches, 'studyLink replaySetup')
+  if (stageName === 'readyQuiz')
+    return (
+      progress +
+      '<h3>' +
+      (index < 0 ? 'Try it from memory' : 'Mix it up') +
+      '</h3><p>' +
+      (index < 0
+        ? 'Play your moves again, one position at a time.'
+        : 'You’ll see positions from the setup and both replies in a different order.') +
+      ' Missed moves and hints come back for another try.</p>' +
+      action('Practice positions', nextCard) +
+      compare
+    )
+  if (stageName === 'readyReplies' || stageName === 'nextReply')
+    return (
+      progress +
+      '<h3>' +
+      (index < 0 ? 'Setup learned' : 'First reply complete') +
+      '</h3><p>' +
+      (index < 0
+        ? 'Now see how your opponent can respond in two different ways.'
+        : 'Same opening, different reply. Watch what changes.') +
+      '</p>' +
+      action(index < 0 ? 'Face first reply' : 'Face second reply', practiceReply) +
+      compare
+    )
+  if (stageName === 'finished')
+    return (
+      '<div class="studyKicker">Practice complete</div><h3>Both replies covered ✓</h3><p>You solved every position on your own. Try the other two lines or pick one to play from the start.</p>' +
+      (lessonMessage ? '<p>' + esc(lessonMessage) + '</p>' : '') +
+      action('Practice other lines', () => learnBase(course, replies)) +
+      compare
+    )
+  const done = total - queue.length
+  let html = '<div class="studyKicker">From memory · ' + done + ' / ' + total + '</div>'
+  if (stageName === 'answered')
+    return (
+      html +
+      '<h3 aria-live="polite">' +
+      moves[at - 1].san +
+      ' ✓</h3><p>' +
+      (assisted ? 'Let’s try this position again without help.' : 'You got it.') +
+      '</p>' +
+      action(queue.length ? 'Next position' : 'Continue', nextCard)
+    )
+  return html + '<h3>' + queue[0].topic + '</h3>' + turnPanel(button, sideName, true)
+}
+function turnPanel(button, sideName, testing) {
+  const next = lessonExpected()
+  let html =
+    '<h3 aria-live="polite">' +
+    (next ? (reveal ? 'Play ' + next.san : sideName + ' to move') : 'Opponent to move…') +
+    '</h3>'
+  if (next && (!testing || reveal))
+    html +=
+      '<p>' +
+      (at < course.base.split(' ').length
+        ? course.ideas[Math.floor(at / 2)]
+        : stageName === 'quiz'
+          ? practice.queue[0].idea
+          : route?.[2] || '') +
+      '</p>'
+  if (lessonMessage) html += '<p role="status">' + esc(lessonMessage) + '</p>'
+  if (next && !reveal)
+    html += button(
+      'Hint',
+      () => {
+        reveal = assisted = true
+        paintArrows()
+        lessonPanel()
+      },
+      'outline',
+    )
+  return html
+}
+function learnBase(o, previous = []) {
+  practice = newPractice(o, previous)
   course = o
   variation = route = null
   recall = false
@@ -409,6 +595,7 @@ function startStudy() {
   teachTurn()
 }
 function branches() {
+  practice = null
   stageName = 'branches'
   variation = route = null
   recall = false
@@ -431,6 +618,7 @@ function animateStudy(m, dropped = false) {
 }
 function teachTurn() {
   if (at === moves.length) {
+    if (practice) return finishPart()
     if (!route) {
       stageName = 'branches'
       lessonPanel()
@@ -439,11 +627,7 @@ function teachTurn() {
     stageName = 'done'
     if (recall && !assisted) {
       mastered.add(lineKey(course, variation, route))
-      try {
-        localStorage.setItem(lessonKey, JSON.stringify([...mastered]))
-      } catch {
-        lessonMessage = 'Progress is available for this session only.'
-      }
+      saveMastery()
     }
   }
   lessonPanel()
@@ -469,7 +653,8 @@ function advanceStudy(dropped = false) {
 function tryStudy(m, dropped) {
   const expected = lessonExpected()
   if (!expected) return
-  if (expected.lan === m.lan) return advanceStudy(dropped)
+  if (expected.lan === m.lan)
+    return stageName === 'quiz' ? answerCard(dropped) : advanceStudy(dropped)
   assisted = true
   selected = ''
   targets = []
@@ -562,12 +747,21 @@ function lessonPanel() {
           () => previewOpening(course, !playing),
           'studyLink replaySetup',
         )
+    } else if (practice && stageName !== 'play') {
+      html += practicePanel(button, sideName)
     } else {
       if (!recall) {
         html +=
           '<div class="studySteps">' +
-          ['Base', 'Replies', 'Lines']
-            .map((t, i) => '<span class="' + (i <= phase ? 'filled' : '') + '">' + t + '</span>')
+          (practice ? ['Setup', 'Reply 1', 'Reply 2'] : ['Base', 'Replies', 'Lines'])
+            .map(
+              (t, i) =>
+                '<span class="' +
+                (i <= (practice ? practice.index + 1 : phase) ? 'filled' : '') +
+                '">' +
+                t +
+                '</span>',
+            )
             .join('') +
           '</div>'
       } else html += '<div class="studyKicker">From memory · ' + route[0] + '</div>'
@@ -591,29 +785,24 @@ function lessonPanel() {
           )
         html += button('‹ Compare replies', branches)
       } else if (stageName === 'play') {
-        const next = lessonExpected()
-        const show = !recall || reveal
-        const idea = at < baseCount ? course.ideas[Math.floor(at / 2)] : route?.[2]
-        html +=
-          '<h3 aria-live="polite">' +
-          (next ? (show ? 'Play ' + next.san : sideName + ' to move') : 'Opponent to move…') +
-          '</h3>'
-        if (next && show) html += '<p>' + idea + '</p>'
-        if (lessonMessage) html += '<p role="status">' + esc(lessonMessage) + '</p>'
-        if (next && recall && !reveal)
-          html += button(
-            'Hint',
-            () => {
-              reveal = assisted = true
-              paintArrows()
-              lessonPanel()
-            },
-            'outline',
-          )
+        if (variation && !recall)
+          html +=
+            '<div class="studyKicker">' +
+            variation[1] +
+            ' · ' +
+            route[0] +
+            '</div><p>' +
+            variation[2] +
+            '</p>'
+        html += turnPanel(button, sideName, recall)
         html +=
           '<div class="studyTop">' +
           button('Restart', startStudy) +
-          (variation ? button('Other lines', () => chooseBranch(variation)) : '') +
+          (practice
+            ? button('Explore lines', branches)
+            : variation
+              ? button('Other lines', () => chooseBranch(variation))
+              : '') +
           '</div>'
       } else {
         html +=
