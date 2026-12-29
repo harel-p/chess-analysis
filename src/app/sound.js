@@ -119,8 +119,15 @@ function flashAward(m) {
   el.className = 'wow'
   el.setAttribute('role', 'status')
   el.innerHTML = '<strong>!!</strong><em>Brilliant!</em>'
-  el.style.setProperty('--shift', x === 7 ? '-72%' : x === 0 ? '0%' : '-22%')
-  el.style.setProperty('--labelY', y === 0 ? '88%' : '-20%')
+  for (let i = 0; i < 8; i++) {
+    const spark = document.createElement('span')
+    spark.className = 'glint'
+    spark.style.setProperty('--angle', i * 45 + 22.5 + 'deg')
+    spark.style.setProperty('--delay', 55 + (i % 3) * 38 + 'ms')
+    el.append(spark)
+  }
+  el.style.setProperty('--shift', x === 7 ? '-78%' : x === 0 ? '-22%' : '-50%')
+  el.style.setProperty('--labelY', y === 0 ? '98%' : '-37%')
   square.classList.remove('pRight')
   square.classList.add('rewarded')
   square.append(el)

@@ -134,7 +134,7 @@ function load(
     a = c.history({ verbose: true })
   if (!a.length || a[0].before !== new Chess().fen())
     throw Error('Use a standard chess game from the starting position.')
-  if (puzzleMode) {
+  if (puzzleMode || studying) {
     let fromGame = !!training
     stopPuzzles()
     setSection(false)

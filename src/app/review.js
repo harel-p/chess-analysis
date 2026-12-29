@@ -315,6 +315,7 @@ by('playLine').onclick = () => {
 
 function render(scroll = false) {
   if (!drag) board()
+  if (studying) return
   if (home) return homePanel()
   opening()
   meter(preview ? preview.score : branch ? response?.after || liveScore : scores[at])

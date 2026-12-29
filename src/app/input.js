@@ -59,6 +59,7 @@ function playSquare(s, promotion, dropped = false) {
     return
   }
   let m = c.move({ from: selected, to: s, promotion })
+  if (studying) return tryStudy(m, dropped)
   if (puzzleMode) return puzzleAttempt(m, dropped)
   if (home) {
     let best = candidates[0]
@@ -163,7 +164,8 @@ function paintMarks() {
 }
 function paintArrows() {
   let hint = null
-  if (puzzleMode) {
+  if (studying) hint = !recall || reveal ? lessonExpected() : null
+  else if (puzzleMode) {
     if (puzzle?.wrong && puzzle.cursor == null) hint = puzzle.replyArrow
   } else if (home) {
     if (exploring && positionMove?.before === currentFen())
@@ -250,6 +252,7 @@ by('board').onpointerdown = (e) => {
     startMark(e)
     return
   }
+  if (studying && !lessonExpected()) return
   if (e.button === 0 && (drawing || marks.size)) clearMarks()
   if (puzzleMode && (pBusy || !puzzle || puzzle.done || puzzle.cursor != null)) return
   if (

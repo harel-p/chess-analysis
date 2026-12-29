@@ -46,7 +46,12 @@ function resumeLine() {
     setPosition(initialFen)
   }
 }
-function setSection(isPuzzle) {
+function setSection(isPuzzle, learn = false) {
+  if (studying) resetStudy()
+  studying = learn
+  by('study').hidden = !learn
+  document.body.classList.toggle('learning', learn)
+  by('studyLink').removeAttribute('aria-current')
   by('skillBox').open = false
   puzzleMode = isPuzzle
   document.body.classList.toggle('puzzling', isPuzzle)
@@ -56,7 +61,11 @@ function setSection(isPuzzle) {
   document.title = isPuzzle ? 'puzzles · chess analysis.' : 'chess analysis.'
   by('analysisLink').removeAttribute('aria-current')
   by('puzzleLink').removeAttribute('aria-current')
-  by(isPuzzle ? 'puzzleLink' : 'analysisLink').setAttribute('aria-current', 'page')
+  if (learn) document.title = 'openings · chess analysis.'
+  by(learn ? 'studyLink' : isPuzzle ? 'puzzleLink' : 'analysisLink').setAttribute(
+    'aria-current',
+    'page',
+  )
 }
 function stopPuzzles() {
   dismissPromotion()
@@ -74,6 +83,8 @@ function stopPuzzles() {
   puzzle = null
 }
 function switchSection(showMap, push = true) {
+  const learn = showMap === 'openings'
+  showMap = showMap === true
   storeLine()
   stopPuzzles()
   stopPlayback()
@@ -87,6 +98,7 @@ function switchSection(showMap, push = true) {
   follow = false
   summary = false
   source = result = drawReason = ''
+  liveAward = ''
   currentReview = clocks = viewSide = null
   users = []
   names = ['White', 'Black']
@@ -101,14 +113,16 @@ function switchSection(showMap, push = true) {
   by('reviewSide').className = 'home'
   by('fenBox').open = false
   by('status').textContent = by('fenError').textContent = ''
-  setSection(showMap)
+  setSection(showMap, learn)
   notes(false)
   meter({ cp: 0 })
   render()
+  if (learn) libraryView()
   if (showMap) showMapScreen()
   if (push) {
-    let link = showMap ? '?puzzles' : './'
-    if (location.search === (showMap ? '?puzzles' : '')) history.replaceState(null, '', link)
+    let link = learn ? '?openings' : showMap ? '?puzzles' : './'
+    if (location.search === (learn ? '?openings' : showMap ? '?puzzles' : ''))
+      history.replaceState(null, '', link)
     else history.pushState(null, '', link)
   }
 }
@@ -119,6 +133,7 @@ function linkSection(id, isPuzzle) {
     switchSection(isPuzzle)
   }
 }
+linkSection('studyLink', 'openings')
 linkSection('analysisLink', false)
 linkSection('puzzleLink', true)
 by('positionHome').onclick = () => switchSection(false)
@@ -127,5 +142,10 @@ by('clearLine').onclick = () => {
   render()
 }
 window.addEventListener('popstate', () =>
-  switchSection(new URLSearchParams(location.search).has('puzzles'), false),
+  switchSection(
+    new URLSearchParams(location.search).has('openings')
+      ? 'openings'
+      : new URLSearchParams(location.search).has('puzzles'),
+    false,
+  ),
 )

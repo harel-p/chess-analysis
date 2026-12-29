@@ -209,6 +209,10 @@ document.onkeydown = (e) => {
     /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)
   )
     return
+  if (studying) {
+    if (e.key === 'Escape') clearMarks()
+    return
+  }
   if (puzzleMode && e.key.startsWith('Arrow')) {
     if (puzzle) {
       e.preventDefault()
