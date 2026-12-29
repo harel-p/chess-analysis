@@ -164,7 +164,13 @@ function paintMarks() {
 }
 function paintArrows() {
   let hint = null
-  if (studying) hint = !recall || reveal ? lessonExpected() : null
+  if (studying)
+    hint =
+      stageName === 'preview' && at === moves.length
+        ? planArrow()
+        : !recall || reveal
+          ? lessonExpected()
+          : null
   else if (puzzleMode) {
     if (puzzle?.wrong && puzzle.cursor == null) hint = puzzle.replyArrow
   } else if (home) {

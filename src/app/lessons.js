@@ -5,6 +5,11 @@ const repertoire = [
     'w',
     'Italian Game',
     'e4 e5 Nf3 Nc6 Bc4',
+    {
+      ray: 'c4f7',
+      label: 'Pressure on f7',
+      text: 'Look along the bishop’s diagonal from c4. Only the black king guards f7. Moving your e-pawn cleared that diagonal, and developing the knight and bishop also cleared the way to castle. Keep the pressure on while you prepare d4.',
+    },
     [
       'Take the center and open the bishop’s diagonal.',
       'Attack e5 and get closer to castling.',
@@ -37,6 +42,11 @@ const repertoire = [
     'w',
     'London System',
     'd4 d5 Nf3 Nf6 Bf4',
+    {
+      ray: 'f4c7',
+      label: 'Free your bishop',
+      text: 'Your bishop is already aiming at c7. If you had played e3 first, your own pawn would have blocked its way out. Now you can build a sturdy triangle with pawns on c3, d4 and e3 while the bishop stays active.',
+    },
     [
       'Claim space and control e5.',
       'Support d4 and develop toward the kingside.',
@@ -73,6 +83,11 @@ const repertoire = [
     'w',
     'Queen’s Gambit',
     'd4 d5 c4',
+    {
+      ray: 'c4d5',
+      label: 'Draw a pawn away',
+      text: 'Black’s d5 pawn controls e4. Offering your c-pawn tempts it away from the center. If Black takes, you can build a big pawn center with e4 and often win the pawn back with your bishop.',
+    },
     ['Occupy d4 and control e5.', 'Offer the c-pawn to draw Black’s d-pawn away from the center.'],
     [
       'e6',
@@ -109,6 +124,11 @@ const repertoire = [
     'w',
     'Ruy Lopez',
     'e4 e5 Nf3 Nc6 Bb5',
+    {
+      ray: 'b5c6',
+      label: 'Attack the defender',
+      text: 'The knight on c6 protects e5, the pawn your knight attacks. Your bishop puts pressure on that defender. You can castle and strengthen your center before deciding whether to trade. Taking the knight right away doesn’t win a free pawn.',
+    },
     [
       'Open the center and the f1 bishop’s path.',
       'Attack e5 with a developing move.',
@@ -141,6 +161,11 @@ const repertoire = [
     'b',
     'Caro-Kann Defense',
     'e4 c6 d4 d5',
+    {
+      ray: 'c6d5',
+      label: 'Support the center',
+      text: 'Your c6 pawn backs up d5, so if White takes there you can recapture with a pawn. That leaves your e-pawn at home and the diagonal from c8 clear. Try to get that bishop out before playing e6.',
+    },
     [
       'Support a future d5 push while leaving the c8 bishop free.',
       'Challenge e4 with a pawn protected by c6.',
@@ -180,6 +205,11 @@ const repertoire = [
     'b',
     'French Defense',
     'e4 e6 d4 d5',
+    {
+      ray: 'd5e4',
+      label: 'Challenge the pawn chain',
+      text: 'Your d5 pawn attacks e4 with support from e6. If White pushes to e5, go after the pawn that holds it up by playing c5 against d4. Your light-squared bishop is boxed in, so opening the center can help it find a way out.',
+    },
     ['Prepare d5 and free the f8 bishop.', 'Challenge White’s e4 pawn with support from e6.'],
     [
       'e5',
@@ -204,6 +234,11 @@ const repertoire = [
     'b',
     'Sicilian Defense',
     'e4 c5',
+    {
+      ray: 'c5d4',
+      label: 'Fight for d4',
+      text: 'From c5 your pawn controls d4. If White pushes a pawn there, you can trade a flank pawn for a central one. That also clears the c-file on your side, giving a rook a useful route into the game.',
+    },
     ['Fight for d4 from the flank. A later exchange can open the c-file for your rook.'],
     [
       'Nf3',
@@ -240,6 +275,11 @@ const repertoire = [
     'b',
     'Queen’s Gambit Declined',
     'd4 d5 c4 e6',
+    {
+      ray: 'e6d5',
+      label: 'Keep a foothold on d5',
+      text: 'White wants to lure your d5 pawn away with c4. By backing it up with e6, you can put another pawn on d5 if White captures. Your bishop on c8 has less room, so look for a chance to free it by challenging d4 with c5.',
+    },
     [
       'Claim central space and prevent an easy e4.',
       'Support d5 with the e-pawn and open your dark-square bishop.',
@@ -271,7 +311,11 @@ const repertoire = [
       ],
     ],
   ],
-].map(([side, title, base, ideas, ...branches]) => ({ side, title, base, ideas, branches }))
+].map(([side, title, base, plan, ideas, ...branches]) => {
+  const c = new Chess()
+  for (const token of base.split(' ')) c.move(token)
+  return { side, title, base, plan, ideas, branches, fen: c.fen() }
+})
 
 let studying = false,
   lessonTimer,
@@ -322,6 +366,31 @@ function libraryView(side = lessonSide) {
   recall = false
   setLessonBoard()
   lessonPanel()
+}
+function previewOpening(o, replay = false) {
+  course = o
+  variation = route = null
+  recall = false
+  stageName = 'preview'
+  setLessonBoard(o.base, replay ? 0 : undefined)
+  lessonPanel()
+  if (!replay && matchMedia('(max-width:820px)').matches)
+    by('board').scrollIntoView({ block: 'start' })
+  if (replay) {
+    function step() {
+      if (!studying || stageName !== 'preview' || course !== o) return
+      const m = moves[at++]
+      board(true)
+      animateStudy(m)
+      lessonPanel()
+      if (at < moves.length) lessonTimer = setTimeout(step, 750)
+    }
+    lessonTimer = setTimeout(step, 360)
+  }
+}
+function planArrow() {
+  const ray = course.plan.ray
+  return { from: ray.slice(0, 2), to: ray.slice(2) }
 }
 function learnBase(o) {
   course = o
@@ -435,7 +504,7 @@ function lessonPanel() {
   let html = ''
   if (stageName === 'catalog') {
     html =
-      '<div class="studyKicker">Opening practice</div><h2>Choose an opening</h2><p>Learn the setup, compare replies, then play a line from memory.</p><div class="studyTabs">' +
+      '<div class="studyKicker">Opening practice</div><h2>Choose an opening</h2><p>Pick a position to see the plan behind it.</p><div class="studyTabs">' +
       ['w', 'b']
         .map((s) =>
           button(
@@ -451,9 +520,15 @@ function lessonPanel() {
         b.slice(3).filter((l) => mastered.has(lineKey(o, b, l))),
       ).length
       html += button(
-        o.title + '<span>' + (count ? count + ' / 4' : '→') + '</span>',
-        () => learnBase(o),
-        'studyRow',
+        '<span aria-hidden="true" class="mini">' +
+          miniature(o.fen, o.side === 'b') +
+          '</span>' +
+          o.title +
+          '<span>' +
+          (count ? count + ' / 4' : '→') +
+          '</span>',
+        () => previewOpening(o),
+        'studyRow openingCard',
         o.base,
       )
     }
@@ -468,79 +543,100 @@ function lessonPanel() {
       '</small></div><h2>' +
       course.title +
       '</h2>'
-    if (!recall) {
+    if (stageName === 'preview') {
+      const playing = at < moves.length
       html +=
-        '<div class="studySteps">' +
-        ['Base', 'Replies', 'Lines']
-          .map((t, i) => '<span class="' + (i <= phase ? 'filled' : '') + '">' + t + '</span>')
-          .join('') +
-        '</div>'
-    } else html += '<div class="studyKicker">From memory · ' + route[0] + '</div>'
-    if (at) html += '<div class="studyMoves">' + studyNotation() + '</div>'
-    if (stageName === 'branches') {
-      html += '<h3>How might ' + (lessonSide === 'w' ? 'Black' : 'White') + ' reply?</h3>'
-      for (const b of course.branches)
-        html += button('<b>' + b[0] + '</b> ' + b[1], () => chooseBranch(b), 'studyRow', b[2])
-      html += button('Replay base', () => learnBase(course))
-    } else if (stageName === 'lines') {
-      html += '<h3>' + variation[1] + '</h3><p>' + variation[2] + '</p>'
-      for (const l of variation.slice(3))
+        '<div class="studyMoves">' +
+        (studyNotation() || 'Starting position') +
+        '</div>' +
+        '<div class="planCoach">' +
+        by('coach').querySelector('.mascot').outerHTML +
+        '<div><strong>' +
+        course.plan.label +
+        '</strong><p>' +
+        course.plan.text +
+        '</p></div></div>' +
+        button('Learn setup →', () => learnBase(course), 'go') +
+        button(
+          playing ? 'Show final position' : 'Replay setup',
+          () => previewOpening(course, !playing),
+          'studyLink replaySetup',
+        )
+    } else {
+      if (!recall) {
+        html +=
+          '<div class="studySteps">' +
+          ['Base', 'Replies', 'Lines']
+            .map((t, i) => '<span class="' + (i <= phase ? 'filled' : '') + '">' + t + '</span>')
+            .join('') +
+          '</div>'
+      } else html += '<div class="studyKicker">From memory · ' + route[0] + '</div>'
+      if (at) html += '<div class="studyMoves">' + studyNotation() + '</div>'
+      if (stageName === 'branches') {
+        html += '<h3>How might ' + (lessonSide === 'w' ? 'Black' : 'White') + ' reply?</h3>'
+        for (const b of course.branches)
+          html += button('<b>' + b[0] + '</b> ' + b[1], () => chooseBranch(b), 'studyRow', b[2])
+        html += button('Replay base', () => learnBase(course))
+      } else if (stageName === 'lines') {
+        html += '<h3>' + variation[1] + '</h3><p>' + variation[2] + '</p>'
+        for (const l of variation.slice(3))
+          html += button(
+            l[0] + '<span>' + (mastered.has(lineKey(course, variation, l)) ? '✓' : '→') + '</span>',
+            () => {
+              route = l
+              startStudy()
+            },
+            'studyRow',
+            l[1],
+          )
+        html += button('‹ Compare replies', branches)
+      } else if (stageName === 'play') {
+        const next = lessonExpected()
+        const show = !recall || reveal
+        const idea = at < baseCount ? course.ideas[Math.floor(at / 2)] : route?.[2]
+        html +=
+          '<h3 aria-live="polite">' +
+          (next ? (show ? 'Play ' + next.san : sideName + ' to move') : 'Opponent to move…') +
+          '</h3>'
+        if (next && show) html += '<p>' + idea + '</p>'
+        if (lessonMessage) html += '<p role="status">' + esc(lessonMessage) + '</p>'
+        if (next && recall && !reveal)
+          html += button(
+            'Hint',
+            () => {
+              reveal = assisted = true
+              paintArrows()
+              lessonPanel()
+            },
+            'outline',
+          )
+        html +=
+          '<div class="studyTop">' +
+          button('Restart', startStudy) +
+          (variation ? button('Other lines', () => chooseBranch(variation)) : '') +
+          '</div>'
+      } else {
+        html +=
+          '<h3>' +
+          (recall ? (assisted ? 'Line complete' : 'Played from memory ✓') : 'Line complete') +
+          '</h3><p>' +
+          route[2] +
+          '</p>'
+        if (lessonMessage) html += '<p>' + lessonMessage + '</p>'
         html += button(
-          l[0] + '<span>' + (mastered.has(lineKey(course, variation, l)) ? '✓' : '→') + '</span>',
+          recall ? 'Practice again' : 'Play from memory →',
           () => {
-            route = l
+            recall = true
             startStudy()
           },
-          'studyRow',
-          l[1],
+          'go',
         )
-      html += button('‹ Compare replies', branches)
-    } else if (stageName === 'play') {
-      const next = lessonExpected()
-      const show = !recall || reveal
-      const idea = at < baseCount ? course.ideas[Math.floor(at / 2)] : route?.[2]
-      html +=
-        '<h3 aria-live="polite">' +
-        (next ? (show ? 'Play ' + next.san : sideName + ' to move') : 'Opponent to move…') +
-        '</h3>'
-      if (next && show) html += '<p>' + idea + '</p>'
-      if (lessonMessage) html += '<p role="status">' + esc(lessonMessage) + '</p>'
-      if (next && recall && !reveal)
-        html += button(
-          'Hint',
-          () => {
-            reveal = assisted = true
-            paintArrows()
-            lessonPanel()
-          },
-          'outline',
-        )
-      html +=
-        '<div class="studyTop">' +
-        button('Restart', startStudy) +
-        (variation ? button('Other lines', () => chooseBranch(variation)) : '') +
-        '</div>'
-    } else {
-      html +=
-        '<h3>' +
-        (recall ? (assisted ? 'Line complete' : 'Played from memory ✓') : 'Line complete') +
-        '</h3><p>' +
-        route[2] +
-        '</p>'
-      if (lessonMessage) html += '<p>' + lessonMessage + '</p>'
-      html += button(
-        recall ? 'Practice again' : 'Play from memory →',
-        () => {
-          recall = true
-          startStudy()
-        },
-        'go',
-      )
-      html +=
-        '<div class="studyTop">' +
-        button('Other lines', () => chooseBranch(variation)) +
-        button('Compare replies', branches) +
-        '</div>'
+        html +=
+          '<div class="studyTop">' +
+          button('Other lines', () => chooseBranch(variation)) +
+          button('Compare replies', branches) +
+          '</div>'
+      }
     }
   }
   panel.innerHTML = html
