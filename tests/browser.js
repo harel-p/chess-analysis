@@ -46,7 +46,14 @@ try {
     for (const sq of [lan.slice(0, 2), lan.slice(2, 4)])
       await click('#board [data-square="' + sq + '"]')
   }
+  assert.equal(await page.locator('#study .mini').count(), 4)
   await studyClick('Italian Game')
+  assert.match(await page.innerText('#study .planCoach'), /f7/)
+  assert.equal(await page.locator('#board [data-square="c4"] svg').count(), 1)
+  assert((await page.locator('#annotations path').count()) > 0)
+  await studyClick('Replay setup')
+  await studyClick('Show final position')
+  await studyClick('Learn setup')
   await studyMove('d2d4')
   assert.match(await page.innerText('#study'), /is legal/)
   const italian = ['e2e4', 'g1f3', 'f1c4', 'd2d3', 'e1g1']
@@ -62,6 +69,8 @@ try {
   assert.match(await page.innerText('#study'), /1 \/ 4/)
   await studyClick('Black')
   await studyClick('Caro-Kann')
+  assert.match(await page.innerText('#study .planCoach'), /c6/)
+  await studyClick('Learn setup')
   await studyMove('c7c6')
   await studyMove('d7d5')
   await studyClick('Advance')
