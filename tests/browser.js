@@ -54,10 +54,56 @@ try {
   await studyClick('Replay setup')
   await studyClick('Show final position')
   await studyClick('Learn setup')
+  assert.equal(await page.locator('#annotations path').count(), 0)
   await studyMove('d2d4')
   assert.match(await page.innerText('#study'), /is legal/)
   const italian = ['e2e4', 'g1f3', 'f1c4', 'd2d3', 'e1g1']
   for (const m of italian.slice(0, 3)) await studyMove(m)
+  const setupAnswer = async () =>
+    (await page.locator('#board [data-square="e2"] svg').count())
+      ? 'e2e4'
+      : (await page.locator('#board [data-square="g1"] svg').count())
+        ? 'g1f3'
+        : 'f1c4'
+  await studyClick('Practice positions')
+  await studyClick('Hint')
+  assert(await page.locator('#annotations path').count())
+  const first = await setupAnswer()
+  for (let i = 0; i < 4; i++) {
+    const answer = await setupAnswer()
+    if (i === 3) assert.equal(answer, first)
+    await studyMove(answer)
+    await studyClick(i === 3 ? 'Continue' : 'Next position')
+  }
+  const plans = {
+    'Quiet center': ['d2d3', 'e1g1'],
+    'Central break': ['c2c3', 'd2d4'],
+    'Steady development': ['d2d3', 'e1g1'],
+    'Attack f7': ['f3g5', 'e4d5'],
+  }
+  const seen = new Set()
+  for (const label of ['Face first reply', 'Face second reply']) {
+    await studyClick(label)
+    const [reply, plan] = (await page.textContent('#study .studyKicker')).split(' · ')
+    seen.add(reply)
+    for (const m of plans[plan]) await studyMove(m)
+  }
+  assert.equal(seen.size, 2)
+  await studyClick('Practice positions')
+  for (let i = 0; i < 7; i++) {
+    const topic = await page.locator('#study h3').first().textContent()
+    if (topic === 'Setup') await studyMove(await setupAnswer())
+    else {
+      const [a, b] = plans[topic]
+      const start = await page.locator('#board [data-square="' + a.slice(0, 2) + '"] svg').count()
+      await studyMove(start ? a : b)
+    }
+    await studyClick(i === 6 ? 'Continue' : 'Next position')
+  }
+  assert.match(await page.innerText('#study'), /Both replies covered/)
+  const completed = () => JSON.parse(localStorage.getItem('chess-analysis:openings:1')).length
+  assert.equal(await page.evaluate(completed), 2)
+  await studyClick('Explore lines')
   await studyClick('Bc5')
   await studyClick('Quiet center')
   for (const m of italian.slice(3)) await studyMove(m)
@@ -66,13 +112,15 @@ try {
   for (const m of italian) await studyMove(m)
   assert.match(await page.innerText('#study'), /Played from memory/)
   await page.reload()
-  assert.match(await page.innerText('#study'), /1 \/ 4/)
+  assert.match(await page.innerText('#study'), /[23] \/ 4/)
   await studyClick('Black')
   await studyClick('Caro-Kann')
+  assert.equal(await page.locator('#annotations path').count(), 0)
   assert.match(await page.innerText('#study .planCoach'), /c6/)
   await studyClick('Learn setup')
   await studyMove('c7c6')
   await studyMove('d7d5')
+  await studyClick('Explore lines')
   await studyClick('Advance')
   await studyClick('Bishop first')
   await studyMove('c8f5')
@@ -107,6 +155,7 @@ try {
   assert.equal(cached[0].scores.length, 5)
   assert.equal(cached[0].scores.at(-1).mate, 0)
   await click('#start')
+  assert.equal(await page.locator('#annotations path').count(), 0)
   await click('[data-nav="next"]')
   await click('[data-nav="last"]')
   for (const [result, winner, loser] of [
