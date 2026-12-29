@@ -811,3 +811,38 @@
     margin: 9px 0 5px;
   }
 }
+#study .openingCard {
+  display: flow-root;
+  padding: 24px 2px 10px;
+  line-height: 1.3;
+}
+#study .openingCard .mini {
+  float: left;
+  width: 72px;
+  margin: -14px 16px 0 0;
+}
+.planCoach {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 18px 0;
+}
+.planCoach > div:last-child {
+  padding: 14px 16px;
+  border-radius: 3px 15px 15px;
+  background: color-mix(in srgb, var(--green) 8%, transparent);
+}
+#study .planCoach p {
+  margin: 5px 0 0;
+  line-height: 1.55;
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+.planCoach strong,
+.planCoach .mascot {
+  color: var(--green);
+}
+#study .replaySetup {
+  display: block;
+  margin: 6px auto;
+}
