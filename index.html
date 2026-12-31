@@ -1315,13 +1315,16 @@ section {
     animation: none;
   }
 }
+#board .sq > svg {
+  z-index: 2;
+}
 #annotations {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
-  z-index: 6;
+  z-index: 1;
 }
 #board .sq.redMark {
   background: #ed6961 !important;
@@ -10569,15 +10572,25 @@ POSSIBILITY OF SUCH DAMAGE.
   function markShape({ from, to, color, opacity = 0.83 }) {
     let [a, b] = squareXY(from, flip), [c, d] = squareXY(to, flip);
     let x = a * 100 + 50, y = b * 100 + 50, u = c * 100 + 50, v = d * 100 + 50;
-    let start = "M" + x + " " + y;
-    if (Math.abs((a - c) * (b - d)) === 2) {
+    const occupied = (square) => by("board").querySelector('[data-square="' + square + '"] > svg');
+    const knight = Math.abs((a - c) * (b - d)) === 2;
+    const tail = occupied(from) ? 40 : 0;
+    const tip = occupied(to) ? 36 : 0;
+    let start = "";
+    if (knight) {
+      const sx = x, sy = y;
       if (Math.abs(a - c) === 2) x = u;
       else y = v;
-      start += " L" + x + " " + y;
+      start = `M${sx + Math.sign(x - sx) * tail} ${sy + Math.sign(y - sy) * tail} L${x} ${y}`;
     }
     let len = Math.hypot(u - x, v - y), dx = (u - x) / len, dy = (v - y) / len;
-    let baseX = u - 36 * dx, baseY = v - 36 * dy;
-    return '<g opacity="' + opacity + '" fill="' + color + '"><path d="' + start + " L" + (baseX + dx * 3) + " " + (baseY + dy * 3) + '" stroke="' + color + '" stroke-width="17" stroke-linejoin="round" stroke-linecap="round" fill="none"/><path d="M' + u + " " + v + " L" + (baseX - 24 * dy) + " " + (baseY + 24 * dx) + " L" + (baseX + 24 * dy) + " " + (baseY - 24 * dx) + ' Z"/></g>';
+    if (!knight) start = `M${x + dx * tail} ${y + dy * tail}`;
+    u -= tip * dx;
+    v -= tip * dy;
+    const head = Math.min(36, (len - tip - (knight ? 0 : tail)) * 0.8);
+    const width = head * 2 / 3;
+    let baseX = u - head * dx, baseY = v - head * dy;
+    return '<g opacity="' + opacity + '" fill="' + color + '"><path d="' + start + " L" + (baseX + dx * 3) + " " + (baseY + dy * 3) + '" stroke="' + color + '" stroke-width="17" stroke-linejoin="round" stroke-linecap="butt" fill="none"/><path d="M' + u + " " + v + " L" + (baseX - width * dy) + " " + (baseY + width * dx) + " L" + (baseX + width * dy) + " " + (baseY - width * dx) + ' Z"/></g>';
   }
   function paintSquares() {
     for (let el of by("board").querySelectorAll(".sq")) {
@@ -10637,6 +10650,7 @@ POSSIBILITY OF SUCH DAMAGE.
   }
   function startMark(e) {
     e.preventDefault();
+    if (studying && stageName === "preview") return;
     let from = pointSquare(e);
     if (!from || drag || drawing) return;
     follow = false;
