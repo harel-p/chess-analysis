@@ -335,11 +335,8 @@ const repertoire = [
 let studying = false,
   lessonTimer,
   lessonSide = 'w',
-  course = null,
-  variation = null,
-  route = null
+  course = null
 let stageName = 'catalog',
-  recall = false,
   assisted = false,
   reveal = false,
   lessonMessage = ''
@@ -367,6 +364,7 @@ function lessonExpected() {
 }
 function resetStudy() {
   clearTimeout(lessonTimer)
+  wrongStudy = null
   endFlight()
   clearMarks()
   dismissPromotion()
@@ -385,284 +383,207 @@ function setLessonBoard(san = '', ply) {
   board(true)
 }
 function libraryView(side = lessonSide) {
-  practice = null
+  chapters = []
   lessonSide = side
   flip = side === 'b'
   stageName = 'catalog'
-  course = variation = route = null
-  recall = false
+  course = null
   setLessonBoard()
   lessonPanel()
 }
-function previewOpening(o, replay = false) {
-  course = o
-  variation = route = null
-  recall = false
-  stageName = 'preview'
-  setLessonBoard(o.base, replay ? 0 : undefined)
-  lessonPanel()
-  if (!replay && matchMedia('(max-width:820px)').matches)
-    by('board').scrollIntoView({ block: 'start' })
-  if (replay) {
-    function step() {
-      if (!studying || stageName !== 'preview' || course !== o) return
-      const m = moves[at++]
-      board(true)
-      animateStudy(m)
-      lessonPanel()
-      if (at < moves.length) lessonTimer = setTimeout(step, 750)
-    }
-    lessonTimer = setTimeout(step, 360)
+// Each chapter is a walkthrough, a playable line, then shuffled recall.
+let chapter = 0,
+  chapters = [],
+  deck = [],
+  totalCards = 0,
+  wrongStudy = null
+function shuffled(items) {
+  const copy = [...items]
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[copy[i], copy[j]] = [copy[j], copy[i]]
   }
+  return copy
+}
+const bookChoices = new Map()
+for (const o of repertoire)
+  for (const b of o.branches)
+    for (const l of b.slice(3)) {
+      const c = new Chess()
+      for (const san of lineKey(o, b, l).split(' ')) {
+        const m = c.move(san)
+        if (!bookChoices.has(m.before)) bookChoices.set(m.before, new Set())
+        bookChoices.get(m.before).add(m.lan)
+      }
+    }
+function beginOpening(o) {
+  course = o
+  const branches = shuffled(o.branches).map((b) =>
+    shuffled(b.slice(3))
+      .map((l) => ({
+        name: b[1] + ' · ' + l[0],
+        san: lineKey(o, b, l),
+        start: o.base.split(' ').length,
+        branch: b,
+        line: l,
+        learned: mastered.has(lineKey(o, b, l)),
+      }))
+      .sort((a, b) => Number(a.learned) - Number(b.learned)),
+  )
+  chapters = [
+    { name: 'Setup', san: o.base, start: 0 },
+    ...branches[0]
+      .flatMap((_, i) => branches.map((lines) => lines[i]))
+      .sort((a, b) => Number(a.learned) - Number(b.learned)),
+  ]
+  chapter = 0
+  walkthrough()
+  if (matchMedia('(max-width:820px)').matches) by('board').scrollIntoView({ block: 'start' })
 }
 function planArrow() {
   const ray = course.plan.ray
-  if (!ray) return null
-  return { from: ray.slice(0, 2), to: ray.slice(2) }
+  return chapter === 0 && ray ? { from: ray.slice(0, 2), to: ray.slice(2) } : null
 }
-
-// A round covers one line per reply. Keep the other lines available for the next round.
-let practice = null
-function shuffleStudy(items) {
-  const result = [...items]
-  for (let i = result.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1))
-    ;[result[i], result[j]] = [result[j], result[i]]
-  }
-  return result
+function walkthrough() {
+  totalCards = 0
+  stageName = 'preview'
+  const part = chapters[chapter]
+  setLessonBoard(part.san, part.start)
+  studyStep(1)
 }
-function newPractice(o, previous = []) {
-  const replies = shuffleStudy(o.branches).map((b) => {
-    const lines = shuffleStudy(b.slice(3)).filter((l) => !previous.some((r) => r.line === l))
-    return { branch: b, line: lines.find((l) => !mastered.has(lineKey(o, b, l))) || lines[0] }
-  })
-  return { replies, index: -1, queue: [], cards: [], total: 0 }
+function animateStudy(m, dropped = false, back = false) {
+  const animate = !dropped && !matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (animate) slide(m, back)
+  moveSound(m, null, back, animate)
 }
-function practiceReply() {
-  const r = practice.replies[++practice.index]
-  variation = r.branch
-  route = r.line
-  startStudy()
-  animateStudy(moves[course.base.split(' ').length])
-}
-function finishPart() {
-  const base = course.base.split(' ').length
-  const cards = []
-  for (let ply = route ? base + 1 : lessonSide === 'w' ? 0 : 1; ply < moves.length; ply += 2)
-    cards.push({
-      san: moves.map((m) => m.san).join(' '),
-      ply,
-      topic: route?.[0] || 'Setup',
-      idea: route?.[2],
-    })
-  practice.cards.push(...cards)
-  if (practice.index === 0) {
-    stageName = 'nextReply'
-    lessonPanel()
-    return
-  }
-  practice.queue = shuffleStudy(practice.cards)
-  if (practice.queue.length > 1 && practice.queue[0] === cards.at(-1))
-    practice.queue.push(practice.queue.shift())
-  practice.total = practice.queue.length
-  stageName = 'readyQuiz'
+function studyStep(direction) {
+  if (stageName !== 'preview') return
+  if (direction === 1 && at === moves.length) return playChapter()
+  if (direction === -1 && at === chapters[chapter].start) return
+  const m = moves[direction === 1 ? at : at - 1]
+  resetStudy()
+  at += direction
+  board(true)
+  animateStudy(m, false, direction < 0)
   lessonPanel()
 }
-function nextCard() {
-  if (!practice.queue.length) {
-    if (practice.index >= 0) {
-      for (const r of practice.replies) mastered.add(lineKey(course, r.branch, r.line))
+function watchIdea() {
+  const part = chapters[chapter]
+  if (at === part.start)
+    return chapter ? 'Here’s the setup again. Watch how the opponent responds.' : course.plan.text
+  const m = moves[at - 1]
+  if (chapter && at === part.start + 1) return part.branch[2]
+  if (!chapter && at === 1) return course.plan.text
+  if (!chapter && m.color === lessonSide) return course.ideas[Math.floor((at - 1) / 2)]
+  if (chapter && at === moves.length) return part.line[2]
+  return moveIdea(m, moves[at - 2]).split(/(?<=\.) /)[0]
+}
+function playChapter() {
+  totalCards = 0
+  stageName = 'play'
+  const part = chapters[chapter]
+  setLessonBoard(part.san, part.start)
+  playTurn()
+}
+function playTurn() {
+  if (at === moves.length) {
+    const start = chapters[chapter].start
+    deck = shuffled(moves.flatMap((m, i) => (i >= start && m.color === lessonSide ? [i] : [])))
+    if (deck.length > 2 && deck[0] === at - 1) deck.push(deck.shift())
+    totalCards = deck.length
+    return pauseStudy('Now try it from memory', nextPosition, 950)
+  }
+  lessonPanel()
+  if (!lessonExpected()) lessonTimer = setTimeout(() => advanceStudy(), 640)
+}
+function pauseStudy(message, next, ms) {
+  stageName = 'pause'
+  lessonMessage = message
+  lessonPanel()
+  lessonTimer = setTimeout(next, ms)
+}
+function nextPosition() {
+  resetStudy()
+  if (!deck.length) {
+    const part = chapters[chapter]
+    if (part.line) {
+      mastered.add(part.san)
       saveMastery()
     }
-    stageName = practice.index < 0 ? 'readyReplies' : 'finished'
-    lessonPanel()
-    return
-  }
-  const card = practice.queue[0]
-  stageName = 'quiz'
-  assisted = false
-  setLessonBoard(card.san, card.ply)
-  lessonPanel()
-}
-function answerCard(dropped) {
-  const card = practice.queue.shift()
-  if (assisted) practice.queue.push(card)
-  const m = moves[at++]
-  stageName = 'answered'
-  resetStudy()
-  board(true)
-  animateStudy(m, dropped)
-  lessonPanel()
-}
-function practicePanel(button, sideName) {
-  const { index, queue, total, replies } = practice
-  const progress =
-    '<div class="studyKicker">' +
-    (index < 0 ? 'Setup' : index === 0 ? 'First reply' : 'Second reply') +
-    '</div>'
-  const action = (label, fn) => button(label, fn, 'go')
-  const compare = button('Explore lines', branches, 'studyLink replaySetup')
-  if (stageName === 'readyQuiz')
-    return (
-      progress +
-      '<h3>' +
-      (index < 0 ? 'Try it from memory' : 'Mix it up') +
-      '</h3><p>' +
-      (index < 0
-        ? 'Play your moves again, one position at a time.'
-        : 'You’ll see positions from the setup and both replies in a different order.') +
-      ' Missed moves and hints come back for another try.</p>' +
-      action('Practice positions', nextCard) +
-      compare
-    )
-  if (stageName === 'readyReplies' || stageName === 'nextReply')
-    return (
-      progress +
-      '<h3>' +
-      (index < 0 ? 'Setup learned' : 'First reply complete') +
-      '</h3><p>' +
-      (index < 0
-        ? 'Now see how your opponent can respond in two different ways.'
-        : 'Same opening, different reply. Watch what changes.') +
-      '</p>' +
-      action(index < 0 ? 'Face first reply' : 'Face second reply', practiceReply) +
-      compare
-    )
-  if (stageName === 'finished')
-    return (
-      '<div class="studyKicker">Practice complete</div><h3>Both replies covered ✓</h3><p>You solved every position on your own. Try the other two lines or pick one to play from the start.</p>' +
-      (lessonMessage ? '<p>' + esc(lessonMessage) + '</p>' : '') +
-      action('Practice other lines', () => learnBase(course, replies)) +
-      compare
-    )
-  const done = total - queue.length
-  let html = '<div class="studyKicker">From memory · ' + done + ' / ' + total + '</div>'
-  if (stageName === 'answered')
-    return (
-      html +
-      '<h3 aria-live="polite">' +
-      moves[at - 1].san +
-      ' ✓</h3><p>' +
-      (assisted ? 'Let’s try this position again without help.' : 'You got it.') +
-      '</p>' +
-      action(queue.length ? 'Next position' : 'Continue', nextCard)
-    )
-  return html + '<h3>' + queue[0].topic + '</h3>' + turnPanel(button, sideName, true)
-}
-function turnPanel(button, sideName, testing) {
-  const next = lessonExpected()
-  let html =
-    '<h3 aria-live="polite">' +
-    (next ? (reveal ? 'Play ' + next.san : sideName + ' to move') : 'Opponent to move…') +
-    '</h3>'
-  if (next && (!testing || reveal))
-    html +=
-      '<p>' +
-      (at < course.base.split(' ').length
-        ? course.ideas[Math.floor(at / 2)]
-        : stageName === 'quiz'
-          ? practice.queue[0].idea
-          : route?.[2] || '') +
-      '</p>'
-  if (lessonMessage) html += '<p role="status">' + esc(lessonMessage) + '</p>'
-  if (next && !reveal)
-    html += button(
-      'Hint',
-      () => {
-        reveal = assisted = true
-        paintArrows()
-        lessonPanel()
-      },
-      'outline',
-    )
-  return html
-}
-function learnBase(o, previous = []) {
-  practice = newPractice(o, previous)
-  course = o
-  variation = route = null
-  recall = false
-  startStudy()
-}
-function startStudy() {
-  stageName = 'play'
-  assisted = false
-  const prefix = course.base + (variation ? ' ' + variation[0] : '')
-  setLessonBoard(
-    prefix + (route ? ' ' + route[1] : ''),
-    route && !recall ? prefix.split(' ').length : 0,
-  )
-  teachTurn()
-}
-function branches() {
-  practice = null
-  stageName = 'branches'
-  variation = route = null
-  recall = false
-  setLessonBoard(course.base)
-  lessonPanel()
-}
-function chooseBranch(b) {
-  variation = b
-  route = null
-  recall = false
-  stageName = 'lines'
-  setLessonBoard(course.base + ' ' + b[0])
-  lessonPanel()
-  animateStudy(moves.at(-1))
-}
-function animateStudy(m, dropped = false) {
-  const animate = !dropped && !matchMedia('(prefers-reduced-motion: reduce)').matches
-  if (animate) slide(m)
-  moveSound(m, null, false, animate)
-}
-function teachTurn() {
-  if (at === moves.length) {
-    if (practice) return finishPart()
-    if (!route) {
-      stageName = 'branches'
+    if (chapter === chapters.length - 1) {
+      stageName = 'finished'
       lessonPanel()
       return
     }
-    stageName = 'done'
-    if (recall && !assisted) {
-      mastered.add(lineKey(course, variation, route))
-      saveMastery()
-    }
+    chapter++
+    return walkthrough()
   }
+  assisted = false
+  stageName = 'quiz'
+  at = deck[0]
+  board(true)
   lessonPanel()
-  paintArrows()
-  if (stageName === 'play' && !lessonExpected()) {
-    lessonTimer = setTimeout(
-      () => {
-        if (studying && stageName === 'play') advanceStudy()
-      },
-      at === 0 ? 430 : 610,
-    )
-  }
 }
 function advanceStudy(dropped = false) {
   const m = moves[at]
-  if (!m) return
+  const quiz = stageName === 'quiz'
   resetStudy()
   at++
+  // A single recall question ends here, even when more moves follow.
+  if (quiz) stageName = 'pause'
   board(true)
   animateStudy(m, dropped)
-  teachTurn()
+  if (!quiz) return playTurn()
+  const card = deck.shift()
+  if (assisted) deck.push(card)
+  pauseStudy(
+    assisted
+      ? 'Nice. Try that one again without help.'
+      : deck.length
+        ? 'Correct ✓'
+        : chapter
+          ? 'Variation complete ✓'
+          : 'Setup learned ✓',
+    nextPosition,
+    assisted ? 1350 : 900,
+  )
 }
 function tryStudy(m, dropped) {
   const expected = lessonExpected()
   if (!expected) return
-  if (expected.lan === m.lan)
-    return stageName === 'quiz' ? answerCard(dropped) : advanceStudy(dropped)
+  if (expected.lan === m.lan) return advanceStudy(dropped)
+  const phase = stageName
   assisted = true
-  selected = ''
-  targets = []
-  drag = null
-  lessonMessage = m.san + ' is legal. Try the move from this line.'
+  resetStudy()
+  stageName = 'retry'
+  wrongStudy = m
+  const alternative = bookChoices.get(m.before)?.has(m.lan)
+  lessonMessage = alternative
+    ? m.san + ' is a solid move in another line. Try the move we just practiced.'
+    : m.san + ' takes us out of this line. Give it another try.'
   board(true)
+  animateStudy(m, dropped)
   lessonPanel()
+  lessonTimer = setTimeout(() => {
+    resetStudy()
+    stageName = phase
+    board(true)
+    animateStudy(m, false, true)
+    lessonPanel()
+  }, 2050)
 }
+function studyCoach(title, body) {
+  return (
+    '<div class="planCoach">' +
+    by('coach').querySelector('.mascot').outerHTML +
+    '<div aria-live="polite"><strong>' +
+    esc(title) +
+    '</strong><p>' +
+    esc(body) +
+    '</p></div></div>'
+  )
+}
+
 function studyNotation() {
   return moves
     .slice(0, at)
@@ -689,7 +610,7 @@ function lessonPanel() {
   let html = ''
   if (stageName === 'catalog') {
     html =
-      '<div class="studyKicker">Opening practice</div><h2>Choose an opening</h2><p>Pick a position to see the plan behind it.</p><div class="studyTabs">' +
+      '<div class="studyKicker">Opening practice</div><h2>Choose an opening</h2><p>Choose an opening and step through the moves with ← and →.</p><div class="studyTabs">' +
       ['w', 'b']
         .map((s) =>
           button(
@@ -712,14 +633,15 @@ function lessonPanel() {
           '<span>' +
           (count ? count + ' / 4' : '→') +
           '</span>',
-        () => previewOpening(o),
+        () => beginOpening(o),
         'studyRow openingCard',
         o.base,
       )
     }
   } else {
-    const baseCount = course.base.split(' ').length
-    const phase = stageName === 'branches' ? 1 : variation ? 2 : 0
+    const part = chapters[chapter]
+    const demo = stageName === 'preview'
+    const phase = demo ? 0 : stageName === 'play' || (stageName === 'retry' && !totalCards) ? 1 : 2
     html =
       '<div class="studyTop">' +
       button('‹ Openings', () => libraryView()) +
@@ -728,103 +650,87 @@ function lessonPanel() {
       '</small></div><h2>' +
       course.title +
       '</h2>'
-    if (stageName === 'preview') {
-      const playing = at < moves.length
+    if (stageName === 'finished') {
       html +=
-        '<div class="studyMoves">' +
-        (studyNotation() || 'Starting position') +
-        '</div>' +
-        '<div class="planCoach">' +
-        by('coach').querySelector('.mascot').outerHTML +
-        '<div><strong>' +
-        course.plan.label +
-        '</strong><p>' +
-        course.plan.text +
-        '</p></div></div>' +
-        button('Learn setup →', () => learnBase(course), 'go') +
-        button(
-          playing ? 'Show final position' : 'Replay setup',
-          () => previewOpening(course, !playing),
-          'studyLink replaySetup',
-        )
-    } else if (practice && stageName !== 'play') {
-      html += practicePanel(button, sideName)
+        studyCoach(
+          'Opening complete ✓',
+          'You practiced all four lines. Come back later to see what you remember.',
+        ) +
+        button('Practice again', () => beginOpening(course), 'go') +
+        button('Choose another opening', () => libraryView(), 'studyLink replaySetup')
+      if (lessonMessage) html += '<p>' + esc(lessonMessage) + '</p>'
     } else {
-      if (!recall) {
-        html +=
-          '<div class="studySteps">' +
-          (practice ? ['Setup', 'Reply 1', 'Reply 2'] : ['Base', 'Replies', 'Lines'])
-            .map(
-              (t, i) =>
-                '<span class="' +
-                (i <= (practice ? practice.index + 1 : phase) ? 'filled' : '') +
-                '">' +
-                t +
-                '</span>',
-            )
-            .join('') +
-          '</div>'
-      } else html += '<div class="studyKicker">From memory · ' + route[0] + '</div>'
-      if (at) html += '<div class="studyMoves">' + studyNotation() + '</div>'
-      if (stageName === 'branches') {
-        html += '<h3>How might ' + (lessonSide === 'w' ? 'Black' : 'White') + ' reply?</h3>'
-        for (const b of course.branches)
-          html += button('<b>' + b[0] + '</b> ' + b[1], () => chooseBranch(b), 'studyRow', b[2])
-        html += button('Replay base', () => learnBase(course))
-      } else if (stageName === 'lines') {
-        html += '<h3>' + variation[1] + '</h3><p>' + variation[2] + '</p>'
-        for (const l of variation.slice(3))
-          html += button(
-            l[0] + '<span>' + (mastered.has(lineKey(course, variation, l)) ? '✓' : '→') + '</span>',
-            () => {
-              route = l
-              startStudy()
-            },
-            'studyRow',
-            l[1],
+      html +=
+        '<div class="studyKicker">' +
+        (chapter ? 'Variation ' + chapter + ' of ' + (chapters.length - 1) : 'Opening setup') +
+        '</div>'
+      if (chapter) html += '<h3>' + part.name + '</h3>'
+      html +=
+        '<div class="studySteps">' +
+        ['Watch', 'Play', 'Recall']
+          .map(
+            (label, i) => '<span class="' + (i <= phase ? 'filled' : '') + '">' + label + '</span>',
           )
-        html += button('‹ Compare replies', branches)
-      } else if (stageName === 'play') {
-        if (variation && !recall)
-          html +=
-            '<div class="studyKicker">' +
-            variation[1] +
-            ' · ' +
-            route[0] +
-            '</div><p>' +
-            variation[2] +
-            '</p>'
-        html += turnPanel(button, sideName, recall)
+          .join('') +
+        '</div>'
+      if (demo) {
+        const finished = at === moves.length
+        const m = at > part.start ? moves[at - 1] : null
+        const title = m
+          ? (m.color === 'w' ? 'White' : 'Black') + ' plays ' + m.san
+          : course.plan.label
         html +=
-          '<div class="studyTop">' +
-          button('Restart', startStudy) +
-          (practice
-            ? button('Explore lines', branches)
-            : variation
-              ? button('Other lines', () => chooseBranch(variation))
-              : '') +
+          '<div class="studyMoves">' +
+          (studyNotation() || 'Starting position') +
+          '</div>' +
+          studyCoach(title, watchIdea())
+        html +=
+          '<div class="studyControls">' +
+          button('← Back', () => studyStep(-1), 'outline') +
+          button(finished ? 'Your turn →' : 'Next →', () => studyStep(1), 'go') +
           '</div>'
+        html +=
+          '<small class="studyProgress">Step ' +
+          (at - part.start) +
+          ' of ' +
+          (moves.length - part.start) +
+          ' · Use ← and →</small>'
+      } else if (stageName === 'retry') {
+        html += studyCoach('Try again', lessonMessage)
+      } else if (stageName === 'pause') {
+        html += '<h3 role="status">' + lessonMessage + '</h3>'
       } else {
-        html +=
-          '<h3>' +
-          (recall ? (assisted ? 'Line complete' : 'Played from memory ✓') : 'Line complete') +
-          '</h3><p>' +
-          route[2] +
-          '</p>'
-        if (lessonMessage) html += '<p>' + lessonMessage + '</p>'
-        html += button(
-          recall ? 'Practice again' : 'Play from memory →',
-          () => {
-            recall = true
-            startStudy()
-          },
-          'go',
+        const next = lessonExpected()
+        const quiz = stageName === 'quiz'
+        if (quiz)
+          html +=
+            '<small>From memory · ' +
+            (totalCards - deck.length + 1) +
+            ' of ' +
+            totalCards +
+            '</small>'
+        if (!quiz && at) html += '<div class="studyMoves">' + studyNotation() + '</div>'
+        const title = next
+          ? reveal
+            ? 'Play ' + next.san
+            : sideName + ' to move'
+          : 'Opponent to move…'
+        const cue = chapter ? part.line[2] : course.ideas[Math.floor(at / 2)]
+        html += studyCoach(
+          title,
+          next ? (quiz && !reveal ? 'Find the move you practiced.' : cue) : 'Watch the reply.',
         )
-        html +=
-          '<div class="studyTop">' +
-          button('Other lines', () => chooseBranch(variation)) +
-          button('Compare replies', branches) +
-          '</div>'
+        if (next && !reveal)
+          html += button(
+            'Hint',
+            () => {
+              assisted = reveal = true
+              paintArrows()
+              lessonPanel()
+            },
+            'outline',
+          )
+        if (next) html += button('Watch again', walkthrough, 'studyLink replaySetup')
       }
     }
   }

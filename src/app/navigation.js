@@ -210,6 +210,17 @@ document.onkeydown = (e) => {
   )
     return
   if (studying) {
+    if (
+      stageName === 'preview' &&
+      ['ArrowLeft', 'ArrowRight'].includes(e.key) &&
+      !e.altKey &&
+      !e.metaKey &&
+      !e.ctrlKey
+    ) {
+      e.preventDefault()
+      if (!e.repeat) studyStep(e.key === 'ArrowRight' ? 1 : -1)
+      return
+    }
     if (e.key === 'Escape') clearMarks()
     return
   }

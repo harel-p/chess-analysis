@@ -50,11 +50,13 @@ function board(force = false) {
   syncMarks()
   if (flight && (force || flight.fen !== currentFen() || flight.flipped !== !!flip || selected))
     endFlight()
-  let cells = currentFen()
+  const retry = studying && wrongStudy
+  let cells = (retry ? retry.after : currentFen())
       .split(' ')[0]
       .replaceAll('/', '')
       .replace(/\d/g, (n) => '.'.repeat(+n)),
-    m = puzzleMode ? puzzleMove() : preview || branch ? pathMoves().at(-1) : moves[at - 1],
+    m =
+      retry || (puzzleMode ? puzzleMove() : preview || branch ? pathMoves().at(-1) : moves[at - 1]),
     html = '',
     pos
   let finalWinner =
@@ -107,6 +109,7 @@ function board(force = false) {
       (j % 8 ? '' : '<i>' + s[1] + '</i>') +
       (j < 56 ? '' : '<u>' + s[0] + '</u>') +
       (cells[i] === '.' ? '' : piece(cells[i])) +
+      (retry && retry.to === s ? '<span class="studyMiss" aria-label="Try again">×</span>' : '') +
       (royal
         ? '<span class="seal" aria-label="' +
           (drawn ? 'Draw · ' + drawn : won ? 'Winner' : defeatLabel) +
