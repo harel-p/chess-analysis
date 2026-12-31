@@ -682,8 +682,7 @@
   letter-spacing: 0.13em;
 }
 .studyTabs,
-.studyTop,
-.studySteps {
+.studyTop {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -756,26 +755,6 @@
   padding: 10px 4px;
   font-size: 0.88rem;
 }
-.studySteps span {
-  flex: 1;
-  color: var(--muted);
-  border-top: 3px solid var(--rule);
-  padding: 7px 0;
-  font-size: 0.8rem;
-}
-.studySteps .filled {
-  color: var(--green);
-  border-color: var(--green);
-  font-weight: 650;
-}
-.studyMoves {
-  font-weight: 550;
-  background: color-mix(in srgb, var(--green) 8%, transparent);
-  border-radius: 7px;
-  padding: 10px 13px;
-  line-height: 1.8;
-  word-spacing: 0.15em;
-}
 @media (max-width: 1220px) and (min-width: 1091px) {
   header {
     gap: 6px;
@@ -800,12 +779,6 @@
   }
   .learning #study h2 {
     font-size: 23px;
-  }
-  .learning .studyMoves {
-    padding: 5px 9px;
-  }
-  .learning .studySteps {
-    margin-bottom: 0;
   }
   .learning #study h3 {
     margin: 9px 0 5px;
@@ -863,9 +836,7 @@
   margin: 10px auto;
   color: var(--muted);
 }
-#study .studySteps {
-  margin-top: 14px;
-}
+
 #board .studyMiss {
   position: absolute;
   right: 1%;
