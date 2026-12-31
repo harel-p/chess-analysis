@@ -49,6 +49,9 @@ try {
     for (const sq of [lan.slice(0, 2), lan.slice(2)])
       await click('#board [data-square="' + sq + '"]')
   }
+  await drawKnight()
+  await page.locator('#board [data-square="c3"]').click({ button: 'right' })
+  assert.equal(await page.locator('#annotations g, #board .redMark').count(), 0)
   await studyClick('Italian Game')
   assert(await occupied('c4'))
   assert.match(await panel.innerText(), /quick attacks/)
@@ -61,7 +64,7 @@ try {
   const shaft = page.locator('#annotations path').first()
   const tailX = await shaft.evaluate((path) => path.getPointAtLength(0).x)
   assert(Math.abs(tailX - (550 - 40 / Math.sqrt(2))) < 0.01)
-  const drawKnight = async () => {
+  async function drawKnight() {
     await page.locator('#board [data-square="b1"]').hover()
     await page.mouse.down({ button: 'right' })
     await page.locator('#board [data-square="c3"]').hover()
