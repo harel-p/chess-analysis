@@ -50,8 +50,16 @@ try {
       await click('#board [data-square="' + sq + '"]')
   }
   await studyClick('Italian Game')
-  await waitStudy('White plays e4')
+  assert(await occupied('c4'))
+  assert.match(await panel.innerText(), /quick attacks/)
+  assert.equal(await panel.locator('.studySteps').count(), 0)
+  assert.doesNotMatch(await panel.innerText(), /\b[a-h][1-8]\b/)
+  await waitStudy('Learn opening →')
+  await step()
+  await waitStudy('White moves the pawn')
   assert(await occupied('e4'))
+  assert.match(await page.locator('#annotations path').first().getAttribute('d'), /^M550 750 L/)
+  assert.match(await panel.innerText(), /path for the bishop/)
   await step('ArrowLeft')
   assert(await occupied('e2'))
   for (let i = 0; i < 5; i++) await step()
@@ -75,7 +83,7 @@ try {
     'Quiet center': ['d2d3', 'e1g1'],
     'Central break': ['c2c3', 'd2d4'],
     'Steady development': ['d2d3', 'e1g1'],
-    'Attack f7': ['f3g5', 'e4d5'],
+    'Double attack': ['f3g5', 'e4d5'],
   }
   const title = await panel.locator('h3').first().textContent()
   const line = plans[title.split(' · ')[1]]
@@ -95,7 +103,9 @@ try {
   assert.match(await panel.innerText(), /1 \/ 4/)
   await studyClick('Black')
   await studyClick('Caro-Kann')
-  await waitStudy('White plays e4')
+  await waitStudy('Learn opening →')
+  await step()
+  await waitStudy('White moves the pawn')
   for (let i = 0; i < 4; i++) await step()
   await studyMove('c7c6', 'Black')
   await studyMove('d7d5', 'Black')
