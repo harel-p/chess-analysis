@@ -10566,7 +10566,7 @@ POSSIBILITY OF SUCH DAMAGE.
     if (x < 0 || y < 0 || x > 7 || y > 7) return "";
     return files[flip ? 7 - x : x] + (flip ? 1 + y : 8 - y);
   }
-  function markShape({ from, to, color }) {
+  function markShape({ from, to, color, opacity = 0.83 }) {
     let [a, b] = squareXY(from, flip), [c, d] = squareXY(to, flip);
     let x = a * 100 + 50, y = b * 100 + 50, u = c * 100 + 50, v = d * 100 + 50;
     let start = "M" + x + " " + y;
@@ -10577,7 +10577,7 @@ POSSIBILITY OF SUCH DAMAGE.
     }
     let len = Math.hypot(u - x, v - y), dx = (u - x) / len, dy = (v - y) / len;
     let baseX = u - 36 * dx, baseY = v - 36 * dy;
-    return '<g opacity=".83" fill="' + color + '"><path d="' + start + " L" + (baseX + dx * 3) + " " + (baseY + dy * 3) + '" stroke="' + color + '" stroke-width="17" stroke-linejoin="round" stroke-linecap="round" fill="none"/><path d="M' + u + " " + v + " L" + (baseX - 24 * dy) + " " + (baseY + 24 * dx) + " L" + (baseX + 24 * dy) + " " + (baseY - 24 * dx) + ' Z"/></g>';
+    return '<g opacity="' + opacity + '" fill="' + color + '"><path d="' + start + " L" + (baseX + dx * 3) + " " + (baseY + dy * 3) + '" stroke="' + color + '" stroke-width="17" stroke-linejoin="round" stroke-linecap="round" fill="none"/><path d="M' + u + " " + v + " L" + (baseX - 24 * dy) + " " + (baseY + 24 * dx) + " L" + (baseX + 24 * dy) + " " + (baseY - 24 * dx) + ' Z"/></g>';
   }
   function paintSquares() {
     for (let el of by("board").querySelectorAll(".sq")) {
@@ -10600,7 +10600,7 @@ POSSIBILITY OF SUCH DAMAGE.
     } else if (!summary && preview) {
       hint = preview.line[preview.index];
     }
-    let arrow = hint ? markShape({ from: hint.from, to: hint.to, color: "#419af1" }) : "";
+    let arrow = hint ? markShape({ from: hint.from, to: hint.to, color: "#f87812", opacity: 0.65 }) : "";
     by("annotations").innerHTML = arrow + Array.from(marks.values()).filter((m) => m.from !== m.to).map(markShape).join("");
   }
   function finishMark(commit) {
