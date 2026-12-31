@@ -846,3 +846,39 @@
   display: block;
   margin: 6px auto;
 }
+
+.studyControls {
+  display: grid;
+  grid-template-columns: 1fr 1.65fr;
+  gap: 10px;
+  align-items: stretch;
+}
+#study .studyControls button {
+  margin: 0;
+  width: 100%;
+}
+.studyProgress {
+  display: block;
+  text-align: center;
+  margin: 10px auto;
+  color: var(--muted);
+}
+#study .studySteps {
+  margin-top: 14px;
+}
+#board .studyMiss {
+  position: absolute;
+  right: 1%;
+  top: 1%;
+  width: 38%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #62686c;
+  color: white;
+  font: 700 clamp(14px, 2.2vw, 24px) / 1 system-ui;
+  box-shadow: 0 1px 4px #0003;
+  z-index: 4;
+  pointer-events: none;
+}
