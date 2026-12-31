@@ -391,20 +391,17 @@ function explainReply(m, reply, verified = false) {
     puzzle.replyArrow = reply
     paintArrows()
   }
-  let prefix = ''
-  if (reply.san.endsWith('#'))
-    return 'The move shown in blue is checkmate. Your king has no escape.'
-  if (reply.to === m.to && reply.captured && !reply.flags?.includes('e'))
-    prefix +=
-      'Your ' +
-      word[m.piece] +
-      ' on ' +
-      m.to +
-      ' can be taken' +
-      (reply.san.endsWith('+') ? ' with check.' : '.')
-  else prefix += moveIdea(reply, m)
 
-  return prefix
+  if (reply.san.endsWith('#')) return 'The other side can give checkmate. Your king has no escape.'
+  if (reply.captured)
+    return (
+      'Your ' +
+      word[reply.captured] +
+      ' can be taken by the ' +
+      word[reply.piece] +
+      (reply.san.endsWith('+') ? ', giving check.' : '.')
+    )
+  return moveIdea(reply, m)
 }
 async function explainMiss(m) {
   let box = by('pAdvice'),
@@ -412,7 +409,7 @@ async function explainMiss(m) {
   let c = new Chess(m.after)
   if (c.isDraw()) {
     box.textContent =
-      m.san +
+      'This move' +
       (c.isStalemate()
         ? ' leaves the king with no legal move and no check. That’s stalemate.'
         : ' ends the game in a draw.')

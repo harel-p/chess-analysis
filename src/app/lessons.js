@@ -6,44 +6,16 @@ const repertoire = [
     'Italian Game',
     'e4 e5 Nf3 Nc6 Bc4',
     {
-      ray: 'c4f7',
       label: 'Attack early',
-      text: 'Great for an early attack. Your bishop comes out fast and aims at f7, a pawn only the king protects. You can castle soon, too.',
+      text: 'Bring your bishop out early and aim it at the pawn only the king protects. This opening is great for quick attacks.',
+      ray: 'c4f7',
     },
-    [
-      'Move a center pawn to give your king’s bishop room.',
-      'Attack e5 and get closer to castling.',
-      'Point the bishop at f7, the pawn only the king defends.',
-    ],
-    [
-      'Bc5',
-      'Giuoco Piano',
-      'Black’s bishop is aiming at f2 near your king.',
-      [
-        'Quiet center',
-        'd3 Nf6 O-O',
-        'Protect your middle pawn with another pawn. Then castle to keep your king safe.',
-      ],
-      [
-        'Central break',
-        'c3 Nf6 d4',
-        'Get a pawn ready to support your next push. Then attack the bishop with your center pawn.',
-      ],
-    ],
+    ['Bc5', 'Giuoco Piano', ['Quiet center', 'd3 Nf6 O-O'], ['Central break', 'c3 Nf6 d4']],
     [
       'Nf6',
       'Two Knights Defense',
-      'Black attacks e4 immediately.',
-      [
-        'Steady development',
-        'd3 Bc5 O-O',
-        'Protect your e-pawn with a pawn, then castle to safety.',
-      ],
-      [
-        'Attack f7',
-        'Ng5 d5 exd5',
-        'Aim a second piece at f7. If a pawn blocks your bishop, take it with your pawn.',
-      ],
+      ['Steady development', 'd3 Bc5 O-O'],
+      ['Double attack', 'Ng5 d5 exd5'],
     ],
   ],
   [
@@ -51,43 +23,15 @@ const repertoire = [
     'London System',
     'd4 d5 Nf3 Nf6 Bf4',
     {
-      label: 'Build a safe center',
-      text: 'Good if you like a steady start. Bring your bishop out early so your own pawns won’t block it. Then use your pawns to protect the middle.',
+      label: 'Build a strong center',
+      text: 'Bring your bishop out before your pawns block it. Then use your pawns to protect the middle.',
     },
-    [
-      'Claim space and control e5.',
-      'Bring a knight out to guard your middle pawn.',
-      'Get your queen’s bishop out before your pawns block it.',
-    ],
-    [
-      'e6',
-      'Solid setup',
-      'Black frees the dark-square bishop.',
-      [
-        'Pawn triangle',
-        'e3 c5 c3',
-        'Build a triangle of pawns to hold the middle. Start with the pawn in front of your king.',
-      ],
-      [
-        'Active bishop',
-        'e3 Bd6 Bg3',
-        'Make room for your second bishop. Then move the first one back to avoid a trade.',
-      ],
-    ],
+    ['e6', 'Solid setup', ['Pawn triangle', 'e3 c5 c3'], ['Active bishop', 'e3 Bd6 Bg3']],
     [
       'c5',
       'Early pressure',
-      'Black’s pawn attacks your center.',
-      [
-        'Hold the center',
-        'c3 Nc6 e3',
-        'Use your c-pawn to protect the middle. Then free your other bishop.',
-      ],
-      [
-        'Recover with a pawn',
-        'e3 cxd4 exd4',
-        'Prepare to recapture with the e-pawn so your knight stays on f3.',
-      ],
+      ['Hold the center', 'c3 Nc6 e3'],
+      ['Recover with a pawn', 'e3 cxd4 exd4'],
     ],
   ],
   [
@@ -96,79 +40,27 @@ const repertoire = [
     'd4 d5 c4',
     {
       label: 'Make room in the middle',
-      text: 'Offer a pawn to pull Black away from the center. That gives your other pawns room to move and helps your pieces get out.',
+      text: 'Offer a pawn to draw a black pawn away from the middle. That gives your other pieces more room.',
+      ray: 'c4d5',
     },
-    ['Occupy d4 and control e5.', 'Offer the c-pawn to draw Black’s d-pawn away from the center.'],
-    [
-      'e6',
-      'Declined',
-      'Black reinforces d5 and blocks the c8 bishop.',
-      [
-        'Develop with a pin',
-        'Nc3 Nf6 Bg5',
-        'Increase pressure on d5, then pin the f6 knight to the queen.',
-      ],
-      [
-        'Exchange',
-        'cxd5 exd5 Nc3',
-        'Trade pawns in the middle, then attack the new pawn with a knight.',
-      ],
-    ],
-    [
-      'dxc4',
-      'Accepted',
-      'Black takes the offered pawn, leaving d5 open.',
-      [
-        'Recover the pawn',
-        'Nf3 Nf6 e3 e6 Bxc4',
-        'Bring out your king’s knight. Make room for the bishop so it can win your pawn back.',
-      ],
-      [
-        'Broad center',
-        'e4 e5 Nf3',
-        'Put a second pawn in the middle. Then bring out a knight to attack Black’s pawn.',
-      ],
-    ],
+    ['e6', 'Declined', ['Develop with a pin', 'Nc3 Nf6 Bg5'], ['Exchange', 'cxd5 exd5 Nc3']],
+    ['dxc4', 'Accepted', ['Recover the pawn', 'Nf3 Nf6 e3 e6 Bxc4'], ['Broad center', 'e4 e5 Nf3']],
   ],
   [
     'w',
     'Ruy Lopez',
     'e4 e5 Nf3 Nc6 Bb5',
     {
+      label: 'Attack the defender',
+      text: 'Your bishop attacks the knight that protects Black’s center pawn. You can keep up the pressure while you get your king safe.',
       ray: 'b5c6',
-      label: 'Put pressure on the knight',
-      text: 'Good for a patient attack. Your bishop targets the knight guarding Black’s middle pawn. You can keep the pressure on while you get your king safe.',
     },
-    [
-      'Open the center and the f1 bishop’s path.',
-      'Bring out a knight to attack Black’s center pawn.',
-      'Aim your bishop at the knight guarding Black’s center pawn.',
-    ],
-    [
-      'a6',
-      'Morphy Defense',
-      'Black’s pawn attacks your bishop.',
-      [
-        'Keep the bishop',
-        'Ba4 Nf6 O-O',
-        'Move your bishop back so it still attacks the knight. Then castle.',
-      ],
-      [
-        'Exchange',
-        'Bxc6 dxc6 O-O',
-        'Give up the bishop pair to double Black’s pawns. Castle instead of grabbing e5.',
-      ],
-    ],
+    ['a6', 'Morphy Defense', ['Keep the bishop', 'Ba4 Nf6 O-O'], ['Exchange', 'Bxc6 dxc6 O-O']],
     [
       'Nf6',
       'Berlin Defense',
-      'Black counterattacks e4.',
-      ['Support e4', 'd3 Bc5 O-O', 'Secure the center with d3 before castling.'],
-      [
-        'Open the center',
-        'O-O Nxe4 d4',
-        'Castle first. If the knight takes e4, attack e5 and open lines with d4.',
-      ],
+      ['Protect the center', 'd3 Bc5 O-O'],
+      ['Open the center', 'O-O Nxe4 d4'],
     ],
   ],
   [
@@ -176,42 +68,16 @@ const repertoire = [
     'Caro-Kann Defense',
     'e4 c6 d4 d5',
     {
-      label: 'Defend and develop',
-      text: 'Good for a solid defense. The pawn on c6 helps you fight for the center while leaving a path for your bishop.',
+      label: 'Start with a solid defense',
+      text: 'One pawn supports the other in the middle, and your bishop still has a way out.',
+      ray: 'c6d5',
     },
-    [
-      'Support a future d5 push while leaving the c8 bishop free.',
-      'Challenge e4 with a pawn protected by c6.',
-    ],
-    [
-      'e5',
-      'Advance',
-      'White gains space and closes the center.',
-      [
-        'Bishop first',
-        'Bf5 Nf3 e6',
-        'Bring out your bishop before you block it. Then protect your center with a pawn.',
-      ],
-      [
-        'Immediate counterplay',
-        'c5 dxc5 e6',
-        'Attack the pawn on d4. After the trade, free your bishop so it can take the pawn back.',
-      ],
-    ],
+    ['e5', 'Advance', ['Bishop first', 'Bf5 Nf3 e6'], ['Immediate counterplay', 'c5 dxc5 e6']],
     [
       'exd5',
       'Exchange',
-      'White takes your center pawn.',
-      [
-        'Natural development',
-        'cxd5 Bd3 Nc6',
-        'Recapture toward the center and pressure d4 from c6.',
-      ],
-      [
-        'Panov structure',
-        'cxd5 c4 Nf6',
-        'Take back with your c-pawn. Then bring out a knight to guard the pawn.',
-      ],
+      ['Natural development', 'cxd5 Bd3 Nc6'],
+      ['Panov structure', 'cxd5 c4 Nf6'],
     ],
   ],
   [
@@ -219,117 +85,56 @@ const repertoire = [
     'French Defense',
     'e4 e6 d4 d5',
     {
-      label: 'Push back in the center',
-      text: 'Let White take some space, then attack the pawns holding it together. This is a good choice if you like defending first and attacking later.',
+      label: 'Fight back in the center',
+      text: 'Let White take some space, then use your pawns to attack the center.',
+      ray: 'd5e4',
     },
-    ['Prepare d5 and free the f8 bishop.', 'Challenge White’s e4 pawn with support from e6.'],
-    [
-      'e5',
-      'Advance',
-      'White pushes a pawn forward and blocks the middle.',
-      ['Hit the base', 'c5 c3 Nc6', 'Target d4 with the c-pawn and add a knight to the attack.'],
-      ['Queen pressure', 'c5 c3 Qb6', 'After c5, pressure both d4 and b2 with the queen.'],
-    ],
-    [
-      'Nc3',
-      'Main line',
-      'White develops while defending e4.',
-      [
-        'Classical',
-        'Nf6 e5 Nfd7',
-        'Attack e4 again and retreat the attacked knight to d7, ready to support c5.',
-      ],
-      [
-        'Winawer',
-        'Bb4 e5 c5',
-        'Use your bishop to trap the knight in front of its king. Then attack the pawn on d4.',
-      ],
-    ],
+    ['e5', 'Advance', ['Hit the base', 'c5 c3 Nc6'], ['Queen pressure', 'c5 c3 Qb6']],
+    ['Nc3', 'Main line', ['Classical', 'Nf6 e5 Nfd7'], ['Winawer', 'Bb4 e5 c5']],
   ],
   [
     'b',
     'Sicilian Defense',
     'e4 c5',
     {
+      label: 'Set up a counterattack',
+      text: 'Use a side pawn to challenge White’s control of the middle. Trading it can open a path for your rook.',
       ray: 'c5d4',
-      label: 'Play for a counterattack',
-      text: 'Good if you like sharp games. Your side pawn fights for the middle and can open a path for your rook when pawns trade.',
     },
-    ['Use a side pawn to stop White from taking the whole center.'],
     [
       'Nf3',
       'Open Sicilian setups',
-      'White wants to push a second pawn into the middle.',
-      [
-        'Control e5',
-        'd6 d4 cxd4 Nxd4 Nf6',
-        'Control e5 with d6, trade on d4 and attack e4 with your knight.',
-      ],
-      [
-        'Develop first',
-        'Nc6 d4 cxd4 Nxd4 g6',
-        'Develop toward d4, trade pawns, then prepare a bishop on g7.',
-      ],
+      ['Guard the center', 'd6 d4 cxd4 Nxd4 Nf6'],
+      ['Develop first', 'Nc6 d4 cxd4 Nxd4 g6'],
     ],
-    [
-      'c3',
-      'Alapin',
-      'White wants two pawns side by side in the center.',
-      [
-        'Immediate challenge',
-        'd5 exd5 Qxd5',
-        'Attack the center pawn. After the trade, your queen can safely take back.',
-      ],
-      [
-        'Knight pressure',
-        'Nf6 e5 Nd5',
-        'Attack e4. Answer the pawn advance by placing your knight on d5.',
-      ],
-    ],
+    ['c3', 'Alapin', ['Immediate challenge', 'd5 exd5 Qxd5'], ['Knight pressure', 'Nf6 e5 Nd5']],
   ],
   [
     'b',
     'Queen’s Gambit Declined',
     'd4 d5 c4 e6',
     {
-      label: 'Stand your ground',
-      text: 'Keep a pawn in the middle and protect it with another pawn. This gives your pieces a safe place to start, but one bishop will need help getting out.',
+      label: 'Hold your ground',
+      text: 'Protect your center pawn with another pawn. If White takes it, you can take back.',
+      ray: 'e6d5',
     },
     [
-      'Claim central space and prevent an easy e4.',
-      'Protect your center pawn and make room for your bishop.',
-    ],
-    [
       'Nc3',
-      'Pressure on d5',
-      'White adds a second attacker to d5.',
-      [
-        'Break the pin',
-        'Nf6 Bg5 Be7',
-        'Reinforce d5, then place the bishop between your knight and queen.',
-      ],
-      [
-        'Exchange structure',
-        'Nf6 cxd5 exd5',
-        'Use your knight to defend d5, then recapture with the e-pawn to open your c8 bishop.',
-      ],
+      'Pressure in the center',
+      ['Break the pin', 'Nf6 Bg5 Be7'],
+      ['Exchange structure', 'Nf6 cxd5 exd5'],
     ],
     [
       'Nf3',
       'Flexible development',
-      'White’s knight protects the center pawn.',
-      ['Solid setup', 'Nf6 Nc3 Be7', 'Bring both kingside pieces out and prepare to castle.'],
-      [
-        'Tarrasch setup',
-        'c5 cxd5 exd5',
-        'Challenge d4 immediately and keep a central pawn on d5 after the exchange.',
-      ],
+      ['Solid setup', 'Nf6 Nc3 Be7'],
+      ['Tarrasch setup', 'c5 cxd5 exd5'],
     ],
   ],
-].map(([side, title, base, plan, ideas, ...branches]) => {
+].map(([side, title, base, plan, ...branches]) => {
   const c = new Chess()
   for (const token of base.split(' ')) c.move(token)
-  return { side, title, base, plan, ideas, branches, fen: c.fen() }
+  return { side, title, base, plan, branches, fen: c.fen() }
 })
 
 let studying = false,
@@ -408,7 +213,7 @@ function shuffled(items) {
 const bookChoices = new Map()
 for (const o of repertoire)
   for (const b of o.branches)
-    for (const l of b.slice(3)) {
+    for (const l of b.slice(2)) {
       const c = new Chess()
       for (const san of lineKey(o, b, l).split(' ')) {
         const m = c.move(san)
@@ -419,13 +224,11 @@ for (const o of repertoire)
 function beginOpening(o) {
   course = o
   const branches = shuffled(o.branches).map((b) =>
-    shuffled(b.slice(3))
+    shuffled(b.slice(2))
       .map((l) => ({
         name: b[1] + ' · ' + l[0],
         san: lineKey(o, b, l),
         start: o.base.split(' ').length,
-        branch: b,
-        line: l,
         learned: mastered.has(lineKey(o, b, l)),
       }))
       .sort((a, b) => Number(a.learned) - Number(b.learned)),
@@ -437,12 +240,19 @@ function beginOpening(o) {
       .sort((a, b) => Number(a.learned) - Number(b.learned)),
   ]
   chapter = 0
-  walkthrough()
+  stageName = 'overview'
+  setLessonBoard(course.base)
+  lessonPanel()
   if (matchMedia('(max-width:820px)').matches) by('board').scrollIntoView({ block: 'start' })
 }
 function planArrow() {
-  const ray = course.plan.ray
-  return chapter === 0 && ray ? { from: ray.slice(0, 2), to: ray.slice(2) } : null
+  const ray =
+    stageName === 'overview'
+      ? course.plan.ray
+      : at > chapters[chapter].start
+        ? openingIdea(moves[at - 1]).ray
+        : null
+  return ray ? { from: ray.slice(0, 2), to: ray.slice(2) } : null
 }
 function walkthrough() {
   totalCards = 0
@@ -457,9 +267,17 @@ function animateStudy(m, dropped = false, back = false) {
   moveSound(m, null, back, animate)
 }
 function studyStep(direction) {
+  if (stageName === 'overview') return direction === 1 ? walkthrough() : undefined
   if (stageName !== 'preview') return
   if (direction === 1 && at === moves.length) return playChapter()
-  if (direction === -1 && at === chapters[chapter].start) return
+  if (direction === -1 && at === chapters[chapter].start) {
+    if (!chapter) {
+      stageName = 'overview'
+      setLessonBoard(course.base)
+      lessonPanel()
+    }
+    return
+  }
   const m = moves[direction === 1 ? at : at - 1]
   resetStudy()
   at += direction
@@ -467,17 +285,230 @@ function studyStep(direction) {
   animateStudy(m, false, direction < 0)
   lessonPanel()
 }
-function watchIdea() {
-  const part = chapters[chapter]
-  if (at === part.start)
-    return chapter ? 'Here’s the setup again. Watch how the opponent responds.' : course.plan.text
-  const m = moves[at - 1]
-  if (chapter && at === part.start + 1) return part.branch[2]
-  if (!chapter && at === 1) return course.plan.text
-  if (!chapter && m.color === lessonSide) return course.ideas[Math.floor((at - 1) / 2)]
-  if (chapter && at === moves.length) return part.line[2]
-  return moveIdea(m, moves[at - 2]).split(/(?<=\.) /)[0]
+// Describe the position after each move. A ray shows the idea, not the next answer.
+function openingIdea(m) {
+  const b = diagram(m.after)
+  const pieceAt = (s) => b[s]?.type
+  const side = m.color === 'w' ? 'White' : 'Black'
+  const note = (text, ray = m.lan) => ({ text, ray })
+  switch (m.lan) {
+    case 'e2e4':
+      if (pieceAt('d4'))
+        return note(
+          'White now has two pawns side by side in the middle. They give the other pieces room to move.',
+        )
+      return note(
+        'Moving this pawn opens a path for the bishop. Now it can come out and help attack.',
+        'f1c4',
+      )
+    case 'e7e5':
+      return note('Black takes space in the middle and opens a path for the bishop.', 'f8c5')
+    case 'g1f3':
+      if (pieceAt('e5') === 'p' && b.e5.color === 'b')
+        return note(
+          'The knight comes out and attacks the center pawn. Black has to decide how to protect it.',
+          'f3e5',
+        )
+      return note(
+        pieceAt('d4')
+          ? 'The knight helps protect the middle pawn.'
+          : 'The knight guards the spot where White wants to push a pawn.',
+        'f3d4',
+      )
+    case 'b8c6':
+      if (b.e5?.color === 'b')
+        return note('The knight protects the pawn that White just attacked.', 'c6e5')
+      return note(
+        pieceAt('d4')
+          ? 'The knight adds another attack on the center pawn.'
+          : 'The knight makes it harder for White to take over the middle.',
+        'c6d4',
+      )
+    case 'f1c4':
+      if (m.captured)
+        return note('White wins back the pawn and brings the bishop into play at the same time.')
+      return note('The bishop aims at a weak pawn. Only the black king protects it.', 'c4f7')
+    case 'f8c5':
+      return note(
+        'Black’s bishop aims at the pawn beside the white king. Only the king protects it.',
+        'c5f2',
+      )
+    case 'd2d3':
+      return note('This pawn protects its neighbor so the other pieces can move freely.', 'd3e4')
+    case 'g8f6':
+      if (b.e4?.color === 'w')
+        return note('Black brings out a knight and attacks White’s center pawn.', 'f6e4')
+      return note(
+        b.d5?.color === 'b'
+          ? 'The knight helps defend the center pawn.'
+          : 'The knight guards a key square in the middle.',
+        'f6d5',
+      )
+    case 'e1g1':
+      return note(
+        'This is castling. The king moves behind its pawns and the rook comes closer to the center.',
+        'h1f1',
+      )
+    case 'c2c3':
+      return note(
+        pieceAt('d4')
+          ? 'The pawn guards its neighbor from the side.'
+          : 'This pawn will protect the next pawn that White pushes into the middle.',
+        'c3d4',
+      )
+    case 'd2d4':
+      if (pieceAt('c5') === 'b')
+        return note('White takes space and attacks the bishop at the same time.', 'd4c5')
+      if (b.c5?.color === 'b')
+        return note('White pushes into the middle and invites a pawn trade.', 'd4c5')
+      if (b.e5?.color === 'b')
+        return note('White attacks the center pawn to open up the game.', 'd4e5')
+      return note('This pawn takes space in the middle and clears a path for the bishop.', 'c1f4')
+    case 'f3g5':
+      return note(
+        'The knight joins the bishop in attacking the same weak pawn. The king is its only defender.',
+        'g5f7',
+      )
+    case 'd7d5':
+      if (pieceAt('g5') === 'n')
+        return note(
+          'Black puts a pawn in the bishop’s way. Now the bishop can’t help the knight attack.',
+          'c4d5',
+        )
+      if (pieceAt('e4'))
+        return note('Black attacks White’s center pawn before White can settle in.', 'd5e4')
+      return note('Black blocks White’s pawn and claims an equal share of the middle.')
+    case 'e4d5':
+      return note('White trades pawns and makes room in the center.')
+    case 'c1f4':
+      return note(
+        'The bishop comes out early. Now White can build a wall of pawns without trapping it.',
+      )
+    case 'e7e6':
+      if (pieceAt('c5') === 'p' && b.c5.color === 'w')
+        return note('The pawn moves aside so the bishop can take back the pawn.', 'f8c5')
+      if (b.d5?.color === 'b')
+        return note(
+          'This pawn backs up the other center pawn. If White takes it, Black can take back.',
+          'e6d5',
+        )
+      return note('The pawn opens a path for Black’s bishop.', 'f8c5')
+    case 'e2e3':
+      if (b.c4?.color === 'b')
+        return note('White clears the way for the bishop to win back the pawn.', 'f1c4')
+      return note('The pawn protects the middle and gives the bishop room to come out.', 'e3d4')
+    case 'c7c5':
+      return note(
+        pieceAt('d4')
+          ? 'Black attacks the center pawn from the side.'
+          : 'Black uses a side pawn to make it harder for White to put a second pawn in the center.',
+        'c5d4',
+      )
+    case 'f8d6':
+      return note('Black offers to trade bishops. White can trade or move away.', 'd6f4')
+    case 'f4g3':
+      return note('The bishop steps back. If Black takes it now, White can take back with a pawn.')
+    case 'c5d4':
+      return note(
+        'Black trades a side pawn for a center pawn. This can open a path for a rook later.',
+      )
+    case 'e3d4':
+      return note('White takes back with a pawn so the knight can stay where it is.')
+    case 'c2c4':
+      return note(
+        'White attacks the center pawn from the side. If Black takes, White gets more room in the middle.',
+        'c4d5',
+      )
+    case 'b1c3':
+      return pieceAt('e4')
+        ? note('The knight defends the pawn under attack.', 'c3e4')
+        : note('The knight adds pressure to Black’s center pawn.', 'c3d5')
+    case 'c1g5':
+      return note(
+        'The bishop attacks the knight. If the knight moves, the queen behind it is in danger.',
+        'g5f6',
+      )
+    case 'c4d5':
+      return note('White trades a side pawn for Black’s center pawn.')
+    case 'e6d5':
+      return note(
+        'Black takes back and keeps a pawn in the middle. The bishop now has a path out.',
+        'c8f5',
+      )
+    case 'd5c4':
+      return note('Black takes the offered pawn. That leaves more room for White in the center.')
+    case 'f1b5':
+      return note('The bishop attacks the knight that protects Black’s center pawn.', 'b5c6')
+    case 'a7a6':
+      return note('The pawn attacks the bishop. White can move back or take the knight.', 'a6b5')
+    case 'b5a4':
+      return note('The bishop backs away but still attacks the knight.', 'a4c6')
+    case 'b5c6':
+      return note('White trades the bishop for the knight that was defending the center.')
+    case 'd7c6':
+      return note('Black wins back the bishop. Two black pawns are now lined up behind each other.')
+    case 'f6e4':
+      return note('The knight takes a pawn, but White can use the time to open the center.')
+    case 'c7c6':
+      return note(
+        'This pawn prepares to support another pawn when it moves into the middle.',
+        'c6d5',
+      )
+    case 'e4e5':
+      return pieceAt('f6') === 'n'
+        ? note('White gains space and chases the knight away.', 'e5f6')
+        : note('White pushes past the other pawn and leaves Black less room to move.')
+    case 'c8f5':
+      return note('Black brings the bishop out before the next pawn move can block it.')
+    case 'c6c5':
+      return note('Black attacks the pawn that holds White’s center together.', 'c5d4')
+    case 'd4c5':
+      return note('White takes the pawn but leaves the other center pawn with less protection.')
+    case 'c6d5':
+      return note('Black takes back and keeps a pawn in the middle.')
+    case 'f1d3':
+      return note(
+        'The bishop points toward the pawn near the corner, where Black may put the king.',
+        'd3h7',
+      )
+    case 'd8b6':
+      return note(
+        'The queen attacks the pawn in front of White’s knight and puts pressure on the center.',
+        'b6b2',
+      )
+    case 'f6d7':
+      return note('The knight retreats to safety and can help a side pawn move forward.', 'd7c5')
+    case 'f8b4':
+      return note(
+        'The bishop traps the knight in front of its king. Moving the knight would expose the king.',
+        'b4c3',
+      )
+    case 'd7d6':
+      return note(
+        'Black guards the square in front of White’s center pawn so it’s harder to push.',
+        'd6e5',
+      )
+    case 'f3d4':
+      return note('White takes back with a knight. From the middle it can jump in many directions.')
+    case 'g7g6':
+      return note('Black makes room for the bishop next to the rook.', 'f8g7')
+    case 'd8d5':
+      return note(
+        'The queen wins back the pawn. White’s own pawn blocks the knight that could chase the queen away.',
+      )
+    case 'f6d5':
+      return note('The knight escapes the pawn and takes a strong spot in the center.')
+    case 'f8e7':
+      return note(
+        pieceAt('g5') === 'b'
+          ? 'The bishop steps between the knight and the queen. Now the knight can move freely.'
+          : 'The bishop moves out of the way so Black can castle.',
+      )
+    default:
+      return note(side + ' brings the ' + word[m.piece] + ' into play.')
+  }
 }
+
 function playChapter() {
   totalCards = 0
   stageName = 'play'
@@ -506,7 +537,7 @@ function nextPosition() {
   resetStudy()
   if (!deck.length) {
     const part = chapters[chapter]
-    if (part.line) {
+    if (chapter > 0) {
       mastered.add(part.san)
       saveMastery()
     }
@@ -559,8 +590,8 @@ function tryStudy(m, dropped) {
   wrongStudy = m
   const alternative = bookChoices.get(m.before)?.has(m.lan)
   lessonMessage = alternative
-    ? m.san + ' is a solid move in another line. Try the move we just practiced.'
-    : m.san + ' takes us out of this line. Give it another try.'
+    ? 'That’s a solid move in another line. Try the move we just practiced.'
+    : 'That takes us out of this line. Give it another try.'
   board(true)
   animateStudy(m, dropped)
   lessonPanel()
@@ -584,12 +615,6 @@ function studyCoach(title, body) {
   )
 }
 
-function studyNotation() {
-  return moves
-    .slice(0, at)
-    .map((m, i) => (i % 2 ? '' : i / 2 + 1 + '. ') + m.san)
-    .join(' ')
-}
 function lessonPanel() {
   const panel = by('study')
   const choices = []
@@ -623,7 +648,7 @@ function lessonPanel() {
       '</div>'
     for (const o of repertoire.filter((o) => o.side === lessonSide)) {
       const count = o.branches.flatMap((b) =>
-        b.slice(3).filter((l) => mastered.has(lineKey(o, b, l))),
+        b.slice(2).filter((l) => mastered.has(lineKey(o, b, l))),
       ).length
       html += button(
         '<span aria-hidden="true" class="mini">' +
@@ -635,13 +660,12 @@ function lessonPanel() {
           '</span>',
         () => beginOpening(o),
         'studyRow openingCard',
-        o.base,
+        o.plan.label,
       )
     }
   } else {
     const part = chapters[chapter]
     const demo = stageName === 'preview'
-    const phase = demo ? 0 : stageName === 'play' || (stageName === 'retry' && !totalCards) ? 1 : 2
     html =
       '<div class="studyTop">' +
       button('‹ Openings', () => libraryView()) +
@@ -650,7 +674,12 @@ function lessonPanel() {
       '</small></div><h2>' +
       course.title +
       '</h2>'
-    if (stageName === 'finished') {
+    if (stageName === 'overview') {
+      html +=
+        studyCoach(course.plan.label, course.plan.text) +
+        button('Learn opening →', walkthrough, 'go') +
+        '<small class="studyProgress">Use the arrow keys to step through the moves.</small>'
+    } else if (stageName === 'finished') {
       html +=
         studyCoach(
           'Opening complete ✓',
@@ -665,25 +694,18 @@ function lessonPanel() {
         (chapter ? 'Variation ' + chapter + ' of ' + (chapters.length - 1) : 'Opening setup') +
         '</div>'
       if (chapter) html += '<h3>' + part.name + '</h3>'
-      html +=
-        '<div class="studySteps">' +
-        ['Watch', 'Play', 'Recall']
-          .map(
-            (label, i) => '<span class="' + (i <= phase ? 'filled' : '') + '">' + label + '</span>',
-          )
-          .join('') +
-        '</div>'
       if (demo) {
         const finished = at === moves.length
         const m = at > part.start ? moves[at - 1] : null
+
         const title = m
-          ? (m.color === 'w' ? 'White' : 'Black') + ' plays ' + m.san
-          : course.plan.label
-        html +=
-          '<div class="studyMoves">' +
-          (studyNotation() || 'Starting position') +
-          '</div>' +
-          studyCoach(title, watchIdea())
+          ? (m.color === 'w' ? 'White' : 'Black') +
+            (/^O-O/.test(m.san) ? ' castles' : ' moves the ' + word[m.piece])
+          : 'Starting position'
+        html += studyCoach(
+          title,
+          m ? openingIdea(m).text : chapter ? 'Watch how the opponent responds.' : course.plan.text,
+        )
         html +=
           '<div class="studyControls">' +
           button('← Back', () => studyStep(-1), 'outline') +
@@ -709,13 +731,12 @@ function lessonPanel() {
             ' of ' +
             totalCards +
             '</small>'
-        if (!quiz && at) html += '<div class="studyMoves">' + studyNotation() + '</div>'
         const title = next
           ? reveal
-            ? 'Play ' + next.san
+            ? 'Follow the arrow'
             : sideName + ' to move'
           : 'Opponent to move…'
-        const cue = chapter ? part.line[2] : course.ideas[Math.floor(at / 2)]
+        const cue = next ? openingIdea(next).text : ''
         html += studyCoach(
           title,
           next ? (quiz && !reveal ? 'Find the move you practiced.' : cue) : 'Watch the reply.',

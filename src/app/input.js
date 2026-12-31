@@ -166,7 +166,7 @@ function paintArrows() {
   let hint = null
   if (studying)
     hint =
-      stageName === 'preview' && at === moves.length
+      stageName === 'preview' || stageName === 'overview'
         ? planArrow()
         : reveal
           ? lessonExpected()

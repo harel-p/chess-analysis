@@ -211,7 +211,7 @@ document.onkeydown = (e) => {
     return
   if (studying) {
     if (
-      stageName === 'preview' &&
+      (stageName === 'preview' || stageName === 'overview') &&
       ['ArrowLeft', 'ArrowRight'].includes(e.key) &&
       !e.altKey &&
       !e.metaKey &&

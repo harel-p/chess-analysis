@@ -61,7 +61,7 @@ function moveHeading(m, g, waiting) {
           'is a miss',
           'is a blunder',
         ][rank]
-  let h = '<strong>' + esc(m.san) + '</strong> ' + esc(phrase) + ' ' + badge(rank)
+  let h = '<strong>This move</strong> ' + esc(phrase) + ' ' + badge(rank)
   if (el.innerHTML !== h) el.innerHTML = h
 }
 function reviewPanel() {
@@ -90,13 +90,11 @@ function reviewPanel() {
   let p = preview,
     j = p.index,
     m = p.line[j - 1]
-  if (j === 0) by('detail').textContent = 'Before ' + p.played.san
+  if (j === 0) by('detail').textContent = 'Before the move'
   else if (j === 1) moveHeading(m, { rank: 2 })
   else
     by('detail').innerHTML =
-      '<strong>' +
-      esc(m.san) +
-      '</strong> ' +
+      '<strong>This move</strong> ' +
       (m.san.endsWith('#') ? 'is checkmate' : j % 2 ? 'is the follow-up' : 'is the reply')
   by('playLine').textContent = p.running ? 'Pause' : j === p.line.length ? 'Replay' : 'Play'
   let row = by('sequence'),
@@ -123,9 +121,7 @@ function reviewPanel() {
   by('idea').textContent = p.ideas[j]
 }
 function bestIdeas(line, prefix, played) {
-  let ideas = [
-    'Here’s the position before ' + played.san + '. Watch what changes when the first move lands.',
-  ]
+  let ideas = ['Here’s the position before the move. Watch what changes.']
   for (let j = 0; j < line.length; j++) {
     let m = line[j],
       reply = line[j + 1],
@@ -136,36 +132,26 @@ function bestIdeas(line, prefix, played) {
       idea =
         (viewSide === played.color ? 'You found it! ' : 'This was also the engine’s choice. ') +
         idea
+
     if (next?.san.endsWith('#') && reply)
       idea =
         (reply.captured && reply.to === m.to
-          ? 'The ' + word[m.piece] + ' is bait. After ' + reply.san + ', '
-          : 'Even against ' + reply.san + ', ') +
-        next.san +
-        ' delivers checkmate.'
+          ? 'The ' + word[m.piece] + ' is bait. If the other side takes it, '
+          : 'After this reply, ') +
+        'the ' +
+        word[next.promotion || next.piece] +
+        ' can deliver checkmate.'
     else if (reply?.captured && reply.to === m.to && next?.captured && next.to === reply.to)
       idea =
-        'Look one move beyond the trade. If ' +
-        reply.san +
+        'If the ' +
+        word[reply.piece] +
         ' takes the ' +
         word[m.piece] +
-        ', ' +
-        next.san +
-        ' takes the ' +
-        word[reply.piece] +
-        ' back.'
+        ', the ' +
+        word[next.piece] +
+        ' can take it right back.'
     else if (reply && m.san.endsWith('+') && new Chess(m.after).moves().length === 1)
-      idea =
-        'The check forces ' +
-        reply.san +
-        '. ' +
-        (next
-          ? 'That gives ' +
-            (m.color === 'w' ? 'White' : 'Black') +
-            ' the chance to play ' +
-            next.san +
-            '.'
-          : 'There’s no other legal reply.')
+      idea = 'This check leaves only one reply. The ' + word[reply.piece] + ' has to move.'
     else if (j === 0 && m.lan !== played.lan && played.to !== m.to) {
       let danger = diagram(played.after),
         safe = diagram(m.after)
@@ -185,15 +171,9 @@ function bestIdeas(line, prefix, played) {
       )
       if (target)
         idea =
-          'Compare the ' +
+          'The original move left the ' +
           word[safe[target].type] +
-          ' on ' +
-          target +
-          '. After ' +
-          played.san +
-          ' it’s attacked and undefended. ' +
-          m.san +
-          ' keeps it protected.'
+          ' open to attack. This move keeps it protected.'
     }
     ideas.push(idea)
   }
