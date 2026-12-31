@@ -108,7 +108,7 @@ function pointSquare(e) {
   if (x < 0 || y < 0 || x > 7 || y > 7) return ''
   return files[flip ? 7 - x : x] + (flip ? 1 + y : 8 - y)
 }
-function markShape({ from, to, color }) {
+function markShape({ from, to, color, opacity = 0.83 }) {
   let [a, b] = squareXY(from, flip),
     [c, d] = squareXY(to, flip)
   let x = a * 100 + 50,
@@ -127,7 +127,9 @@ function markShape({ from, to, color }) {
   let baseX = u - 36 * dx,
     baseY = v - 36 * dy
   return (
-    '<g opacity=".83" fill="' +
+    '<g opacity="' +
+    opacity +
+    '" fill="' +
     color +
     '"><path d="' +
     start +
@@ -179,7 +181,9 @@ function paintArrows() {
     // A requested best line is the one place review should reveal the next move.
     hint = preview.line[preview.index]
   }
-  let arrow = hint ? markShape({ from: hint.from, to: hint.to, color: '#419af1' }) : ''
+  let arrow = hint
+    ? markShape({ from: hint.from, to: hint.to, color: '#f87812', opacity: 0.65 })
+    : ''
   by('annotations').innerHTML =
     arrow +
     Array.from(marks.values())
