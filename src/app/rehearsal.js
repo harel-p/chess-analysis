@@ -245,13 +245,7 @@ function answerDrill(m, dropped) {
   board(true)
   animateStudy(m, dropped)
   lessonPanel()
-  lessonTimer = setTimeout(() => {
-    resetStudy()
-    stageName = 'drill'
-    board(true)
-    animateStudy(m, false, true)
-    lessonPanel()
-  }, 1850)
+  returnStudyMove(m, 'drill')
 }
 
 // Play starts at the preview position and allows every legal continuation.

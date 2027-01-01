@@ -1,11 +1,7 @@
 // Keep the flying pieces independent of board markup refreshed by the engine.
-const SLIDE_MS = 200
+const SLIDE_MS = 235
 let flight = null,
   awardPause = 0
-// Same straight 200 ms travel for every distance, with quadratic ease-in/out.
-function slideProgress(t) {
-  return t < 0.5 ? 2 * t * t : 1 - 2 * (1 - t) * (1 - t)
-}
 function motion() {
   return typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function'
 }
@@ -30,6 +26,7 @@ function endFlight() {
 function slide(m, reverse = false, auto = false, duration = SLIDE_MS) {
   if (!m || !motion()) return
   endFlight()
+  if (!auto && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
   let grid = by('board'),
     overlay = by('flight'),
     parts = []
@@ -63,13 +60,21 @@ function slide(m, reverse = false, auto = false, duration = SLIDE_MS) {
   let start = window.performance?.now?.() ?? null
   function paint(t) {
     state.remaining = (duration * (1 - t)) / 1000
-    let progress = slideProgress(t)
+    const progress = smooth(t)
+    const lift = 1 + 0.035 * Math.sin(Math.PI * progress)
     for (let part of parts) {
       let { el, x, y, dx, dy, role } = part
       el.style.transform =
-        'translate3d(' + (x + dx * progress) * 100 + '%,' + (y + dy * progress) * 100 + '%,0)'
-      if (role === 'victim') el.style.opacity = String(Math.max(0, Math.min(1, (0.89 - t) / 0.32)))
-      if (role === 'restored') el.style.opacity = String(Math.min(1, t / 0.38))
+        'translate3d(' +
+        (x + dx * progress) * 100 +
+        '%,' +
+        (y + dy * progress) * 100 +
+        '%,0)' +
+        (role === 'moving' ? ' scale(' + lift + ')' : '')
+      if (role !== 'moving') {
+        const fade = role === 'victim' ? 1 - t : t
+        el.style.opacity = String(smooth(Math.max(0, Math.min(1, (fade - 0.08) / 0.38))))
+      }
     }
   }
   function frame(now) {

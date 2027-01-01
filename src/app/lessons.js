@@ -1006,13 +1006,17 @@ function tryStudy(m, dropped) {
   board(true)
   animateStudy(m, dropped)
   lessonPanel()
+  returnStudyMove(m, phase)
+}
+function returnStudyMove(m, phase, delay = 950) {
   lessonTimer = setTimeout(() => {
+    if (!studying || wrongStudy !== m) return
     resetStudy()
     stageName = phase
     board(true)
     animateStudy(m, false, true)
     lessonPanel()
-  }, 2050)
+  }, delay)
 }
 function studyCoach(title, body) {
   return (

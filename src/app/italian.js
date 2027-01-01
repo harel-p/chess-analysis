@@ -158,6 +158,7 @@ function italianPosition(resume = false) {
   const card = (s.card = s.cards[id])
   s.review = s.queue.indexOf(id) < s.index
   s.feedback = ''
+  s.miss = null
   s.reply = null
   if (!resume) {
     s.assisted = false
@@ -193,11 +194,16 @@ function italianArrow() {
 function italianAttempt(m, dropped) {
   const s = session,
     id = s.card.id
+  if (s.worker) dispose(s.worker)
+  s.worker = null
+  s.miss = s.reply = null
+  s.feedback = ''
   resetStudy()
   if (m.lan !== moves[at].lan) {
     s.assisted = true
     s.help = Math.min(3, s.help + 1)
     wrongStudy = m
+    s.miss = m
     stageName = 'guideWrong'
     saveItalian()
     board(true)
@@ -217,6 +223,7 @@ function italianAttempt(m, dropped) {
       ? alternatives[m.lan] || 'That move belongs to another opening line. Try the plan above.'
       : 'Checking how Black can respond…'
     lessonPanel()
+    returnStudyMove(m, 'guideMove')
     if (!known) checkItalianMove(s, m)
     return
   }
@@ -238,14 +245,15 @@ function italianAttempt(m, dropped) {
     ring(ctx.currentTime + 0.26, 980, 1060, 0.33, 0.046)
 }
 async function checkItalianMove(s, m) {
-  const active = () => session === s && wrongStudy === m && stageName === 'guideWrong'
+  // The analysis may finish after the piece has already returned.
+  const active = () => session === s && s.miss === m
+  const line = moves.slice(0, at)
   let worker
   try {
     const { w } = await startEngine()
     worker = w
     if (!active()) return
     s.worker = w
-    const line = moves.slice(0, at)
     const before = await evaluate(w, line, 11)
     if (!active()) return
     const after = await evaluate(w, [...line, m], 11)
@@ -275,26 +283,31 @@ async function checkItalianMove(s, m) {
 }
 function italianReply() {
   const s = session,
-    m = wrongStudy
+    m = s.miss
   resetStudy()
   stageName = 'guideReply'
-  moves = [...moves.slice(0, at), m, s.reply]
-  positions = [initialFen, ...moves.map((v) => v.after)]
-  at = moves.length
+  wrongStudy = m
   board(true)
-  animateStudy(s.reply)
+  animateStudy(m)
   lessonPanel()
-}
-function retryItalian() {
-  const s = session
-  if (s.worker) {
-    dispose(s.worker)
-    s.worker = null
-  }
-  stageName = 'guideMove'
-  setLessonBoard(s.card.san, s.card.ply)
-  s.reply = null
-  lessonPanel()
+  lessonTimer = setTimeout(() => {
+    if (session !== s) return
+    const original = { moves, positions, at }
+    wrongStudy = null
+    moves = [...moves.slice(0, at), m, s.reply]
+    positions = [initialFen, ...moves.map((v) => v.after)]
+    at = moves.length
+    board(true)
+    animateStudy(s.reply)
+    lessonTimer = setTimeout(() => {
+      if (session !== s) return
+      ;({ moves, positions, at } = original)
+      wrongStudy = m
+      board(true)
+      animateStudy(s.reply, false, true)
+      returnStudyMove(m, 'guideMove', SLIDE_MS + 100)
+    }, 1550)
+  }, 540)
 }
 function nextItalian() {
   const s = session
@@ -331,11 +344,12 @@ function italianPanel(button) {
       ? effect
       : !ready
         ? s.feedback
-        : s.help === 0
-          ? 'Find the move from memory.'
-          : s.help < 3
-            ? context
-            : context + ' ' + action
+        : s.feedback ||
+          (s.help === 0
+            ? 'Find the move from memory.'
+            : s.help < 3
+              ? context
+              : context + ' ' + action)
   let controls = ''
   if (done)
     controls =
@@ -360,6 +374,7 @@ function italianPanel(button) {
         'Hint',
         () => {
           s.help++
+          s.feedback = ''
           s.assisted = true
           saveItalian()
           paintArrows()
@@ -367,20 +382,12 @@ function italianPanel(button) {
         },
         'outline',
       )
-    if (at) controls += button('Replay last move', () => animateStudy(moves[at - 1]), 'studyLink')
-  } else {
-    controls = button('Try again', retryItalian, 'go')
-    if (s.reply && stageName === 'guideWrong')
-      controls += button('Show reply', italianReply, 'outline')
+    if (s.reply) controls += button('Show reply', italianReply, 'outline')
+    else if (at)
+      controls += button('Replay last move', () => animateStudy(moves[at - 1]), 'studyLink')
   }
   return (
-    '<div class="italianGuide"><div class="guideCount"><span>' +
-    (done ? 'Complete' : s.review ? (s.help ? 'Quick review' : 'From memory') : s.card.name) +
-    '</span><span>' +
-    count +
-    ' / ' +
-    s.queue.length +
-    '</span></div>' +
+    '<div class="italianGuide">' +
     '<progress aria-label="Lesson progress" max="' +
     s.queue.length +
     '" value="' +
