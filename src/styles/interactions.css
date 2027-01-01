@@ -796,7 +796,7 @@
 }
 @media (min-width: 821px) {
   #study .openingList {
-    height: clamp(185px, 100dvh - 495px, 450px);
+    height: clamp(175px, 100dvh - 530px, 420px);
     overflow-y: auto;
     scrollbar-width: thin;
     scrollbar-color: var(--rule) transparent;
@@ -822,7 +822,31 @@
   font-size: 0.94rem;
   line-height: 1.45;
 }
-#study .openingSummary .go {
+#study .openingModes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+#study .reviewSuggestion {
+  display: grid;
+  justify-items: start;
+  gap: 5px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+}
+#study .reviewSuggestion small {
+  color: var(--muted);
+}
+#study .modeInfo {
+  color: var(--muted);
+  font-size: 0.82rem;
+  text-align: center;
+  margin-top: 10px;
+  line-height: 1.4;
+}
+#study .openingModes button {
+  padding: 0 4px;
   width: 100%;
   min-height: 42px;
   border-radius: 6px;
