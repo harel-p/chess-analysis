@@ -442,8 +442,8 @@ function beginOpening(o) {
   chapter = 0
   stageName = 'overview'
   setLessonBoard(course.base)
-  lessonPanel()
-  if (matchMedia('(max-width:820px)').matches) by('board').scrollIntoView({ block: 'start' })
+  if (by('study').querySelector('.openingList')) updateOpeningSelection()
+  else lessonPanel()
 }
 function planArrow() {
   const ray =
@@ -454,7 +454,30 @@ function planArrow() {
         : null
   return ray ? { from: ray.slice(0, 2), to: ray.slice(2) } : null
 }
+function updateOpeningSelection() {
+  const panel = by('study')
+  const cards = panel.querySelectorAll('.openingCard')
+  for (const card of cards) {
+    card.setAttribute('aria-pressed', String(card.dataset.title === course?.title))
+  }
+  const preview = panel.querySelector('.openingSummary')
+  preview.hidden = !course
+  if (!course) return
+  preview.querySelector('strong').textContent = course.title
+  preview.querySelector('p').textContent = course.plan.text
+  const selected = panel.querySelector('.openingCard[aria-pressed="true"]')
+  const list = panel.querySelector('.openingList')
+  if (selected) {
+    const row = selected.getBoundingClientRect()
+    const box = list.getBoundingClientRect()
+    if (row.top < box.top) list.scrollTop += row.top - box.top
+    else if (row.bottom > box.bottom) list.scrollTop += row.bottom - box.bottom
+    if (row.left < box.left) list.scrollLeft += row.left - box.left
+    else if (row.right > box.right) list.scrollLeft += row.right - box.right
+  }
+}
 function walkthrough() {
+  if (matchMedia('(max-width:820px)').matches) by('board').scrollIntoView({ block: 'start' })
   totalCards = 0
   stageName = 'preview'
   const part = chapters[chapter]
@@ -990,6 +1013,7 @@ function studyCoach(title, body) {
 function lessonPanel() {
   const panel = by('study')
   const choices = []
+  let visible
   function button(label, fn, style = 'studyLink', detail = '') {
     const i = choices.push(fn) - 1
     return (
@@ -1005,14 +1029,16 @@ function lessonPanel() {
   }
   const sideName = lessonSide === 'w' ? 'White' : 'Black'
   let html = ''
-  if (stageName === 'catalog') {
+  if (stageName === 'catalog' || stageName === 'overview') {
     html =
-      '<div class="studyKicker">Opening practice</div><h2>Choose an opening</h2><p>Choose an opening and step through the moves with ← and →.</p><div class="studyTabs">' +
+      '<div class="studyKicker">Opening practice</div><h2>Choose an opening</h2><div class="studyTabs">' +
       ['w', 'b']
         .map((s) =>
           button(
             '<i class="' + s + '"></i>' + (s === 'w' ? 'White' : 'Black'),
-            () => libraryView(s),
+            () => {
+              if (s !== lessonSide) libraryView(s)
+            },
             s === lessonSide ? 'chosen' : '',
           ),
         )
@@ -1034,12 +1060,14 @@ function lessonPanel() {
         'Gambits · ' + gambits.length,
         () => {
           gambitsOnly = true
-          lessonPanel()
+          if (course && !gambits.includes(course)) libraryView()
+          else lessonPanel()
         },
         gambitsOnly ? 'chosen' : '',
       ) +
       '</div><div class="openingList">'
-    for (const o of gambitsOnly ? gambits : openings) {
+    visible = gambitsOnly ? gambits : openings
+    for (const o of visible) {
       const count = o.branches.flatMap((b) =>
         b.slice(2).filter((l) => mastered.has(lineKey(o, b, l))),
       ).length
@@ -1056,7 +1084,10 @@ function lessonPanel() {
         o.plan.label,
       )
     }
-    html += '</div>'
+    html +=
+      '</div><section class="openingSummary" hidden><div aria-live="polite"><strong></strong><p></p></div>' +
+      button('Learn opening →', walkthrough, 'go') +
+      '</section>'
   } else {
     const part = chapters[chapter]
     const demo = stageName === 'preview'
@@ -1068,12 +1099,7 @@ function lessonPanel() {
       '</small></div><h2>' +
       course.title +
       '</h2>'
-    if (stageName === 'overview') {
-      html +=
-        studyCoach(course.plan.label, course.plan.text) +
-        button('Learn opening →', walkthrough, 'go') +
-        '<small class="studyProgress">Use the arrow keys to step through the moves.</small>'
-    } else if (stageName === 'finished') {
+    if (stageName === 'finished') {
       html +=
         studyCoach(
           'Opening complete ✓',
@@ -1150,6 +1176,12 @@ function lessonPanel() {
     }
   }
   panel.innerHTML = html
+  if (visible) {
+    panel.querySelectorAll('.openingCard').forEach((card, i) => {
+      card.dataset.title = visible[i].title
+    })
+    updateOpeningSelection()
+  }
   panel.onclick = (e) => {
     const b = e.target.closest('button[data-study]')
     if (b) choices[+b.dataset.study]()
