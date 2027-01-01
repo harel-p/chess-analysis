@@ -1,4 +1,5 @@
 import { chromium } from 'playwright'
+import { Chess } from 'chess.js'
 import assert from 'node:assert/strict'
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined })
@@ -76,7 +77,80 @@ try {
   assert.match(await panel.innerText(), /quick attacks/)
   assert.equal(await panel.locator('.studySteps').count(), 0)
   assert.doesNotMatch(await panel.innerText(), /\b[a-h][1-8]\b/)
-  await waitStudy('Learn opening →')
+  await waitStudy('Learn')
+  const mode = (name) => panel.getByRole('button', { name, exact: true }).click()
+  const exitMode = () => panel.locator('.studyTop button').click()
+  await mode('Learn')
+  assert.equal(await panel.locator('button').filter({ hasText: 'Hint' }).count(), 0)
+  assert.equal(await page.locator('#annotations g').count(), 1)
+  await studyMove('e2e4')
+  await waitStudy('White to move')
+  assert(await occupied('e5'))
+  await exitMode()
+  const historyKey = 'chess-analysis:reviews:1'
+  await page.evaluate(
+    (key) =>
+      localStorage.setItem(
+        key,
+        JSON.stringify([
+          {
+            game: { white: { username: 'TestPlayer' } },
+            black: false,
+            origin: 'Lichess',
+            pgn: '1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. a3 *',
+            scores: [null, null, null, null, null, null, { best: 'c2c3', cp: 25 }, { cp: -175 }],
+          },
+        ]),
+      ),
+    historyKey,
+  )
+  await mode('Train')
+  await mode('Hint')
+  assert(await page.locator('#annotations path').count())
+  const trainLine = async (lan) => {
+    await waitStudy('Your move')
+    await click('#board [data-square="' + lan.slice(0, 2) + '"]')
+    await click('#board [data-square="' + lan.slice(2) + '"]')
+  }
+  await click('#board [data-square="e2"]')
+  await click('#board [data-square="e4"]')
+  const targets = {
+    'Quiet center': ['d2d3', 'e1g1'],
+    'Central break': ['c2c3', 'd2d4'],
+    'Steady development': ['d2d3', 'e1g1'],
+    'Double attack': ['f3g5', 'e4d5'],
+  }
+  const name = (await panel.locator('h3').innerText()).split(' · ')[1]
+  for (const lan of ['g1f3', 'f1c4', ...targets[name]]) await trainLine(lan)
+  await waitStudy('Good recovery')
+  assert.match(await panel.innerText(), /Review in 10 min/)
+  await studyClick('Practice mistakes')
+  assert.match(await panel.innerText(), /TestPlayer/)
+  await click('#board [data-square="c2"]')
+  await click('#board [data-square="c3"]')
+  await waitStudy('Nicely played')
+  await exitMode()
+  await mode('Play')
+  const arena = new Chess()
+  for (const m of ['e4', 'e5', 'Nf3', 'Nc6', 'Bc4']) arena.move(m)
+  for (let turn = 0; turn < 5; turn++) {
+    await panel.getByText('Your move', { exact: true }).waitFor({ timeout: 20000 })
+    if (!turn) assert.match(await panel.innerText(), /saved game/)
+    const last = await page
+      .locator('#board .last')
+      .evaluateAll((nodes) => nodes.map((n) => n.dataset.square))
+    const reply = arena
+      .moves({ verbose: true })
+      .find((m) => last.includes(m.from) && last.includes(m.to))
+    arena.move(reply.lan)
+    const choice = arena.moves({ verbose: true }).find((m) => !m.promotion && !m.san.endsWith('#'))
+    await click('#board [data-square="' + choice.from + '"]')
+    await click('#board [data-square="' + choice.to + '"]')
+    arena.move(choice.lan)
+  }
+  await waitStudy('Round complete')
+  await exitMode()
+  await page.evaluate((key) => localStorage.removeItem(key), historyKey)
   await step()
   await waitStudy('White moves the pawn')
   assert(await occupied('e4'))
@@ -140,7 +214,7 @@ try {
   assert.match(await panel.innerText(), /1 \/ 4/)
   await studyClick('Black')
   await studyClick('Caro-Kann')
-  await waitStudy('Learn opening →')
+  await waitStudy('Learn')
   await step()
   await waitStudy('White moves the pawn')
   for (let i = 0; i < 4; i++) await step()
