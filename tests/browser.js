@@ -89,9 +89,18 @@ try {
       await click('#board [data-square="' + sq + '"]')
   }
   await guideMove('d2d4')
-  await waitStudy('Try again')
+  const miss = page.locator('#board [data-square="d4"]:has(.studyMiss)')
+  await miss.waitFor()
+  assert.equal(
+    await miss.evaluate((el) => getComputedStyle(el).backgroundColor),
+    'rgb(169, 175, 179)',
+  )
+  assert.equal(await panel.getByRole('button', { name: 'Try again' }).count(), 0)
+  assert.equal(await panel.locator('.guideCount').count(), 0)
+  assert.equal(await panel.getByRole('progressbar').count(), 1)
   assert.match(await panel.innerText(), /queen’s pawn/)
-  await mode('Try again')
+  await miss.waitFor({ state: 'detached' })
+  assert(await occupied('d2'))
   await guideMove('e2e4')
   await waitStudy('Continue →')
   assert(!(await occupied('e5')))
