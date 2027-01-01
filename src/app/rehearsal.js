@@ -17,6 +17,7 @@ function persistCourse() {
   }
 }
 function stopSession() {
+  if (session?.mode === 'italian') document.body.classList.remove('italianLesson')
   if (session?.worker) dispose(session.worker)
   session = null
   guided = false

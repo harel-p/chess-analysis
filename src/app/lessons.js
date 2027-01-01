@@ -363,7 +363,10 @@ function lineKey(o, b, l) {
 function lessonExpected() {
   if (studying && stageName === 'arena') return true
   return studying &&
-    (stageName === 'play' || stageName === 'quiz' || stageName === 'drill') &&
+    (stageName === 'play' ||
+      stageName === 'quiz' ||
+      stageName === 'drill' ||
+      stageName === 'guideMove') &&
     moves[at]?.color === lessonSide
     ? moves[at]
     : null
@@ -469,6 +472,10 @@ function updateOpeningSelection() {
   preview.querySelector('strong').textContent = course.title
   preview.querySelector('p').textContent = course.plan.text
   updateModes(preview)
+  const learn = preview.querySelector('.openingModes button')
+  const resume = course.title === 'Italian Game' && italianSave()?.index >= 0
+  learn.textContent = resume ? 'Continue learning' : 'Learn'
+  preview.classList.toggle('resuming', !!resume)
   const selected = panel.querySelector('.openingCard[aria-pressed="true"]')
   const list = panel.querySelector('.openingList')
   if (selected) {
@@ -981,6 +988,7 @@ function advanceStudy(dropped = false) {
   )
 }
 function tryStudy(m, dropped) {
+  if (stageName === 'guideMove') return italianAttempt(m, dropped)
   if (stageName === 'arena') return arenaMove(m, dropped)
   if (stageName === 'drill') return answerDrill(m, dropped)
   const expected = lessonExpected()
@@ -1098,6 +1106,7 @@ function lessonPanel() {
       button(
         'Learn',
         () => {
+          if (course.title === 'Italian Game') return startItalian()
           guided = true
           playChapter()
         },
@@ -1118,7 +1127,9 @@ function lessonPanel() {
       '</small></div><h2>' +
       course.title +
       '</h2>'
-    if (session) {
+    if (session?.mode === 'italian') {
+      html += italianPanel(button)
+    } else if (session) {
       html += sessionPanel(button)
     } else if (stageName === 'finished') {
       html +=

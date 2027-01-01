@@ -178,7 +178,8 @@ function paintMarks() {
 }
 function paintArrows() {
   let hint = null
-  if (studying)
+  if (studying && session?.mode === 'italian') hint = italianArrow()
+  else if (studying)
     hint =
       stageName === 'preview' ||
       stageName === 'overview' ||
@@ -239,7 +240,11 @@ function syncMarks() {
 }
 function startMark(e) {
   e.preventDefault()
-  if (studying && ['catalog', 'overview', 'preview'].includes(stageName)) return
+  if (
+    studying &&
+    (session?.mode === 'italian' || ['catalog', 'overview', 'preview'].includes(stageName))
+  )
+    return
   let from = pointSquare(e)
   if (!from || drag || drawing) return
   follow = false
