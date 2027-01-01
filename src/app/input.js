@@ -237,7 +237,7 @@ function syncMarks() {
 }
 function startMark(e) {
   e.preventDefault()
-  if (studying && (stageName === 'catalog' || stageName === 'preview')) return
+  if (studying && ['catalog', 'overview', 'preview'].includes(stageName)) return
   let from = pointSquare(e)
   if (!from || drag || drawing) return
   follow = false
