@@ -180,9 +180,11 @@ function paintArrows() {
   let hint = null
   if (studying)
     hint =
-      stageName === 'preview' || stageName === 'overview'
+      stageName === 'preview' ||
+      stageName === 'overview' ||
+      (stageName === 'play' && !lessonExpected())
         ? planArrow()
-        : reveal
+        : reveal || (guided && stageName === 'play')
           ? lessonExpected()
           : null
   else if (puzzleMode) {

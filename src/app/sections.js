@@ -47,7 +47,10 @@ function resumeLine() {
   }
 }
 function setSection(isPuzzle, learn = false) {
-  if (studying) resetStudy()
+  if (studying) {
+    stopSession()
+    resetStudy()
+  }
   studying = learn
   by('study').hidden = !learn
   document.body.classList.toggle('learning', learn)

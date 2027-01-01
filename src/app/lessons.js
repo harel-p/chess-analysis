@@ -361,8 +361,9 @@ function lineKey(o, b, l) {
   return [o.base, b[0], l[1]].join(' ')
 }
 function lessonExpected() {
+  if (studying && stageName === 'arena') return true
   return studying &&
-    (stageName === 'play' || stageName === 'quiz') &&
+    (stageName === 'play' || stageName === 'quiz' || stageName === 'drill') &&
     moves[at]?.color === lessonSide
     ? moves[at]
     : null
@@ -388,6 +389,7 @@ function setLessonBoard(san = '', ply) {
   board(true)
 }
 function libraryView(side = lessonSide) {
+  stopSession()
   chapters = []
   lessonSide = side
   flip = side === 'b'
@@ -422,6 +424,7 @@ for (const o of repertoire)
       }
     }
 function beginOpening(o) {
+  stopSession()
   course = o
   const branches = shuffled(o.branches).map((b) =>
     shuffled(b.slice(2))
@@ -465,6 +468,7 @@ function updateOpeningSelection() {
   if (!course) return
   preview.querySelector('strong').textContent = course.title
   preview.querySelector('p').textContent = course.plan.text
+  updateModes(preview)
   const selected = panel.querySelector('.openingCard[aria-pressed="true"]')
   const list = panel.querySelector('.openingList')
   if (selected) {
@@ -477,6 +481,7 @@ function updateOpeningSelection() {
   }
 }
 function walkthrough() {
+  guided = false
   if (matchMedia('(max-width:820px)').matches) by('board').scrollIntoView({ block: 'start' })
   totalCards = 0
   stageName = 'preview'
@@ -935,6 +940,7 @@ function nextPosition() {
     if (chapter > 0) {
       mastered.add(part.san)
       saveMastery()
+      scheduleLearned(part.san)
     }
     if (chapter === chapters.length - 1) {
       stageName = 'finished'
@@ -942,7 +948,7 @@ function nextPosition() {
       return
     }
     chapter++
-    return walkthrough()
+    return guided ? playChapter() : walkthrough()
   }
   assisted = false
   stageName = 'quiz'
@@ -975,6 +981,8 @@ function advanceStudy(dropped = false) {
   )
 }
 function tryStudy(m, dropped) {
+  if (stageName === 'arena') return arenaMove(m, dropped)
+  if (stageName === 'drill') return answerDrill(m, dropped)
   const expected = lessonExpected()
   if (!expected) return
   if (expected.lan === m.lan) return advanceStudy(dropped)
@@ -1086,20 +1094,33 @@ function lessonPanel() {
     }
     html +=
       '</div><section class="openingSummary" hidden><div aria-live="polite"><strong></strong><p></p></div>' +
-      button('Learn opening →', walkthrough, 'go') +
+      '<div class="openingModes">' +
+      button(
+        'Learn',
+        () => {
+          guided = true
+          playChapter()
+        },
+        'go',
+      ) +
+      button('Train', () => startDrill(), 'outline') +
+      button('Play', startArena, 'outline') +
+      '</div><div class="modeInfo"></div>' +
       '</section>'
   } else {
     const part = chapters[chapter]
     const demo = stageName === 'preview'
     html =
       '<div class="studyTop">' +
-      button('‹ Openings', () => libraryView()) +
+      button('‹ Openings', () => beginOpening(course)) +
       '<small>Playing ' +
       sideName +
       '</small></div><h2>' +
       course.title +
       '</h2>'
-    if (stageName === 'finished') {
+    if (session) {
+      html += sessionPanel(button)
+    } else if (stageName === 'finished') {
       html +=
         studyCoach(
           'Opening complete ✓',
@@ -1159,9 +1180,15 @@ function lessonPanel() {
         const cue = next ? openingIdea(next).text : ''
         html += studyCoach(
           title,
-          next ? (quiz && !reveal ? 'Find the move you practiced.' : cue) : 'Watch the reply.',
+          next
+            ? quiz && !reveal
+              ? 'Find the move you practiced.'
+              : cue
+            : at
+              ? openingIdea(moves[at - 1]).text
+              : 'Watch the reply.',
         )
-        if (next && !reveal)
+        if (next && !reveal && !(guided && stageName === 'play'))
           html += button(
             'Hint',
             () => {
@@ -1171,7 +1198,7 @@ function lessonPanel() {
             },
             'outline',
           )
-        if (next) html += button('Watch again', walkthrough, 'studyLink replaySetup')
+        if (next) html += button('Watch walkthrough', walkthrough, 'studyLink replaySetup')
       }
     }
   }
